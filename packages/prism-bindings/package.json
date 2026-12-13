@@ -1,0 +1,14 @@
+{
+  "name": "@bctb/prism-bindings",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Generated SpacetimeDB 2.x client bindings for prism's relay-module. Regenerate with `just generate-kit-bindings` in prism; never hand-edit src/.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./*": "./src/*.ts"
+  },
+  "peerDependencies": {
+    "spacetimedb": "^2.14.0"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["node"]
+  },
+  "include": ["packages/*/test/**/*.ts", "packages/*/src/**/*.ts"],
+  // Generated bindings are checked through the tests that import them, not on their own.
+  "exclude": ["packages/bindings/region", "packages/bindings/global"]
+}

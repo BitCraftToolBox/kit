@@ -1,0 +1,53 @@
+name: Update bindings
+
+# Moves packages/bindings/{region,global} to the tips of ts-region-2 and ts-global-2 and commits
+# the result if the checks pass. mainspring dispatches this after automata's bindings workflow,
+# then dispatches brico's update-submodules.yml when it succeeds.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-bindings
+
+jobs:
+  update-bindings:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Update binding submodules
+        id: update
+        run: |
+          git submodule update --remote packages/bindings/region packages/bindings/global
+          if git diff --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/setup-node@v4
+        if: steps.update.outputs.changed == 'true'
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Check
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          npm ci
+          npm run typecheck
+          npm test
+
+      - name: Commit and push
+        if: steps.update.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/bindings/region packages/bindings/global
+          git commit -m "Update BitCraft bindings: $(date -u +%F)"
+          git push

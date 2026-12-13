@@ -1,0 +1,8 @@
+[submodule "packages/bindings/region"]
+	path = packages/bindings/region
+	url = https://github.com/BitCraftToolBox/BitCraft_Bindings
+	branch = ts-region-2
+[submodule "packages/bindings/global"]
+	path = packages/bindings/global
+	url = https://github.com/BitCraftToolBox/BitCraft_Bindings
+	branch = ts-global-2

@@ -1,0 +1,17 @@
+{
+  // Shared compiler settings for kit packages and their consumers. Packages export raw .ts with
+  // no build step, so anything importing them needs moduleResolution "bundler" and a TS-aware
+  // loader (Vite, tsx). tsc is only ever run with noEmit.
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "noEmit": true,
+    // Relative imports carry their .ts extension, so the same source also runs under Node's
+    // own type stripping, whose resolver takes relative specifiers literally.
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "isolatedModules": true,
+    "skipLibCheck": true
+  }
+}
