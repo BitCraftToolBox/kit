@@ -9,6 +9,7 @@ The packages export raw `.ts`, with no build step.
 | --- | --- |
 | `@bctb/bindings` | Generated BitCraft client bindings for SpacetimeDB SDK 2.x. `region/` and `global/` are submodules of `BitCraft_Bindings` (branches `ts-region-2` and `ts-global-2`). Import `@bctb/bindings/region/types`, `@bctb/bindings/global/index`, and so on. |
 | `@bctb/prism-bindings` | Generated bindings for prism's `relay-module`. Import `@bctb/prism-bindings` (connection, tables) or `@bctb/prism-bindings/types`. |
+| `@bctb/live` | Live connections for long-running processes. Root: `createSupervisedConnection` (token persistence, jittered backoff, generation-guarded callbacks), `createCoalescer`, `attachFeed`/`keyedFeed`, the `TokenStore` interface and `createMemoryTokenStore`. `@bctb/live/node`: `createFileTokenStore`. Module-agnostic: the caller's `ConnectionSpec` passes the generated `DbConnection.builder` and subscribes in `onConnected`; the supervisor sets the URI, database, token and connection callbacks. |
 
 Import row types from `…/types`, not from `…/index`: the index pulls in every table, reducer and procedure.
 

@@ -1,0 +1,14 @@
+{
+  "name": "@bctb/live",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Live SpacetimeDB connections for long-running processes: a supervised, self-healing connection over a generated DbConnection builder, token stores, row feeds and a coalescer. The root export is framework-free; ./node adds the file token store.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./node": "./src/node/index.ts"
+  },
+  "peerDependencies": {
+    "spacetimedb": "^2.14.0"
+  }
+}
