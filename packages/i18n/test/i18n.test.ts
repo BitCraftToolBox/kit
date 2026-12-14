@@ -40,6 +40,11 @@ describe("parseCsv", () => {
     it("keeps a last row without a line end", () => {
         assert.deepEqual(parseCsv("a,b\n1,2"), [["a", "b"], ["1", "2"]]);
         assert.deepEqual(parseCsv('a\n""'), [["a"], [""]]);
+        assert.deepEqual(parseCsv('a,"b\r\nc"'), [["a", "b\r\nc"]]);
+    });
+
+    it("keeps text after a closing quote in the same cell", () => {
+        assert.deepEqual(parseCsv('"a"b,c\nd'), [["ab", "c"], ["d"]]);
     });
 });
 
@@ -90,6 +95,12 @@ describe("translation", () => {
         assert.equal(t.template("Tier {0}", [3]), "Stufe 3");
         assert.equal(interpolate("{1} of {0}", {0: "a", 1: "b"}), "b of a");
         assert.equal(interpolate("Tier {tier} {x}", {n: 4}), "Tier 4 {x}");
+        // A value taken by name is not reused by position.
+        assert.equal(interpolate("{0} {name}", ["A", "B"]), "A B");
+        assert.equal(interpolate("{name} {0}", ["A", "B"]), "B A");
+        // Only the values' own keys match by name.
+        assert.equal(interpolate("{length} {constructor}", ["A", "B"]), "A B");
+        assert.equal(interpolate("{toString}", {}), "{toString}");
     });
 });
 
@@ -99,6 +110,13 @@ describe("locales and vocabulary", () => {
         assert.equal(dataLocaleFor("ja"), "jp");
         assert.equal(dataLocaleFor("de"), "de");
         assert.equal(dataLocaleFor("zu"), "en");
+        assert.equal(dataLocaleFor("es-ES"), "es");
+        assert.equal(dataLocaleFor("ja-JP"), "jp");
+        assert.equal(dataLocaleFor("pt-PT"), "pt-BR");
+        assert.equal(dataLocaleFor("zh-CN"), "zh-Hans");
+        assert.equal(dataLocaleFor("zh-TW"), "zh-Hant");
+        assert.equal(dataLocaleFor("en-GB"), "en");
+        assert.equal(dataLocaleFor("not a tag!"), "en");
     });
 
     it("names tags", () => {

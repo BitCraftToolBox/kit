@@ -24,9 +24,14 @@ export interface SolidTable<Row> {
     readonly name: string;
     readonly rowType: AlgebraicType;
     readonly get: Accessor<Row[] | undefined>;
+    /** True until the first load settles. */
     readonly loading: Accessor<boolean>;
+    /** The last load's failure, cleared when a load succeeds. */
     readonly error: Accessor<unknown>;
-    /** Client: starts the load once and keeps its outcome. Server: loads into the store, rejecting on failure. */
+    /**
+     * Client: starts a load unless one is running or has succeeded, and never rejects (see `error`);
+     * after a failure the next call retries. Server: loads into the store, rejecting on failure.
+     */
     load(): Promise<void>;
     /** `key` → row, cached per key. Skips `0` keys unless `allowZero`. */
     indexedBy<K extends string & keyof Row>(key: K, allowZero?: boolean): Accessor<Map<KeyOf<Row, K>, Row>>;
@@ -48,10 +53,17 @@ export function solidTable<Row>(store: StaticStore, def: TableDef<Row>, options:
     let load: () => Promise<void>;
 
     if (isServer) {
+        // Shared by every request on the isolate, like the store itself.
+        let failure: unknown;
         get = () => store.peek(def);
-        loading = () => store.peek(def) === undefined;
-        error = () => undefined;
-        load = () => store.load(def).then(() => {});
+        loading = () => store.peek(def) === undefined && failure === undefined;
+        error = () => failure;
+        load = () => store.load(def).then(() => {
+            failure = undefined;
+        }, e => {
+            failure = e ?? new Error("load failed");
+            throw e;
+        });
     } else {
         const [data, setData] = createSignal<Row[] | undefined>(store.peek(def));
         const [failure, setFailure] = createSignal<unknown>(undefined);
@@ -73,7 +85,10 @@ export function solidTable<Row>(store: StaticStore, def: TableDef<Row>, options:
         loading = () => data() === undefined && failure() === undefined;
         error = failure;
         let started: Promise<void> | undefined;
-        load = () => started ??= store.load(def).then(() => {}, e => void setFailure(() => e ?? new Error("load failed")));
+        load = () => started ??= store.load(def).then(() => {}, e => {
+            setFailure(() => e ?? new Error("load failed"));
+            started = undefined;
+        });
     }
 
     const single = new Map<string, Accessor<Map<any, Row>>>();

@@ -214,3 +214,66 @@ test("two messages in one task arrive as two batches, in order", async () => {
     await tick();
     assert.deepEqual(batches, [{inserts: 1, deletes: 0}, {inserts: 0, deletes: 1}]);
 });
+
+test("unsubscribing one of two overlapping resources removes only its own rows", async () => {
+    const {live, dials} = harness();
+    const deleted: number[] = [];
+    live.listen(thing, {reset() {}, batch: b => deleted.push(...(b.deletes as Row[]).map(r => r.id))});
+    live.request(spec("a", "thing"));
+    const b = live.request(spec("b", "thing"));
+    const conn = dials[0]!;
+    conn.connect();
+    conn.applySubscription(conn.subscriptions[0]!, {thing: [{id: 1, v: "a"}, {id: 2, v: "b"}]});
+    conn.applySubscription(conn.subscriptions[1]!, {thing: [{id: 2, v: "b"}, {id: 3, v: "c"}]});
+    b.dispose();
+    await tick();
+    assert.deepEqual(deleted, [3]);
+    assert.deepEqual([...live.rows(thing)].map(r => (r as Row).id).sort(), [1, 2]);
+});
+
+test("rows stay readable while the socket is down, and close() empties them", async () => {
+    const {live, dials} = harness();
+    live.request(spec("r", "thing"));
+    dials[0]!.connect();
+    dials[0]!.applySubscription(dials[0]!.subscriptions[0]!, {thing: [{id: 1, v: "a"}]});
+    dials[0]!.onDisconnect({}, new Error("gone"));
+    assert.equal(live.conn(), null);
+    assert.equal(live.count(thing), 1);
+    let resets = 0;
+    live.listen(thing, {reset: rows => (resets++, assert.equal([...rows].length, 1)), batch() {}});
+    assert.equal(resets, 1);
+    live.close();
+    assert.equal(live.count(thing), 0);
+});
+
+test("every requester's onDispose runs when the resource is dropped, released or not", async () => {
+    const {live, dials} = harness(10);
+    const disposed: string[] = [];
+    const a = live.request(spec("r", "thing"), {onDispose: () => disposed.push("a")});
+    const b = live.request(spec("r", "thing"), {onDispose: () => disposed.push("b")});
+    dials[0]!.connect();
+    dials[0]!.applySubscription(dials[0]!.subscriptions[0]!);
+    a.release();
+    assert.equal(a.ready(), false, "a released request is no longer ready");
+    assert.equal(b.ready(), true);
+    b.release();
+    await tick(30);
+    assert.deepEqual(disposed, ["a", "b"]);
+});
+
+test("a connection closed after its grace is the same object when claimed again", async () => {
+    const {registry, server, live, dials} = harness(5);
+    let changes = 0;
+    live.onChange(() => changes++);
+    live.request(spec("r", "thing")).release();
+    await tick(20);
+    assert.ok(dials[0]!.disconnected);
+    assert.equal(registry.snapshot().length, 0, "an idle, closed connection is left out of the snapshot");
+    assert.equal(registry.get(server), live);
+    const before = changes;
+    live.request(spec("r", "thing"));
+    assert.equal(dials.length, 2);
+    dials[1]!.connect();
+    assert.ok(changes > before, "watchers of the first object still hear the redial");
+    assert.equal(registry.snapshot().length, 1);
+});

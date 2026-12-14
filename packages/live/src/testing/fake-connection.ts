@@ -2,6 +2,8 @@
  * An in-memory stand-in for a generated `DbConnection` and its builder, for tests of code built on
  * the registry. It keeps the SDK's ordering: a subscription's `onApplied` runs with the cache
  * already updated and before that subscription's row callbacks, which carry `SubscribeApplied`.
+ * Unsubscribing removes the rows no other active subscription covers, with `UnsubscribeApplied`
+ * delete callbacks, a microtask later and only while connected.
  */
 import type {DbConnectionBuilder} from "spacetimedb";
 
@@ -59,6 +61,8 @@ export class FakeTable<T = any> {
 
 export interface FakeSubscription {
     queries: unknown[];
+    /** The rows `applySubscription` brought in, by table. */
+    rows: Record<string, unknown[]>;
     applied?: () => void;
     error?: (ctx: {event?: unknown}) => void;
     ended: boolean;
@@ -83,7 +87,7 @@ export class FakeConnection {
     }
 
     subscriptionBuilder() {
-        const sub: FakeSubscription = {queries: [], ended: false};
+        const sub: FakeSubscription = {queries: [], rows: {}, ended: false};
         const b = {
             onApplied: (cb: () => void) => ((sub.applied = cb), b),
             onError: (cb: (ctx: {event?: unknown}) => void) => ((sub.error = cb), b),
@@ -95,6 +99,10 @@ export class FakeConnection {
                     unsubscribe: () => {
                         if (sub.ended) throw new Error("already ended");
                         sub.ended = true;
+                        // The server's `UnsubscribeApplied` arrives later, and never on a closed socket.
+                        queueMicrotask(() => {
+                            if (!this.disconnected) this.#dropRows(sub);
+                        });
                     },
                 };
             },
@@ -104,6 +112,7 @@ export class FakeConnection {
 
     /** Server applies `sub`: rows go into the cache, then `onApplied`, then the row callbacks. */
     applySubscription(sub: FakeSubscription, rows: Record<string, unknown[]> = {}) {
+        sub.rows = rows;
         const calls = Object.entries(rows).flatMap(([table, r]) => this.db[table]!.apply("SubscribeApplied", r));
         sub.applied?.();
         for (const c of calls) c();
@@ -112,6 +121,19 @@ export class FakeConnection {
     /** A transaction: cache updated, then row callbacks. */
     transaction(table: string, inserts: unknown[], deletes: unknown[] = []) {
         for (const c of this.db[table]!.apply("Transaction", inserts, deletes)) c();
+    }
+
+    #dropRows(sub: FakeSubscription) {
+        const calls: (() => void)[] = [];
+        for (const [table, rows] of Object.entries(sub.rows)) {
+            const t = this.db[table]!;
+            const kept = new Set(this.subscriptions
+                .filter(other => other !== sub && !other.ended)
+                .flatMap(other => (other.rows[table] ?? []).map(r => t.key(r))));
+            const gone = rows.filter(r => !kept.has(t.key(r)));
+            calls.push(...t.apply("UnsubscribeApplied", [], gone));
+        }
+        for (const c of calls) c();
     }
 
     connect(token = "token") {

@@ -52,6 +52,17 @@ export function createStaticStore({source, codec}: StaticStoreOptions): StaticSt
         return rows.get(def.name) as Row[] | undefined;
     }
 
+    /** A throwing subscriber is logged, so it cannot fail the load that triggered it or skip the others. */
+    function notify(table: string): void {
+        for (const listener of [...listeners]) {
+            try {
+                listener(table);
+            } catch (cause) {
+                console.error(`static-data: a subscriber threw on ${table}`, cause);
+            }
+        }
+    }
+
     function load<Row>(def: TableDef<Row>): Promise<Row[]> {
         const cached = peek(def);
         if (cached) return Promise.resolve(cached);
@@ -61,7 +72,7 @@ export function createStaticStore({source, codec}: StaticStoreOptions): StaticSt
                 .then(data => {
                     const decoded = codec.decode(data, def.rowType);
                     rows.set(def.name, decoded);
-                    for (const listener of listeners) listener(def.name);
+                    notify(def.name);
                     return decoded;
                 })
                 .finally(() => inflight.delete(def.name));

@@ -22,11 +22,16 @@ export type TabMessage =
     | {t: "dispose"; id: number}
     | {t: "open" | "close" | "reconnect" | "clearToken"; server: string}
     | {t: "primeToken"; server: string; token: string}
+    /** Keeps the tab's claims alive; a tab silent for longer than the host's timeout loses them until it rejoins. */
     | {t: "ping"}
     /** The tab is going away (or into the back/forward cache): release everything it claimed. */
     | {t: "bye"};
 
 export type HostMessage =
+    /** Sent once per port when the host starts serving it. */
+    | {t: "hello"}
+    /** The host dropped this tab's claims after it went silent: re-send every claim still in force. */
+    | {t: "rejoin"}
     | {t: "state"; server: string; status: LiveStatus; error: string | null; identity: string | null}
     /** A token the host stored (`token`) or forgot (`null`) under `key`; tabs mirror it into their own store. */
     | {t: "token"; key: string; token: string | null}

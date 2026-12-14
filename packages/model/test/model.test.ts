@@ -40,6 +40,11 @@ describe("formatCraftingRecipeName", () => {
         assert.equal(formatCraftingRecipeName("Craft", "Animal Swill", undefined, ANIMAL_SWILL_ITEM_ID), "Craft Animal Swill");
     });
 
+    it("decides on the English name when the template is translated", () => {
+        assert.equal(formatCraftingRecipeName("Auspacken", "Beute", "Verlorener Schatz", undefined, "Unpack"), "Auspacken Verlorener Schatz");
+        assert.equal(formatCraftingRecipeName("Herstellen", "Tierfutter", "Sternknolle", ANIMAL_SWILL_ITEM_ID, "Craft"), "Herstellen Tierfutter (Sternknolle)");
+    });
+
     it("leaves templates with placeholders alone whatever the output", () => {
         assert.equal(formatCraftingRecipeName("Craft {0}", "Animal Swill", "Starbulb", ANIMAL_SWILL_ITEM_ID), "Craft Animal Swill");
     });
@@ -70,5 +75,9 @@ describe("craftingRecipeDisplayName", () => {
         assert.equal(craftingRecipeDisplayName(recipe("Craft {0}", [], []), names), "Craft {0}");
         assert.equal(craftingRecipeDisplayName(recipe("Craft", [], []), names), "Craft");
         assert.equal(craftingRecipeDisplayName(recipe("Craft", [out(3)], [input(4)]), names), "Craft Tamed Wolf");
+    });
+
+    it("takes the English name for the generic-name decision", () => {
+        assert.equal(craftingRecipeDisplayName(recipe("Auspacken", [out(3)], [input(4)]), names, "Unpack"), "Auspacken Meat");
     });
 });

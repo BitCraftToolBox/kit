@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "description": "Static BitCraft game data: table definitions, data sources (http, fs), the BSATN codec, a load-once store and identity-memoized indexes. The root export is framework-free; ./node adds the filesystem source and ./solid the reactive table adapter.",
   "exports": {
     ".": "./src/index.ts",

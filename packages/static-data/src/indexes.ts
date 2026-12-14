@@ -33,12 +33,14 @@ export type KeyField<Row> = keyof Row & string;
 /** The key type of a lookup keyed by `K`. */
 export type KeyOf<Row, K extends keyof Row> = Row[K] & (string | number);
 
-/** `field` → row; later rows win. Skips `null`/`undefined` keys, and `0` unless `allowZero` (0 means "none" in most id columns). */
+const isZero = (key: unknown) => key === 0 || key === 0n;
+
+/** `field` → row; later rows win. Skips `null`/`undefined` keys, and `0`/`0n` unless `allowZero` (0 means "none" in most id columns). */
 export function indexBy<Row, K extends KeyField<Row>>(rows: readonly Row[], field: K, allowZero = false): Map<KeyOf<Row, K>, Row> {
     const map = new Map<KeyOf<Row, K>, Row>();
     for (const row of rows) {
         const key = row[field] as KeyOf<Row, K>;
-        if (key != null && (allowZero || key !== 0)) map.set(key, row);
+        if (key != null && (allowZero || !isZero(key))) map.set(key, row);
     }
     return map;
 }
@@ -48,7 +50,7 @@ export function groupBy<Row, K extends KeyField<Row>>(rows: readonly Row[], fiel
     const map = new Map<KeyOf<Row, K>, Row[]>();
     for (const row of rows) {
         const key = row[field] as KeyOf<Row, K>;
-        if (key == null || (!allowZero && key === 0)) continue;
+        if (key == null || (!allowZero && isZero(key))) continue;
         const group = map.get(key);
         if (group) group.push(row);
         else map.set(key, [row]);

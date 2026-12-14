@@ -81,6 +81,24 @@ describe("createStaticStore", () => {
         assert.equal(store.multi(things, "group", true).get(0)?.length, 1);
         assert.equal(store.tagOrdinals(things, "kind").get("C"), 2);
     });
+
+    it("a throwing subscriber neither fails the load nor stops the others", async () => {
+        const store = createStaticStore({source: countingSource(), codec: bsatn()});
+        const seen: string[] = [];
+        store.subscribe(() => {
+            throw new Error("subscriber bug");
+        });
+        store.subscribe(name => seen.push(name));
+        const logged = console.error;
+        console.error = () => {};
+        try {
+            assert.deepEqual(await store.preload([things]), []);
+        } finally {
+            console.error = logged;
+        }
+        assert.deepEqual(seen, ["thing_desc"]);
+        assert.equal(store.peek(things)?.length, 3);
+    });
 });
 
 describe("derived", () => {
@@ -107,6 +125,9 @@ describe("indexes", () => {
         assert.deepEqual([...indexBy(rows, "group").keys()], [7]);
         assert.deepEqual([...indexBy(rows, "group", true).keys()], [0, 7]);
         assert.equal(groupBy(rows, "group").get(7)?.length, 2);
+        const wide = [{id: 0n}, {id: 1n}];
+        assert.deepEqual([...indexBy(wide, "id").keys()], [1n]);
+        assert.deepEqual([...groupBy(wide, "id", true).keys()], [0n, 1n]);
     });
 
     it("memoByRows rebuilds only on a new array", () => {

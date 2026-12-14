@@ -4,7 +4,8 @@
  * subscription queries) and per-table row feeds.
  *
  * - A connection is held by `hold()` claims and by resource requests. When the last one goes, it
- *   is closed after `graceMs`; a request inside the grace window cancels that.
+ *   is closed after `graceMs`; a request inside the grace window cancels that. The registry keeps
+ *   one `LiveConnection` per server for its whole life, so a closed one is reopened by its next claim.
  * - A resource is subscribed once however many requesters share its key, and unsubscribed
  *   `graceMs` after its last requester releases it. Route transitions (release, then request the
  *   same key a frame later) therefore cost nothing.
@@ -39,7 +40,7 @@ export interface ServerDescriptor<C extends AnyDbConnection = AnyDbConnection> {
     reconnect?: ReconnectMode;
     /** Redial delay bounds (exponential with jitter). Default 5 s fixed. */
     backoff?: {minDelayMs: number; maxDelayMs: number};
-    /** Forget a stored token whose first dial fails, so the retry is anonymous. For expiring (OIDC) tokens. */
+    /** Forget a stored token when a dial that used it fails before connecting, so the retry is anonymous. For expiring (OIDC) and anonymous tokens. */
     dropTokenOnConnectError?: boolean;
 }
 
@@ -92,14 +93,18 @@ export interface RequestOptions {
      * resource.
      */
     onChange?(): void;
-    /** Runs once when the resource is dropped. Only the request that creates the resource registers it. */
+    /**
+     * Runs once when the resource is dropped (unsubscribed), even if this request was released
+     * before that, during the grace period.
+     */
     onDispose?(): void;
 }
 
 /** A claim on a resource. */
 export interface ResourceRequest {
-    /** True once the resource's rows have arrived. */
+    /** True once the resource's rows have arrived, until it is released. */
     ready(): boolean;
+    /** Fires on every readiness change until the request is released. */
     onReady(cb: (ready: boolean) => void): () => void;
     /** Idempotent. Starts the grace timer if this was the last claim. */
     release(): void;
@@ -134,11 +139,14 @@ export interface LiveConnection<C extends AnyDbConnection = AnyDbConnection> {
     clearToken(): void;
     /** Claims a resource; dials if needed. */
     request(spec: ResourceSpec, options?: RequestOptions): ResourceRequest;
-    /** The table's current rows: those of every applied resource on this connection that covers it. */
+    /**
+     * The table's current rows: those of every applied resource on this connection that covers it.
+     * While the socket is down they are the rows as of the last delivery; `close()` empties them.
+     */
     rows<R extends AnyTableRef>(ref: R): IteratorObject<RowOf<R>, undefined>;
     count(ref: AnyTableRef): number;
     /**
-     * Feeds a table to `listener`: a `reset` with the current rows now (when connected) and
+     * Feeds a table to `listener`: a `reset` with the current rows now (once anything has connected) and
      * whenever a resource covering the table applies, then a batch per delivery.
      */
     listen<R extends AnyTableRef>(ref: R, listener: TableListener<RowOf<R>>): () => void;
@@ -168,7 +176,7 @@ export interface ConnectionRegistry {
     get<C extends AnyDbConnection>(server: ServerDescriptor<C>): LiveConnection<C>;
     /** Every connection and what it holds, for a status view. */
     snapshot(): ConnectionSnapshot[];
-    /** Fires after anything `snapshot()` reports changes. */
+    /** Fires after anything `snapshot()` reports changes. Idle, closed connections are left out. */
     onChange(cb: () => void): () => void;
     /** Closes every connection immediately, ignoring grace. */
     dispose(): void;
@@ -192,11 +200,12 @@ interface Resource {
     spec: ResourceSpec;
     refs: number;
     requesters: Set<RequestOptions>;
+    /** Every requester's `onDispose`, kept past its release. */
+    disposers: Set<() => void>;
     readyListeners: Set<(ready: boolean) => void>;
     ready: boolean;
     subscription: {unsubscribe(): void; isEnded(): boolean} | null;
     graceTimer: Timer | null;
-    onDispose: (() => void) | undefined;
 }
 
 interface PendingBatch {
@@ -221,6 +230,7 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
     const graceMs = options.graceMs ?? DEFAULT_GRACE_MS;
     const log = options.log ?? silentLogger;
     const entries = new Map<string, Entry>();
+    let disposed = false;
     const watchers = new Set<() => void>();
     const changed = () => {
         for (const w of [...watchers]) w();
@@ -231,7 +241,8 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
         refs: number;
         graceTimer: Timer | null;
         shutdown(): void;
-        snapshot(): ConnectionSnapshot;
+        /** `null` while idle and closed. */
+        snapshot(): ConnectionSnapshot | null;
     }
 
     function createEntry<C extends AnyDbConnection>(server: ServerDescriptor<C>): Entry {
@@ -243,6 +254,8 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
 
         let supervisor: SupervisedConnection<C> | null = null;
         let conn: C | null = null;
+        /** `conn`, or after a drop the previous connection, whose cache still holds the last rows. */
+        let readConn: C | null = null;
         let ctx: ConnectedContext | null = null;
         let status: LiveStatus = "closed";
         let error: string | null = null;
@@ -374,8 +387,12 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
             }
         }
 
+        function handleOf(ref: AnyTableRef): any {
+            return readConn ? (readConn.db as Record<string, any>)[ref.accessorName] : undefined;
+        }
+
         function rowsOf(ref: AnyTableRef): IteratorObject<any, undefined> {
-            const handle = conn ? (conn.db as Record<string, any>)[ref.accessorName] : undefined;
+            const handle = handleOf(ref);
             return handle ? handle.iter() : ([] as unknown[]).values();
         }
 
@@ -444,7 +461,7 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
         }
 
         function open(): void {
-            if (options.ssr || supervisor) return;
+            if (options.ssr || disposed || supervisor) return;
             const backoff = server.backoff ?? DEFAULT_BACKOFF;
             supervisor = createSupervisedConnection<C>({
                 label: server.tokenNamespace,
@@ -453,6 +470,7 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                 builder: server.builder,
                 onConnected(c, connectedCtx) {
                     conn = c;
+                    readConn = c;
                     ctx = connectedCtx;
                     for (const channel of channels.values()) attachChannel(c, channel);
                     for (const resource of resources.values()) subscribe(c, resource);
@@ -500,6 +518,7 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
             const s = supervisor;
             supervisor = null;
             s?.stop();
+            readConn = null;
             status = "closed";
             error = null;
             notify();
@@ -513,7 +532,13 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
             unsubscribe(resource);
             setReady(resource, false);
             resources.delete(resource.spec.key);
-            resource.onDispose?.();
+            for (const onDispose of resource.disposers) {
+                try {
+                    onDispose();
+                } catch (cause) {
+                    log.error("resource onDispose threw", {resource: resource.spec.key, error: String(cause)});
+                }
+            }
             changed();
         }
 
@@ -526,10 +551,9 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                 entry.graceTimer = null;
                 for (const resource of [...resources.values()]) dropResource(resource);
                 close();
-                entries.delete(key);
                 changed();
             },
-            snapshot: () => ({
+            snapshot: () => entry.refs === 0 && status === "closed" && resources.size === 0 ? null : ({
                 key,
                 uri: server.uri,
                 module: server.module,
@@ -541,11 +565,6 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
         };
 
         function claim(): () => void {
-            // A caller kept this connection past its shutdown: put it back rather than let a
-            // second entry for the same server appear.
-            if (!entries.has(key)) {
-                entries.set(key, entry);
-            }
             if (entry.graceTimer) clearTimeout(entry.graceTimer);
             entry.graceTimer = null;
             entry.refs += 1;
@@ -556,10 +575,10 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                 released = true;
                 entry.refs -= 1;
                 changed();
-                if (entry.refs > 0 || entries.get(key) !== entry) return;
+                if (entry.refs > 0 || disposed) return;
                 entry.graceTimer = setTimeout(() => {
                     entry.graceTimer = null;
-                    if (entry.refs === 0 && entries.get(key) === entry) entry.shutdown();
+                    if (entry.refs === 0) entry.shutdown();
                 }, graceMs);
             };
         }
@@ -597,8 +616,8 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                     resource.graceTimer = null;
                 } else {
                     resource = {
-                        spec, refs: 0, requesters: new Set(), readyListeners: new Set(), ready: false,
-                        subscription: null, graceTimer: null, onDispose: requestOptions.onDispose,
+                        spec, refs: 0, requesters: new Set(), disposers: new Set(), readyListeners: new Set(), ready: false,
+                        subscription: null, graceTimer: null,
                     };
                     resources.set(spec.key, resource);
                     if (conn) subscribe(conn, resource);
@@ -608,6 +627,12 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                 // A distinct object per request, so one requester's release never removes another's callbacks.
                 const requester: RequestOptions = {onChange: requestOptions.onChange};
                 claimed.requesters.add(requester);
+                if (requestOptions.onDispose) claimed.disposers.add(requestOptions.onDispose);
+                const readyListeners = new Set<(ready: boolean) => void>();
+                const onReady = (ready: boolean) => {
+                    for (const cb of [...readyListeners]) cb(ready);
+                };
+                claimed.readyListeners.add(onReady);
                 changed();
                 open();
 
@@ -624,6 +649,7 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                     if (released) return;
                     released = true;
                     claimed.requesters.delete(requester);
+                    claimed.readyListeners.delete(onReady);
                     claimed.refs -= 1;
                     changed();
                     if (claimed.refs === 0 && resources.get(spec.key) === claimed) {
@@ -635,10 +661,10 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                     unclaim();
                 };
                 return {
-                    ready: () => claimed.ready && resources.get(spec.key) === claimed,
+                    ready: () => !released && claimed.ready && resources.get(spec.key) === claimed,
                     onReady(cb) {
-                        claimed.readyListeners.add(cb);
-                        return () => claimed.readyListeners.delete(cb);
+                        readyListeners.add(cb);
+                        return () => readyListeners.delete(cb);
                     },
                     release,
                     dispose() {
@@ -649,7 +675,7 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
             },
             rows: (<R extends AnyTableRef>(ref: R) => rowsOf(ref)) as LiveConnection<C>["rows"],
             count(ref) {
-                const handle = conn ? (conn.db as Record<string, any>)[ref.accessorName] : undefined;
+                const handle = handleOf(ref);
                 return handle ? Number(handle.count()) : 0;
             },
             listen(ref, listener) {
@@ -657,7 +683,7 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
                 if (!channel) return () => {};
                 const l = listener as TableListener<unknown>;
                 channel.listeners.add(l);
-                if (conn) l.reset([...rowsOf(ref)]);
+                if (readConn) l.reset([...rowsOf(ref)]);
                 return () => {
                     channel.listeners.delete(l);
                 };
@@ -672,19 +698,22 @@ export function createRegistry(options: RegistryOptions): ConnectionRegistry {
             const key = connectionKey(server);
             let entry = entries.get(key);
             if (!entry) {
+                if (disposed) throw new Error("connection registry is disposed");
                 entry = createEntry(server);
                 entries.set(key, entry);
                 changed();
             }
             return entry.live as LiveConnection<C>;
         },
-        snapshot: () => [...entries.values()].map(e => e.snapshot()),
+        snapshot: () => [...entries.values()].flatMap(e => e.snapshot() ?? []),
         onChange(cb) {
             watchers.add(cb);
             return () => watchers.delete(cb);
         },
         dispose() {
+            disposed = true;
             for (const entry of [...entries.values()]) entry.shutdown();
+            entries.clear();
         },
     };
 }

@@ -43,15 +43,19 @@ export function itemStackName(stack: Pick<ItemStack, "itemId" | "itemType"> | un
  * placeholders gets the stack `GENERIC_RECIPE_NAMES` gives it (`Craft Sagi Bird Food`,
  * `Unpack Lost Treasure`; Animal Swill also gets its input), or stays as-is while that name is
  * unresolved.
+ *
+ * `GENERIC_RECIPE_NAMES` is keyed on the English name: when `template` is translated, pass the
+ * English one as `sourceTemplate` (`sourceRow(recipe).name` from `@bctb/i18n`).
  */
 export function formatCraftingRecipeName(
     template: string,
     outputName: string | undefined,
     inputName: string | undefined,
     outputItemId?: number,
+    sourceTemplate: string = template,
 ): string {
     if (!hasNamePlaceholder(template)) {
-        if (GENERIC_RECIPE_NAMES.get(template) === "input") return inputName ? `${template} ${inputName}` : template;
+        if (GENERIC_RECIPE_NAMES.get(sourceTemplate) === "input") return inputName ? `${template} ${inputName}` : template;
         if (!outputName) return template;
         const name = `${template} ${outputName}`;
         return outputItemId === ANIMAL_SWILL_ITEM_ID && inputName ? `${name} (${inputName})` : name;
@@ -61,13 +65,17 @@ export function formatCraftingRecipeName(
         .replace("{0}", outputName || "{0}");
 }
 
-/** A crafting recipe's display name: the first crafted stack is the output, the first consumed stack the input. */
-export function craftingRecipeDisplayName(recipe: CraftingRecipeNameFields, names: ItemNames): string {
+/**
+ * A crafting recipe's display name: the first crafted stack is the output, the first consumed stack
+ * the input. For a translated row, pass its English name as `sourceName` (see `formatCraftingRecipeName`).
+ */
+export function craftingRecipeDisplayName(recipe: CraftingRecipeNameFields, names: ItemNames, sourceName: string = recipe.name): string {
     const output = recipe.craftedItemStacks[0];
     return formatCraftingRecipeName(
         recipe.name,
         itemStackName(output, names),
         itemStackName(recipe.consumedItemStacks[0], names),
         output?.itemId,
+        sourceName,
     );
 }

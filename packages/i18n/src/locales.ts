@@ -24,13 +24,24 @@ export function displayLocaleTag(locale: string): string {
 }
 
 /**
- * The data locale for a BCP-47 UI locale (the inverse of `displayLocaleTag`), or `en` when the game
- * has no text in that language.
+ * The data locale for a BCP-47 locale (the inverse of `displayLocaleTag`), or `en` when the game
+ * has no text in that language. Regional tags fall back to their language (`es-ES` → `es`,
+ * `ja-JP` → `jp`, `pt-PT` → `pt-BR`), and Chinese to its script (`zh-TW` → `zh-Hant`).
  */
 export function dataLocaleFor(uiLocale: string): DataLocale {
     if (isDataLocale(uiLocale)) return uiLocale;
-    for (const [code, tag] of Object.entries(DISPLAY_TAG_OVERRIDES)) {
-        if (tag === uiLocale && isDataLocale(code)) return code;
+    let language: string;
+    let script: string | undefined;
+    try {
+        const locale = new Intl.Locale(uiLocale).maximize();
+        language = locale.language;
+        script = locale.script;
+    } catch {
+        return "en";
+    }
+    if (language === "zh") return script === "Hant" ? "zh-Hant" : "zh-Hans";
+    for (const code of DATA_LOCALES) {
+        if (displayLocaleTag(code).split("-")[0] === language) return code;
     }
     return "en";
 }

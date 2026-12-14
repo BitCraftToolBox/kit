@@ -98,7 +98,8 @@ export interface SupervisorOptions {
     reconnect?: ReconnectMode;
     /**
      * Forget the stored token when a dial that used one fails before connecting, so the retry is
-     * anonymous. For tokens that expire (OIDC); a long-running service should keep its identity.
+     * anonymous. For tokens that expire (OIDC), and anonymous tokens a reinstalled server no longer
+     * accepts; a long-running service should keep its identity.
      */
     dropTokenOnConnectError?: boolean;
     /** Called on every status or error change, after the change. */
@@ -244,7 +245,7 @@ export function createSupervisedConnection<TConn extends AnyDbConnection>(
                         log.warn("reconnect attempt failed; the SDK retries", {retryInMs});
                         return;
                     }
-                    if (options.dropTokenOnConnectError && token !== undefined && identity === null) {
+                    if (options.dropTokenOnConnectError && token !== undefined) {
                         options.tokens.clear(tokenKey);
                     }
                     scheduleReconnect(`connect error: ${describe(cause)}`);

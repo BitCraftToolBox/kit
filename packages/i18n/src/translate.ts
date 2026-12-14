@@ -59,11 +59,24 @@ export function translateRow<T extends object>(row: T, fields: readonly Translat
  */
 export function interpolate(template: string, values: Record<string, unknown> | readonly unknown[] | undefined): string {
     if (!values) return template;
-    const ordered = Array.isArray(values) ? values : Object.values(values);
+    // Keys in order: array indices, or the object's own keys. A placeholder takes its own key when
+    // there is one, else the first key that no placeholder in the template names.
+    const keys = Object.keys(values);
+    const own = new Set(keys);
     const named = values as Record<string, unknown>;
+    const taken = new Set<string>();
+    for (const [, name] of template.matchAll(/\{(\w+)\}/g)) if (own.has(name!)) taken.add(name!);
     let next = 0;
     return template.replace(/\{(\w+)\}/g, (placeholder, name: string) => {
-        const value = name in named ? named[name] : ordered[next++];
+        let key: string | undefined;
+        if (own.has(name)) key = name;
+        else {
+            while (next < keys.length && taken.has(keys[next]!)) next++;
+            key = keys[next];
+            if (key !== undefined) taken.add(key);
+        }
+        if (key === undefined) return placeholder;
+        const value = named[key];
         return value === undefined ? placeholder : String(value);
     });
 }

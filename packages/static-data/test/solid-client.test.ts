@@ -13,10 +13,10 @@ const rowType = AlgebraicType.Product({elements: [field("id", AlgebraicType.I32)
 type Row = {id: number; name: string};
 const things = defineTable<Row>("thing_desc", {algebraicType: rowType});
 
-function source(rows: Row[], fail = false): DataSource {
+function source(rows: Row[], fail: boolean | (() => boolean) = false): DataSource {
     return {
         async bytes() {
-            if (fail) throw new Error("boom");
+            if (typeof fail === "function" ? fail() : fail) throw new Error("boom");
             const writer = new BinaryWriter(64);
             AlgebraicType.makeSerializer(AlgebraicType.Array(rowType))(writer, rows);
             return writer.getBuffer();
@@ -27,7 +27,7 @@ function source(rows: Row[], fail = false): DataSource {
 
 // Runs under `--conditions=browser` (npm run test:solid), which selects Solid's client build.
 describe("solidTable (client)", {skip: isServer && "needs --conditions=browser"}, () => {
-    it("loads into a signal and follows later loads of the same table", async () => {
+    it("loads into a signal that other tables over the same store share", async () => {
         const store = createStaticStore({source: source([{id: 1, name: "Wood"}]), codec: bsatn()});
         const table = solidTable(store, things);
         assert.equal(table.loading(), true);
@@ -50,10 +50,15 @@ describe("solidTable (client)", {skip: isServer && "needs --conditions=browser"}
         assert.equal(table.get()?.[0].name, "Wood!");
     });
 
-    it("reports a failed load", async () => {
-        const table = solidTable(createStaticStore({source: source([], true), codec: bsatn()}), things);
+    it("reports a failed load and retries on the next load", async () => {
+        let fail = true;
+        const table = solidTable(createStaticStore({source: source([{id: 1, name: "Wood"}], () => fail), codec: bsatn()}), things);
         await table.load();
         assert.equal(table.loading(), false);
         assert.match(String(table.error()), /boom/);
+        fail = false;
+        await table.load();
+        assert.equal(table.error(), undefined);
+        assert.equal(table.get()?.[0].name, "Wood");
     });
 });

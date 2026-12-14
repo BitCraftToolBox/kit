@@ -29,6 +29,11 @@ export function parseCsv(text: string): string[][] {
                 i = end + 1;
                 break;
             }
+            // Malformed: text after the closing quote stays in the cell, up to the next delimiter.
+            let rest = i;
+            while (rest < n && text[rest] !== "," && text[rest] !== "\n" && text[rest] !== "\r") rest++;
+            value += text.slice(i, rest);
+            i = rest;
             cell = value;
         } else {
             let end = i;

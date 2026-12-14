@@ -24,7 +24,7 @@ const RegistryContext = createContext<ConnectionRegistry>();
 
 /**
  * Provides `registry`, or a new one (localStorage tokens in the browser; never dials on the
- * server) disposed with the provider.
+ * server). Either way the provider disposes it on cleanup. `registry` is read once.
  */
 export function RegistryProvider(props: {registry?: ConnectionRegistry; graceMs?: number; children: JSX.Element}) {
     const registry = untrack(() => props.registry) ?? createRegistry({
@@ -32,7 +32,7 @@ export function RegistryProvider(props: {registry?: ConnectionRegistry; graceMs?
         graceMs: untrack(() => props.graceMs),
         ssr: isServer,
     });
-    if (!untrack(() => props.registry)) onCleanup(() => registry.dispose());
+    onCleanup(() => registry.dispose());
     return createComponent(RegistryContext.Provider, {
         value: registry,
         get children() {

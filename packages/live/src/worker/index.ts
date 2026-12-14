@@ -8,7 +8,8 @@
  *     serveSharedRegistry({servers: [PRISM_SERVER]});
  *
  * Each tab's claims are released when it says goodbye (`pagehide`) or stops pinging, since a
- * `MessagePort` reports no close of its own.
+ * `MessagePort` reports no close of its own. A tab that was only silent (a throttled background tab,
+ * or one restored from the back/forward cache) is told to `rejoin` on its next message.
  */
 import type {Logger} from "../log.ts";
 import {silentLogger} from "../log.ts";
@@ -67,7 +68,7 @@ export function createConnectionHost(options: HostOptions): ConnectionHost {
     }
 
     // Every tab hears every connection's state; one watcher per connection.
-    const watched = new Set<string>();
+    const watched = new WeakSet<LiveConnection<any>>();
     function connection(serverKey: string, token?: string): LiveConnection<any> | null {
         const server = servers.get(serverKey);
         if (!server) {
@@ -76,8 +77,8 @@ export function createConnectionHost(options: HostOptions): ConnectionHost {
         }
         if (token !== undefined && tokens.read(tokenKey(server)) === undefined) memory.set(tokenKey(server), token);
         const live = registry.get(server);
-        if (!watched.has(serverKey)) {
-            watched.add(serverKey);
+        if (!watched.has(live)) {
+            watched.add(live);
             live.onChange(() => broadcast(stateOf(live)));
         }
         return live;
@@ -86,32 +87,44 @@ export function createConnectionHost(options: HostOptions): ConnectionHost {
     return {
         registry,
         connect(port) {
-            ports.add(port);
             const claims = new Map<number, () => void>();
             const disposers = new Map<number, ResourceRequest>();
             let lastSeen = Date.now();
             const timeoutMs = options.tabTimeoutMs ?? TAB_TIMEOUT_MS;
+            let watchdog: ReturnType<typeof setInterval> | null = null;
 
             const releaseAll = () => {
                 for (const release of claims.values()) release();
                 claims.clear();
                 disposers.clear();
             };
-            const watchdog = setInterval(() => {
-                if (Date.now() - lastSeen < timeoutMs) return;
-                log.info("tab went silent; releasing its claims", {claims: claims.size});
-                releaseAll();
-                ports.delete(port);
-                clearInterval(watchdog);
-                port.close?.();
-            }, Math.min(timeoutMs, PING_INTERVAL_MS));
-            (watchdog as {unref?(): void}).unref?.();
+            // While the tab is served: its claims are in force and it hears broadcasts. A silent tab
+            // is suspended (claims released, port kept open) until its next message.
+            const serve = () => {
+                ports.add(port);
+                watchdog = setInterval(() => {
+                    if (Date.now() - lastSeen < timeoutMs) return;
+                    log.info("tab went silent; releasing its claims", {claims: claims.size});
+                    releaseAll();
+                    ports.delete(port);
+                    if (watchdog) clearInterval(watchdog);
+                    watchdog = null;
+                }, Math.min(timeoutMs, PING_INTERVAL_MS));
+                (watchdog as {unref?(): void}).unref?.();
+            };
+            serve();
 
             const post = (message: HostMessage, transfer?: Transferable[]) => port.postMessage(message, transfer);
 
             port.addEventListener("message", event => {
                 lastSeen = Date.now();
                 const message = event.data as TabMessage;
+                if (!watchdog && message.t !== "bye") {
+                    serve();
+                    post({t: "rejoin"});
+                }
+                // A claim the tab re-sends (rejoin, back/forward cache) that is still in force.
+                if ((message.t === "hold" || message.t === "request" || message.t === "listen") && claims.has(message.id)) return;
                 switch (message.t) {
                     case "ping":
                         return;
@@ -194,6 +207,7 @@ export function createConnectionHost(options: HostOptions): ConnectionHost {
                 }
             });
             port.start?.();
+            post({t: "hello"});
         },
     };
 }
