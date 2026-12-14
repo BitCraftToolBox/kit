@@ -11,8 +11,13 @@
  *
  * The token key is `<label>:<uri>/<database>/auth_token`. Changing a label therefore means a new
  * identity unless the stored token is renamed too.
+ *
+ * `reconnect: "sdk"` hands drops of an established connection to the SDK's
+ * `withAutomaticReconnect` (same connection object, subscriptions replayed, cache diffed); the
+ * supervisor still retries a failed first dial and any loss the SDK gives up on. It needs server
+ * support for session IDs and batched subscriptions.
  */
-import type {DbConnectionBuilder, DbConnectionImpl} from "spacetimedb";
+import type {DbConnectionBuilder, DbConnectionImpl, Identity} from "spacetimedb";
 
 import type {Logger} from "./log.ts";
 import type {TokenStore} from "./token-store.ts";
@@ -35,6 +40,9 @@ export interface ConnectedContext {
     isCurrent(): boolean;
 }
 
+/** Who reconnects a dropped connection: the supervisor (new connection object) or the SDK (same object). */
+export type ReconnectMode = "supervisor" | "sdk";
+
 export interface ConnectionSpec<TConn extends AnyDbConnection> {
     label: string;
     uri: string;
@@ -52,6 +60,15 @@ export interface ConnectionSpec<TConn extends AnyDbConnection> {
      * after the token is stored. Return a teardown (typically `() => sub.unsubscribe()`).
      */
     onConnected(conn: TConn, ctx: ConnectedContext): Teardown | void;
+    /**
+     * `reconnect: "sdk"` only: the SDK re-established the same connection and is replaying its
+     * subscriptions. Every subscription's `onApplied` fires again once the replay is applied, and
+     * the replay's row callbacks carry the `SubscribeApplied` tag. Status is `syncing` until
+     * `ctx.setLive()`.
+     */
+    onReconnected?(conn: TConn, ctx: ConnectedContext): void;
+    /** `reconnect: "sdk"` only: the connection dropped and the SDK is retrying. Subscriptions stay registered. */
+    onInterrupted?(conn: TConn): void;
 }
 
 export interface SupervisedConnection<TConn extends AnyDbConnection> {
@@ -62,6 +79,8 @@ export interface SupervisedConnection<TConn extends AnyDbConnection> {
     readonly connection: TConn | null;
     /** True once the initial subscription has been applied. */
     readonly isLive: boolean;
+    /** The identity of the current connection, from its last connect. */
+    readonly identity: Identity | null;
     start(): void;
     /** Drop the current connection and dial again immediately, resetting backoff. */
     reconnect(): void;
@@ -75,6 +94,15 @@ export interface SupervisorOptions {
     /** First reconnect delay. Doubles per consecutive failure, capped at `maxDelayMs`. */
     delayMs: number;
     maxDelayMs: number;
+    /** Default `"supervisor"`. See the file header. */
+    reconnect?: ReconnectMode;
+    /**
+     * Forget the stored token when a dial that used one fails before connecting, so the retry is
+     * anonymous. For tokens that expire (OIDC); a long-running service should keep its identity.
+     */
+    dropTokenOnConnectError?: boolean;
+    /** Called on every status or error change, after the change. */
+    onStatus?(status: ConnectionStatus, error: string | null): void;
 }
 
 export function createSupervisedConnection<TConn extends AnyDbConnection>(
@@ -90,6 +118,15 @@ export function createSupervisedConnection<TConn extends AnyDbConnection>(
     let status: ConnectionStatus = "idle";
     let error: string | null = null;
     let isLive = false;
+    let identity: Identity | null = null;
+    const sdkReconnect = options.reconnect === "sdk";
+
+    function setStatus(next: ConnectionStatus, nextError: string | null = error): void {
+        if (next === status && nextError === error) return;
+        status = next;
+        error = nextError;
+        options.onStatus?.(status, error);
+    }
     let stopped = false;
     let attempt = 0;
     // See the file header: every callback captures this and bails if it has moved on.
@@ -135,9 +172,9 @@ export function createSupervisedConnection<TConn extends AnyDbConnection>(
         // and a brief outage escalates to the maximum delay in half the intended time.
         generation += 1;
         clearReconnectTimer();
-        status = "error";
-        error = message;
+        teardown();
         attempt += 1;
+        setStatus("error", message);
         const delay = nextDelayMs();
         log.warn(message, {retryInMs: delay, attempt});
         reconnectTimer = setTimeout(() => {
@@ -152,16 +189,15 @@ export function createSupervisedConnection<TConn extends AnyDbConnection>(
         if (stopped) return;
 
         const gen = ++generation;
-        status = "connecting";
+        setStatus("connecting");
         log.info("dialing", {uri: spec.uri, database: spec.database});
 
         const ctx: ConnectedContext = {
             isCurrent: () => gen === generation && !stopped,
             setLive: () => {
                 if (gen !== generation || stopped) return;
-                status = "live";
-                error = null;
                 isLive = true;
+                setStatus("live", null);
                 // Only a *fully* established connection resets backoff. Resetting it in
                 // `onConnect` would turn a module that accepts sockets and then fails every
                 // subscription into a tight reconnect loop.
@@ -170,34 +206,63 @@ export function createSupervisedConnection<TConn extends AnyDbConnection>(
             },
             setError: message => {
                 if (gen !== generation || stopped) return;
-                status = "error";
-                error = message;
+                setStatus("error", message);
                 log.error(message);
             },
         };
 
+        let token: string | undefined;
         try {
-            connection = spec.builder()
+            token = options.tokens.read(tokenKey);
+            let builder = spec.builder()
                 .withUri(spec.uri)
                 .withDatabaseName(spec.database)
-                .withToken(options.tokens.read(tokenKey))
-                .onConnect((conn, identity, token) => {
+                .withToken(token)
+                .onConnect((conn, id, newToken) => {
                     if (gen !== generation || stopped) return;
-                    options.tokens.write(tokenKey, token);
-                    status = "syncing";
-                    error = null;
-                    log.info("connected", {identity: identity.toHexString()});
+                    options.tokens.write(tokenKey, newToken);
+                    identity = id;
+                    setStatus("syncing", null);
+                    log.info("connected", {identity: id.toHexString()});
                     teardownSubscriptions = spec.onConnected(conn, ctx) ?? null;
                 })
-                .onDisconnect((_ctx, cause) => {
+                .onDisconnect((_ctx, cause, _attempt, retryInMs) => {
                     if (gen !== generation || stopped) return;
+                    if (sdkReconnect && retryInMs !== undefined) {
+                        isLive = false;
+                        setStatus("error", `disconnected: ${describe(cause)}`);
+                        log.warn("disconnected; the SDK is reconnecting", {retryInMs});
+                        if (connection) spec.onInterrupted?.(connection);
+                        return;
+                    }
                     scheduleReconnect(`disconnected: ${describe(cause)}`);
                 })
-                .onConnectError((_ctx, cause) => {
+                .onConnectError((_ctx, cause, _attempt, retryInMs) => {
                     if (gen !== generation || stopped) return;
+                    if (sdkReconnect && retryInMs !== undefined) {
+                        setStatus("error", `connect error: ${describe(cause)}`);
+                        log.warn("reconnect attempt failed; the SDK retries", {retryInMs});
+                        return;
+                    }
+                    if (options.dropTokenOnConnectError && token !== undefined && identity === null) {
+                        options.tokens.clear(tokenKey);
+                    }
                     scheduleReconnect(`connect error: ${describe(cause)}`);
-                })
-                .build();
+                });
+            if (sdkReconnect) {
+                builder = builder
+                    .withAutomaticReconnect({minDelayMs: options.delayMs, maxDelayMs: options.maxDelayMs})
+                    .onAutomaticReconnect((conn, id, newToken) => {
+                        if (gen !== generation || stopped) return;
+                        options.tokens.write(tokenKey, newToken);
+                        identity = id;
+                        isLive = false;
+                        setStatus("syncing", null);
+                        log.info("reconnected by the SDK", {identity: id.toHexString()});
+                        spec.onReconnected?.(conn, ctx);
+                    });
+            }
+            connection = builder.build();
         } catch (cause) {
             // `build()` can throw synchronously (bad URI, bad module name); that path never fires
             // `onConnectError`, so it needs its own retry or the supervisor would silently die.
@@ -219,6 +284,9 @@ export function createSupervisedConnection<TConn extends AnyDbConnection>(
         get isLive() {
             return isLive;
         },
+        get identity() {
+            return identity;
+        },
         start() {
             if (stopped) throw new Error(`connection ${spec.label} was stopped and cannot restart`);
             if (status !== "idle") return;
@@ -232,7 +300,7 @@ export function createSupervisedConnection<TConn extends AnyDbConnection>(
             stopped = true;
             clearReconnectTimer();
             teardown();
-            status = "stopped";
+            setStatus("stopped", null);
         },
     };
 }

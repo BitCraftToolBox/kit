@@ -10,3 +10,6 @@ export interface Logger {
     /** A child logger scoped under this one. The supervisor calls it with the connection label. */
     child(name: string): Logger;
 }
+
+/** Discards everything. The default where a logger is optional. */
+export const silentLogger: Logger = {debug() {}, info() {}, warn() {}, error() {}, child: () => silentLogger};

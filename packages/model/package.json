@@ -1,0 +1,17 @@
+{
+  "name": "@bctb/model",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": false,
+  "description": "BitCraft game rules over typed binding rows, such as crafting recipe display names. The root export is framework-free.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "peerDependencies": {
+    "spacetimedb": "^2.14.0"
+  },
+  "dependencies": {
+    "@bctb/bindings": "*"
+  }
+}

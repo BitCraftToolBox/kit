@@ -40,21 +40,21 @@ export function makeDeserializer(ty: AlgebraicType): Deserializer {
         case "Product": {
             const elements = ty.value.elements;
             if (elements.length === 0) return () => ({});
-            if (elements.length === 1 && Object.hasOwn(SPECIAL_PRODUCTS, elements[0].name!)) {
-                return SPECIAL_PRODUCTS[elements[0].name!];
+            if (elements.length === 1 && Object.hasOwn(SPECIAL_PRODUCTS, elements[0]!.name!)) {
+                return SPECIAL_PRODUCTS[elements[0]!.name!]!;
             }
             const names = elements.map(e => e.name!);
             const fields = elements.map(e => makeDeserializer(e.algebraicType));
             return reader => {
                 const row: Record<string, any> = {};
-                for (let i = 0; i < names.length; i++) row[names[i]] = fields[i](reader);
+                for (let i = 0; i < names.length; i++) row[names[i]!] = fields[i]!(reader);
                 return row;
             };
         }
         case "Sum": {
             const variants = ty.value.variants;
-            if (variants.length === 2 && variants[0].name === "some" && variants[1].name === "none") {
-                const some = makeDeserializer(variants[0].algebraicType);
+            if (variants.length === 2 && variants[0]!.name === "some" && variants[1]!.name === "none") {
+                const some = makeDeserializer(variants[0]!.algebraicType);
                 return reader => {
                     const tag = reader.readU8();
                     if (tag === 0) return some(reader);
@@ -62,9 +62,9 @@ export function makeDeserializer(ty: AlgebraicType): Deserializer {
                     throw new Error(`Invalid option tag ${tag}`);
                 };
             }
-            if (variants.length === 2 && variants[0].name === "ok" && variants[1].name === "err") {
-                const ok = makeDeserializer(variants[0].algebraicType);
-                const err = makeDeserializer(variants[1].algebraicType);
+            if (variants.length === 2 && variants[0]!.name === "ok" && variants[1]!.name === "err") {
+                const ok = makeDeserializer(variants[0]!.algebraicType);
+                const err = makeDeserializer(variants[1]!.algebraicType);
                 return reader => {
                     const tag = reader.readU8();
                     if (tag === 0) return {ok: ok(reader)};
@@ -77,7 +77,7 @@ export function makeDeserializer(ty: AlgebraicType): Deserializer {
             return reader => {
                 const tag = reader.readU8();
                 if (tag >= names.length) throw new Error(`Invalid sum tag ${tag}`);
-                return {tag: names[tag], value: payloads[tag](reader)};
+                return {tag: names[tag], value: payloads[tag]!(reader)};
             };
         }
         case "Array": {
@@ -93,6 +93,6 @@ export function makeDeserializer(ty: AlgebraicType): Deserializer {
         case "Ref":
             throw new Error("Cannot deserialize Ref types without a typespace");
         default:
-            return PRIMITIVES[ty.tag];
+            return PRIMITIVES[ty.tag]!;
     }
 }

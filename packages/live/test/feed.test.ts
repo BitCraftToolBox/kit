@@ -1,55 +1,57 @@
-import {test} from "node:test";
+import {createCoalescer, fanOut, feedListener, keyedFeed} from "@bctb/live";
 import assert from "node:assert/strict";
-import {attachFeed, createCoalescer, keyedFeed, type RowEvents} from "@bctb/live";
+import {test} from "node:test";
 
 type Row = {id: number; v: string};
-type Ctx = {event: {tag: string}};
 
-function fakeTable() {
-    const cbs: {insert?: (c: Ctx, r: Row) => void; delete?: (c: Ctx, r: Row) => void; update?: (c: Ctx, a: Row, b: Row) => void} = {};
-    const table: RowEvents<Row> = {
-        onInsert: cb => void (cbs.insert = cb),
-        onDelete: cb => void (cbs.delete = cb),
-        onUpdate: cb => void (cbs.update = cb),
-    };
-    return {table, cbs};
+function keyed() {
+    const rows = new Map<number, Row>();
+    const feed = keyedFeed<Row>(r => r.id, r => rows.set(r.id, r), r => rows.delete(r.id), () => rows.clear());
+    return {rows, feed};
 }
 
-const tx: Ctx = {event: {tag: "Transaction"}};
-const applied: Ctx = {event: {tag: "SubscribeApplied"}};
-
-test("attachFeed forwards accepted events into a keyed feed", () => {
-    const rows = new Map<number, Row>();
-    const feed = keyedFeed<Row>(r => r.id, r => rows.set(r.id, r), r => rows.delete(r.id));
-    const {table, cbs} = fakeTable();
-    let changes = 0;
-    attachFeed(table, feed, ctx => ctx.event.tag !== "SubscribeApplied", () => changes++, (a, b) => a.v !== b.v);
-
-    cbs.insert!(applied, {id: 1, v: "skip"});
-    assert.equal(rows.size, 0);
-
-    cbs.insert!(tx, {id: 1, v: "a"});
-    cbs.update!(tx, {id: 1, v: "a"}, {id: 1, v: "a"});
-    assert.equal(changes, 1, "an unchanged update does not report a change");
-
-    cbs.update!(tx, {id: 1, v: "a"}, {id: 2, v: "b"});
-    assert.deepEqual([...rows.keys()], [2], "a key move removes the old key");
-    cbs.delete!(tx, {id: 2, v: "b"});
-    assert.equal(rows.size, 0);
-    assert.equal(changes, 3);
+test("keyedFeed reset replaces everything", () => {
+    const {rows, feed} = keyed();
+    feed.insert({id: 9, v: "old"});
+    feed.reset([{id: 1, v: "a"}]);
+    assert.deepEqual([...rows.keys()], [1]);
 });
 
-test("coalescer runs only when marked, and flush runs immediately", async () => {
+test("keyedFeed update that moves a key removes the old one", () => {
+    const {rows, feed} = keyed();
+    feed.insert({id: 1, v: "a"});
+    feed.update({id: 1, v: "a"}, {id: 2, v: "a"});
+    assert.deepEqual([...rows.keys()], [2]);
+});
+
+test("feedListener applies deletes before inserts and reports only non-empty batches", () => {
+    const {rows, feed} = keyed();
+    let changes = 0;
+    const listener = feedListener(feed, () => changes++);
+    listener.reset([{id: 1, v: "a"}]);
+    listener.batch({table: "t", inserts: [{id: 1, v: "b"}], deletes: [{id: 1, v: "a"}], updates: []});
+    listener.batch({table: "t", inserts: [], deletes: [], updates: []});
+    assert.deepEqual(rows.get(1), {id: 1, v: "b"});
+    assert.equal(changes, 2);
+});
+
+test("fanOut gives every listener the same snapshot", () => {
+    const a = keyed();
+    const b = keyed();
+    const listener = fanOut(feedListener(a.feed), feedListener(b.feed));
+    listener.reset(new Map([[1, {id: 1, v: "a"}]]).values());
+    assert.equal(a.rows.size, 1);
+    assert.equal(b.rows.size, 1);
+});
+
+test("coalescer runs only when marked", async () => {
     let runs = 0;
     const c = createCoalescer(() => runs++, 5);
     c.start();
     await new Promise(r => setTimeout(r, 20));
     assert.equal(runs, 0);
     c.mark();
-    c.mark();
     await new Promise(r => setTimeout(r, 20));
     assert.equal(runs, 1);
-    c.flush();
-    assert.equal(runs, 2);
     c.stop();
 });

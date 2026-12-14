@@ -3,12 +3,22 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "description": "Live SpacetimeDB connections for long-running processes: a supervised, self-healing connection over a generated DbConnection builder, token stores, row feeds and a coalescer. The root export is framework-free; ./node adds the file token store.",
+  "description": "Live SpacetimeDB connections: a supervised connection over a generated DbConnection builder, a registry of shared connections with reference-counted resources and row feeds, token stores and a coalescer. The root export is framework-free; ./node adds the file token store, ./solid the Solid bindings, ./testing a fake connection.",
   "exports": {
     ".": "./src/index.ts",
-    "./node": "./src/node/index.ts"
+    "./node": "./src/node/index.ts",
+    "./solid": "./src/solid/index.ts",
+    "./worker": "./src/worker/index.ts",
+    "./remote": "./src/remote/index.ts",
+    "./testing": "./src/testing/fake-connection.ts"
   },
   "peerDependencies": {
+    "solid-js": "^1.9.0",
     "spacetimedb": "^2.14.0"
+  },
+  "peerDependenciesMeta": {
+    "solid-js": {
+      "optional": true
+    }
   }
 }

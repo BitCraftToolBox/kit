@@ -86,7 +86,7 @@ export function createStaticStore({source, codec}: StaticStoreOptions): StaticSt
             const results = await Promise.allSettled(defs.map(load));
             const failed: TableLoadError[] = [];
             results.forEach((r, i) => {
-                if (r.status === "rejected") failed.push({table: defs[i].name, error: r.reason});
+                if (r.status === "rejected") failed.push({table: defs[i]!.name, error: r.reason});
             });
             return failed;
         },

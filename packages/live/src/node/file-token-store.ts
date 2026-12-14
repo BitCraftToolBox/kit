@@ -3,7 +3,7 @@
  *
  * These are credentials. The directory is created 0700 and files 0600; nothing here is ever logged.
  */
-import {mkdirSync, readFileSync, writeFileSync} from "node:fs";
+import {mkdirSync, readFileSync, rmSync, writeFileSync} from "node:fs";
 import path from "node:path";
 
 import type {TokenStore} from "../token-store.ts";
@@ -36,6 +36,9 @@ export function createFileTokenStore(dir: string): TokenStore {
         write(key, token) {
             ensure();
             writeFileSync(path.join(dir, fileNameFor(key)), token, {encoding: "utf8", mode: 0o600});
+        },
+        clear(key) {
+            rmSync(path.join(dir, fileNameFor(key)), {force: true});
         },
     };
 }
