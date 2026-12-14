@@ -3,6 +3,7 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
+  "sideEffects": false,
   "description": "Generated BitCraft client bindings for SpacetimeDB SDK 2.x. region/ and global/ are git submodules of BitCraft_Bindings (branches ts-region-2 and ts-global-2); never edit them in place.",
   "exports": {
     "./region/*": "./region/src/*.ts",

@@ -8,10 +8,12 @@
   ],
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
-    "test": "node --import tsx --test \"packages/*/test/*.test.ts\""
+    "test": "node --import tsx --test \"packages/*/test/*.test.ts\" && npm run test:solid",
+    "test:solid": "node --conditions=browser --import tsx --test \"packages/*/test/solid-*.test.ts\""
   },
   "devDependencies": {
     "@types/node": "^26.1.2",
+    "solid-js": "^1.9.5",
     "spacetimedb": "2.14.0",
     "tsx": "^4.20.6",
     "typescript": "^7.0.2"

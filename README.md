@@ -11,7 +11,10 @@ The packages export raw `.ts`, with no build step.
 | `@bctb/prism-bindings` | Generated bindings for prism's `relay-module`. Import `@bctb/prism-bindings` (connection, tables) or `@bctb/prism-bindings/types`. |
 | `@bctb/live` | Live connections for long-running processes. Root: `createSupervisedConnection` (token persistence, jittered backoff, generation-guarded callbacks), `createCoalescer`, `attachFeed`/`keyedFeed`, the `TokenStore` interface and `createMemoryTokenStore`. `@bctb/live/node`: `createFileTokenStore`. Module-agnostic: the caller's `ConnectionSpec` passes the generated `DbConnection.builder` and subscribes in `onConnected`; the supervisor sets the URI, database, token and connection callbacks. |
 
-Import row types from `…/types`, not from `…/index`: the index pulls in every table, reducer and procedure.
+| `@bctb/static-data` | Static game data. Root: `defineTable(name, RowType)`, `httpSource`/`DataSource`, the `bsatn({noEval})` codec (`noEval` for Workers and strict CSP), `createStaticStore` (load once, shared in-flight loads, only successes cached, `index`/`multi`/`tagOrdinals` lookups, `derived(defs, build)` over several tables, `subscribe` fired whenever a table's rows change). Rows are replaced, never mutated: keep accessors, not the arrays or maps they return and the pure `indexBy`/`groupBy`/`memoByRows`/`tagOrdinals`. `./node`: `fsSource(dir)`. `./solid`: `solidTable(store, def, {transform})` (on the client a signal that follows the store; on the server direct store reads), `tablesReady`, `loadProgress`. |
+| `@bctb/i18n` | Game-data text in the game's own per-locale catalogs (`BitCraft_Assets/I18N/<locale>.csv`). Root, locale passed explicitly: `DATA_LOCALES`, `dataLocaleFor`/`displayLocaleTag`, `loadGameCatalog`/`parseGameCatalog`, `createTranslator` (`text`, `template`, `row`, `rows`), `translateRow`/`sourceRow`, `TRANSLATABLE_FIELDS`, the tag → English name tables (`rarityName`, `equipmentSlotName`, …; each cites its client source), `characterStatNames`/`statName` over `character_stat_desc` rows, `interpolate`, `collatorFor`. `./solid`: `createGameText({source})`, the client's active data locale, which switches only once the catalog has loaded; its `rows` fits `solidTable`'s `transform`. |
+
+Import row types from `…/types`, not from `…/index`: the index pulls in every table, reducer and procedure. `@bctb/bindings` declares `"sideEffects": false`; with automata's `/*#__PURE__*/` annotations on `types.ts`, bundlers drop the row types an app never imports.
 
 ## Using the kit in an app
 
@@ -35,6 +38,6 @@ Regenerate the relay bindings from prism with `just generate-kit-bindings` (writ
 
 ```sh
 npm install
-npm test          # node --test, through tsx
+npm test          # node --test through tsx, then the Solid client tests under --conditions=browser
 npm run typecheck
 ```

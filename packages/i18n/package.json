@@ -1,0 +1,23 @@
+{
+  "name": "@bctb/i18n",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Translation of BitCraft game-data text through the game's own per-locale catalogs: locale codes, catalog loading, row translation, tag vocabulary and collation. The root export is framework-free and takes the locale explicitly; ./solid adds the client's reactive active-locale state.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./solid": "./src/solid/index.ts"
+  },
+  "peerDependencies": {
+    "solid-js": "^1.9.0",
+    "spacetimedb": "^2.14.0"
+  },
+  "peerDependenciesMeta": {
+    "solid-js": {
+      "optional": true
+    }
+  },
+  "dependencies": {
+    "@bctb/bindings": "*"
+  }
+}
