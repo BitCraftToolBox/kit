@@ -1,0 +1,1541 @@
+{
+  "a_i_debug_state": {
+    "target_entity_id": "-> target_state (heuristic)"
+  },
+  "ability_custom_desc": {
+    "buffs.buff_id": "-> buff_desc",
+    "input_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "linked_ability_buff_desc_id": "-> buff_desc",
+    "output_item_stacks.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "profession_hit_skill_id": "-> skill_desc",
+    "required_buff_ids": "-> buff_desc (requires)",
+    "spawned_placeables.placeable_id": "-> placeable_desc (spawns)"
+  },
+  "ability_state": {
+    "ability.AddToToolbelt_": "-> item_desc",
+    "ability.CombatAction_": "-> combat_action_desc",
+    "ability.Custom_": "-> ability_custom_desc",
+    "ability.DeployableDeploy_": "-> collectible_desc",
+    "ability.DeployableToggle_": "-> collectible_desc",
+    "ability.Eat_": "-> item_desc",
+    "ability.Emote_": "-> collectible_desc",
+    "ability.EquipPreset_": "ignored: equipment preset slot index",
+    "ability.Equip_": "-> item_desc",
+    "ability.PlaceablePlace_": "-> placeable_desc",
+    "ability.Prospecting_": "-> prospecting_desc",
+    "ability._Unsupported_": "ignored: placeholder variant",
+    "owner_entity_id": "-> player_state"
+  },
+  "ability_unlock_desc": {
+    "ability_data.AddToToolbelt_": "-> item_desc",
+    "ability_data.CombatAction_": "-> combat_action_desc",
+    "ability_data.Custom_": "-> ability_custom_desc",
+    "ability_data.DeployableDeploy_": "-> collectible_desc",
+    "ability_data.DeployableToggle_": "-> collectible_desc",
+    "ability_data.Eat_": "-> item_desc",
+    "ability_data.Emote_": "-> collectible_desc",
+    "ability_data.EquipPreset_": "ignored: equipment preset slot index",
+    "ability_data.Equip_": "-> item_desc",
+    "ability_data.PlaceablePlace_": "-> placeable_desc",
+    "ability_data.Prospecting_": "-> prospecting_desc",
+    "ability_data._Unsupported_": "ignored: placeholder variant",
+    "ability_type_enum_id": "ignored: ordinal of the ability_data variant, for indexing",
+    "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "required_claim_tech_id": "-> claim_tech_desc (requires)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)"
+  },
+  "achievement_desc": {
+    "cargo_disc": "-> cargo_desc (requires)",
+    "collectible_rewards": "-> collectible_desc (rewards)",
+    "crafting_disc": "-> crafting_recipe_desc (requires)",
+    "item_disc": "-> item_desc (requires)",
+    "requisites": "-> achievement_desc (requires)",
+    "resource_disc": "-> resource_desc (requires)",
+    "skill_id": "-> skill_desc (requires)"
+  },
+  "action_bar_state": {
+    "ability_entity_id": "-> ability_state (heuristic)",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "action_state": {
+    "action_id": "UNMAPPED",
+    "owner_entity_id": "UNMAPPED"
+  },
+  "active_buff_state": {
+    "active_buffs.buff_id": "-> buff_desc (heuristic)",
+    "entity_id": "-> player_state | enemy_state"
+  },
+  "active_environment_buff_state": {
+    "buff_id": "-> buff_desc (heuristic)",
+    "entity_id": "UNMAPPED"
+  },
+  "alert_state": {
+    "player_entity_id": "-> player_state (heuristic)",
+    "target_entity_id": "-> target_state (heuristic)"
+  },
+  "attached_herds_state": {
+    "entity_id": "-> resource_state | building_state | placeable_state",
+    "herds_entity_ids": "-> herd_state"
+  },
+  "attack_event": {
+    "attacker_entity_id": "UNMAPPED",
+    "combat_action_id": "-> combat_action_desc (heuristic)",
+    "defender_entity_id": "UNMAPPED"
+  },
+  "attack_impact_event": {
+    "timer.attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
+    "timer.combat_action_id": "-> combat_action_desc (heuristic)",
+    "timer.defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type",
+    "timer.scheduled_id": "UNMAPPED"
+  },
+  "attack_impact_timer": {
+    "attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
+    "combat_action_id": "-> combat_action_desc (heuristic)",
+    "defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
+  },
+  "attack_impact_timer_migrated": {
+    "attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
+    "combat_action_id": "-> combat_action_desc (heuristic)",
+    "defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
+  },
+  "attack_outcome_state": {
+    "entity_id": "-> player_state | enemy_state | building_state"
+  },
+  "attack_timer": {
+    "attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
+    "combat_action_id": "-> combat_action_desc (heuristic)",
+    "defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
+  },
+  "auto_claim_state": {
+    "owner_entity_id": "UNMAPPED"
+  },
+  "bank_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic)"
+  },
+  "barter_stall_inventory_event": {
+    "actor_entity_id": "UNMAPPED",
+    "added_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "removed_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "shop_entity_id": "UNMAPPED",
+    "trade_order_entity_id": "-> trade_order_state (heuristic)"
+  },
+  "barter_stall_state": {
+    "entity_id": "-> building_state | deployable_state_v2"
+  },
+  "buff_desc": {
+    "buff_type_id": "-> buff_type_desc",
+    "stats.id": "-> character_stat_desc"
+  },
+  "building_buff_activate_event": {
+    "actor_entity_id": "UNMAPPED",
+    "building_entity_id": "-> building_state (heuristic)",
+    "empire_entity_id": "-> empire_state (heuristic)"
+  },
+  "building_buff_desc": {
+    "buffs.buff_id": "-> buff_desc",
+    "building_id": "-> building_desc"
+  },
+  "building_claim_desc": {
+    "building_id": "-> building_desc"
+  },
+  "building_deconstruct_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.building_entity_id": "-> building_state (heuristic)"
+  },
+  "building_desc": {
+    "functions.allowed_item_id_per_slot": "-> cargo_desc (typed cargo storage: the cargo each slot accepts (pocket_swap_contents.rs))",
+    "functions.function_type": "-> building_function_type_mapping_desc",
+    "infrastructure_fuels.item_id": "-> item_desc (consumes)",
+    "infrastructure_fuels.outputs.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "infrastructure_placeable_interaction_ids": "-> placeable_interaction_desc"
+  },
+  "building_despawn_timer": {
+    "entity_id": "UNMAPPED"
+  },
+  "building_function_type_mapping_desc": {
+    "desc_ids": "-> building_desc",
+    "type_id": "-> building_type_desc"
+  },
+  "building_map_icon_desc": {
+    "building_id": "-> building_desc"
+  },
+  "building_nickname_state": {
+    "entity_id": "-> building_state"
+  },
+  "building_portal_desc": {
+    "building_id": "-> building_desc"
+  },
+  "building_repair_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.building_entity_id": "-> building_state (heuristic)"
+  },
+  "building_repairs_desc": {
+    "cargo_id": "-> cargo_desc (consumes)"
+  },
+  "building_spawn_desc": {
+    "building_id": "-> building_desc",
+    "enemy_type": "-> enemy_desc",
+    "spawn_ids": "-> Building: building_desc, Paving: paving_tile_desc, Resource: resource_desc, Chest: loot_chest_desc by spawn_type (spawns; only the first id is spawned, except chests, which pick one (building_spawn.rs))",
+    "traveler_type": "-> npc_desc"
+  },
+  "building_state": {
+    "building_description_id": "-> building_desc (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "constructed_by_player_entity_id": "-> player_state"
+  },
+  "buy_order_state": {
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "item_id": "-> item_desc | cargo_desc",
+    "item_type": "ignored: i32 discriminator for item_id",
+    "owner_entity_id": "-> player_state"
+  },
+  "cargo_desc": {
+    "on_destroy_yield_cargos": "-> cargo_desc (produces)",
+    "secondary_knowledge_id": "-> secondary_knowledge_desc"
+  },
+  "character_stats_state": {
+    "entity_id": "-> player_state"
+  },
+  "chat_message_state": {
+    "channel_id": "UNMAPPED",
+    "owner_entity_id": "-> player_state",
+    "target_id": "UNMAPPED",
+    "title_id": "-> collectible_desc"
+  },
+  "chest_rarity_desc": {
+    "loot_rarities.rarity": "-> loot_rarity_desc (chance of each loot table rarity (chest_rarity.rs))"
+  },
+  "claim_local_state": {
+    "building_description_id": "-> building_desc (heuristic)",
+    "entity_id": "-> claim_state"
+  },
+  "claim_local_supply_security_threshold_state": {
+    "entity_id": "-> claim_state"
+  },
+  "claim_member_state": {
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "claim_recruitment_state": {
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "required_skill_id": "-> skill_desc (heuristic)"
+  },
+  "claim_resupply_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.building_entity_id": "-> building_state (heuristic)",
+    "request.from_pocket.inventory_entity_id": "-> inventory_state (heuristic)"
+  },
+  "claim_state": {
+    "owner_building_entity_id": "-> building_state",
+    "owner_player_entity_id": "-> player_state"
+  },
+  "claim_tech_desc": {
+    "blocking_claim_techs": "-> claim_tech_desc (blocks)",
+    "input.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "requirements": "-> claim_tech_desc (requires)",
+    "unlocks_techs": "-> claim_tech_desc (unlocks)"
+  },
+  "claim_tech_state": {
+    "entity_id": "-> claim_state",
+    "learned": "UNMAPPED",
+    "scheduled_id": "UNMAPPED"
+  },
+  "claim_tech_unlock_timer": {
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "tech_id": "UNMAPPED"
+  },
+  "claim_tile_state": {
+    "claim_id": "-> claim_state"
+  },
+  "claim_treasury_event": {
+    "actor_entity_id": "UNMAPPED",
+    "claim_entity_id": "-> claim_state (heuristic)"
+  },
+  "closed_listing_state": {
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "owner_entity_id": "-> player_state"
+  },
+  "clothing_desc": {
+    "item_id": "-> collectible_desc (keyed by collectible id despite the name)"
+  },
+  "collect_stats_timer": {
+    "entity_id": "UNMAPPED"
+  },
+  "collectible_desc": {
+    "item_deed_id": "-> item_desc",
+    "required_knowledges_to_convert": "-> secondary_knowledge_desc (requires)",
+    "required_knowledges_to_use": "-> secondary_knowledge_desc (requires)"
+  },
+  "combat_action_desc": {
+    "level_requirement.skill_id": "-> skill_desc (requires)",
+    "player_animation_id": "ignored: client animation asset",
+    "self_buffs.buff_id": "-> buff_desc",
+    "target_buffs.buff_id": "-> buff_desc",
+    "weapon_type_requirements": "-> weapon_type_desc (requires)"
+  },
+  "combat_action_multi_hit_desc": {
+    "id": "-> combat_action_desc"
+  },
+  "combat_immunity_state": {
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)"
+  },
+  "combat_state": {
+    "entity_id": "-> player_state | enemy_state | building_state",
+    "last_performed_action_entity_id": "-> ability_state"
+  },
+  "compendium_resource_biomes": {
+    "biome": "-> biome_desc",
+    "resource_id": "-> resource_desc"
+  },
+  "construction_recipe_desc": {
+    "building_description_id": "-> building_desc (produces)",
+    "consumed_building": "-> building_desc (consumes)",
+    "consumed_cargo_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "discovery_triggers": "-> secondary_knowledge_desc (discovers)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "required_claim_tech_ids": "-> claim_tech_desc (requires)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "tool_requirements.tool_type": "-> tool_type_desc (requires)"
+  },
+  "construction_recipe_discovery_cargo_desc": {
+    "recipe_id": "-> construction_recipe_desc",
+    "requirement_id": "-> cargo_desc (discovers)"
+  },
+  "construction_recipe_discovery_item_desc": {
+    "recipe_id": "-> construction_recipe_desc",
+    "requirement_id": "-> item_desc (discovers)"
+  },
+  "construction_recipe_discovery_knowledge_desc": {
+    "recipe_id": "-> construction_recipe_desc",
+    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+  },
+  "contribution_loot_desc": {
+    "enemy_type_id": "-> enemy_desc",
+    "item_list_id": "-> item_list_desc (rewards)"
+  },
+  "contribution_state": {
+    "enemy_entity_id": "-> enemy_state (heuristic)",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "craft_completed_event": {
+    "actor_entity_id": "UNMAPPED",
+    "building_entity_id": "-> building_state (heuristic)",
+    "progressive_action_entity_id": "-> progressive_action_state (heuristic)",
+    "recipe_id": "UNMAPPED"
+  },
+  "craft_continue_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.progressive_action_entity_id": "-> progressive_action_state (heuristic)"
+  },
+  "craft_event": {
+    "actor_entity_id": "UNMAPPED",
+    "target_entity_id": "-> target_state (heuristic)"
+  },
+  "craft_initiate_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.building_entity_id": "-> building_state (heuristic)",
+    "request.recipe_id": "UNMAPPED"
+  },
+  "crafting_recipe_desc": {
+    "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
+    "building_requirement.building_type": "-> building_type_desc (requires)",
+    "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "crafted_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "discovery_triggers": "-> secondary_knowledge_desc (discovers)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "required_claim_tech_id": "-> claim_tech_desc (requires)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "self_buffs.buff_id": "-> buff_desc",
+    "tool_requirements.tool_type": "-> tool_type_desc (requires)"
+  },
+  "crafting_recipe_discovery_cargo_desc": {
+    "recipe_id": "-> crafting_recipe_desc",
+    "requirement_id": "-> cargo_desc (discovers)"
+  },
+  "crafting_recipe_discovery_item_desc": {
+    "recipe_id": "-> crafting_recipe_desc",
+    "requirement_id": "-> item_desc (discovers)"
+  },
+  "crafting_recipe_discovery_knowledge_desc": {
+    "recipe_id": "-> crafting_recipe_desc",
+    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+  },
+  "crumb_trail_contribution_lock_state": {
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)"
+  },
+  "crumb_trail_contribution_spent_state": {
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "crumb_trail_exposed_state": {
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "exposed_herd_entity_id": "-> herd_state"
+  },
+  "crumb_trail_state": {
+    "crumb_radiuses": "UNMAPPED",
+    "prize_entity_ids": "-> resource_state | herd_state"
+  },
+  "deconstruction_recipe_desc": {
+    "consumed_building": "-> building_desc (consumes)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "output_cargo_id": "ignored: unused; cargo output is in output_item_stacks (building_deconstruct.rs)",
+    "output_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "tool_requirements.tool_type": "-> tool_type_desc (requires)"
+  },
+  "deployable_appearance_override_desc": {
+    "collectible_id": "-> collectible_desc"
+  },
+  "deployable_collectible_state": {
+    "collectible_id": "-> collectible_desc (heuristic)",
+    "deployable_desc_id": "-> deployable_desc (heuristic)",
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic)",
+    "owner_entity_id": "-> player_state"
+  },
+  "deployable_deploy_start_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "deployable_desc": {
+    "deploy_from_collectible_id": "-> collectible_desc",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "pathfinding_id": "-> pathfinding_desc",
+    "player_animations_in_deployable_slots": "ignored: client animation assets",
+    "stats.id": "-> character_stat_desc"
+  },
+  "deployable_disembark_event": {
+    "actor_id": "UNMAPPED",
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+  },
+  "deployable_dismount_timer": {
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic)",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "deployable_mount_event": {
+    "actor_id": "UNMAPPED",
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+  },
+  "deployable_move_event": {
+    "actor_id": "UNMAPPED",
+    "request.deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+  },
+  "deployable_state_v2": {
+    "appearance_override_id": "-> deployable_appearance_override_desc",
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "deployable_description_id": "-> deployable_desc (heuristic)",
+    "owner_id": "-> player_state"
+  },
+  "deployable_store_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+  },
+  "destroy_dimension_network_timer": {
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic)"
+  },
+  "dimension_description_state": {
+    "dimension_id": "UNMAPPED",
+    "dimension_network_entity_id": "-> building_state",
+    "interior_instance_id": "-> interior_instance_desc (heuristic)"
+  },
+  "dimension_network_state": {
+    "building_id": "-> building_desc (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "entity_id": "-> building_state",
+    "entrance_dimension_id": "UNMAPPED",
+    "rent_entity_id": "-> rent_state (heuristic)"
+  },
+  "distant_visible_entity_desc": {
+    "description_id": "-> Building: building_desc, Enemy: enemy_desc, Npc: npc_desc, Resource: resource_desc, Player: player_state by entity_type"
+  },
+  "dropped_inventory_despawn_timer": {
+    "entity_id": "-> dropped_inventory_state"
+  },
+  "dropped_inventory_ownership_timer": {
+    "entity_id": "-> dropped_inventory_state"
+  },
+  "dropped_inventory_state": {
+    "active_timer_id": "-> dropped_inventory_despawn_timer | dropped_inventory_ownership_timer",
+    "entity_id": "-> inventory_state",
+    "owner_entity_id": "-> player_state"
+  },
+  "duel_despawn_timer": {
+    "entity_id": "UNMAPPED"
+  },
+  "duel_state": {
+    "acceptor_entity_id": "-> player_state",
+    "initiator_entity_id": "-> player_state",
+    "player_entity_ids": "-> player_state",
+    "victor": "-> player_state"
+  },
+  "elevator_desc": {
+    "building_id": "-> building_desc"
+  },
+  "emote_desc": {
+    "enabled_by_collectible_id": "-> collectible_desc",
+    "tool_type": "-> tool_type_desc"
+  },
+  "emote_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.emote_id": "-> emote_desc (heuristic)"
+  },
+  "empire_chunk_state": {
+    "empire_entity_id": "-> empire_state (heuristic)",
+    "watchtower_entity_id": "-> empire_node_state"
+  },
+  "empire_lowercase_name_state": {
+    "entity_id": "-> empire_state"
+  },
+  "empire_node_siege_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "empire_entity_id": "-> empire_state (heuristic)"
+  },
+  "empire_node_state": {
+    "empire_entity_id": "-> empire_state (heuristic)"
+  },
+  "empire_player_data_state": {
+    "empire_entity_id": "-> empire_state (heuristic)",
+    "entity_id": "-> player_state",
+    "rank": "-> empire_rank_desc"
+  },
+  "empire_rank_state": {
+    "empire_entity_id": "-> empire_state (heuristic)",
+    "rank": "-> empire_rank_desc"
+  },
+  "empire_resupply_node_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.building_entity_id": "-> building_state (heuristic)",
+    "request.from_pocket.inventory_entity_id": "-> inventory_state (heuristic)"
+  },
+  "empire_settlement_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "empire_entity_id": "-> empire_state (heuristic)"
+  },
+  "empire_state": {
+    "capital_building_entity_id": "-> building_state"
+  },
+  "empire_supplies_desc": {
+    "cargo_id": "-> cargo_desc"
+  },
+  "empire_territory_desc": {
+    "crown_collectible_id": "-> collectible_desc (rewards)",
+    "ranks": "ignored: member count unlocked per empire rank"
+  },
+  "enemy_ai_params_desc": {
+    "biome": "-> biome_desc",
+    "enemy_type": "-> enemy_desc"
+  },
+  "enemy_desc": {
+    "combat_actions_ids": "-> combat_action_desc",
+    "experience_per_damage_dealt.skill_id": "-> skill_desc",
+    "extracted_item_stacks.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "pathfinding_id": "-> pathfinding_desc",
+    "targeting_matrix_id": "-> targeting_matrix_desc"
+  },
+  "enemy_despawn_event": {
+    "enemy_type": "-> enemy_desc",
+    "entity_id": "UNMAPPED"
+  },
+  "enemy_despawn_timer": {
+    "attacker_entity_id": "UNMAPPED",
+    "entity_id": "UNMAPPED"
+  },
+  "enemy_mob_monitor_state": {
+    "enemy_type": "-> enemy_desc",
+    "entity_id": "-> enemy_state",
+    "herd_entity_id": "-> herd_state (heuristic)"
+  },
+  "enemy_move_event": {
+    "request.entity_id": "UNMAPPED"
+  },
+  "enemy_scaling_desc": {
+    "enemy_type_id": "-> enemy_desc"
+  },
+  "enemy_scaling_state": {
+    "enemy_scaling_id": "-> enemy_scaling_desc (heuristic)"
+  },
+  "enemy_state": {
+    "enemy_type": "-> enemy_desc",
+    "herd_entity_id": "-> herd_state (heuristic)"
+  },
+  "entity_attack_start_event": {
+    "request.attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
+    "request.combat_action_id": "-> combat_action_desc (heuristic)",
+    "request.defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
+  },
+  "environment_damage_event": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "environment_debuff_desc": {
+    "buff_id": "-> buff_desc"
+  },
+  "equipment_desc": {
+    "equipment_buff_id": "-> buff_desc",
+    "equipment_buff_skill_id": "-> skill_desc (SkillType; ANY applies to every skill (equipment_state.rs))",
+    "item_id": "-> item_desc",
+    "level_requirement.skill_id": "-> skill_desc (requires)",
+    "required_achievements": "-> achievement_desc (requires)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "stats.id": "-> character_stat_desc"
+  },
+  "equipment_preset_knowledge_desc": {
+    "knowledge_id": "-> secondary_knowledge_desc"
+  },
+  "equipment_preset_state": {
+    "equipment_slots.item.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "equipment_state": {
+    "entity_id": "-> player_state",
+    "equipment_slots.item.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type"
+  },
+  "experience_state": {
+    "entity_id": "-> player_state",
+    "experience_stacks.skill_id": "-> skill_desc (heuristic)"
+  },
+  "exploration_chunks_state_v2": {
+    "bitmap": "UNMAPPED",
+    "entity_id": "-> player_state"
+  },
+  "exposed_breadcrumbs": {
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "exposed_herd_entity_id": "-> herd_state"
+  },
+  "extract_event": {
+    "actor_entity_id": "UNMAPPED",
+    "target_entity_id": "-> target_state (heuristic)"
+  },
+  "extract_outcome_state_v1": {
+    "entity_id": "-> player_state",
+    "target_entity_id": "-> resource_state | placeable_state"
+  },
+  "extract_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.recipe_id": "UNMAPPED",
+    "request.target_entity_id": "-> target_state (heuristic)"
+  },
+  "extraction_recipe_desc": {
+    "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
+    "cargo_id": "-> cargo_desc",
+    "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "discovery_triggers": "-> secondary_knowledge_desc (discovers)",
+    "empire_rank_requirement": "-> empire_rank_desc (requires)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "extracted_item_stacks.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "required_buffs.buff_id": "-> buff_desc (requires)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "resource_id": "-> resource_desc",
+    "self_buffs.buff_id": "-> buff_desc",
+    "spawned_placeables.placeable_id": "-> placeable_desc (spawns)",
+    "tool_requirements.tool_type": "-> tool_type_desc (requires)"
+  },
+  "floating_platform_desc": {
+    "allowed_biomes": "-> biome_desc",
+    "building_id": "-> building_desc"
+  },
+  "food_desc": {
+    "buffs.buff_id": "-> buff_desc",
+    "item_id": "-> item_desc",
+    "output_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)"
+  },
+  "footprint_tile_state": {
+    "owner_entity_id": "-> resource_state | building_state | project_site_state | loot_chest_state"
+  },
+  "force_generate_types": {
+    "terrain_cell.water_body_type": "UNMAPPED",
+    "terrain_cell.zoning_type": "UNMAPPED"
+  },
+  "furniture_emote_desc": {
+    "emote_id": "-> emote_desc"
+  },
+  "gate_desc": {
+    "building_id": "-> building_desc"
+  },
+  "global_search_state": {
+    "found_entity_id": "UNMAPPED"
+  },
+  "growth_state": {
+    "entity_id": "-> resource_state | placeable_state",
+    "growth_recipe_id": "-> resource_growth_recipe_desc | placeable_growth_desc"
+  },
+  "health_state": {
+    "entity_id": "-> player_state | enemy_state | building_state | placeable_state"
+  },
+  "herd_state": {
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "enemy_ai_params_desc_id": "-> enemy_ai_params_desc (heuristic)"
+  },
+  "hide_deployable_timer": {
+    "entity_id": "UNMAPPED"
+  },
+  "identity_role": {
+    "identity": "-> user_state"
+  },
+  "infrastructure_coverage": {
+    "building_entity_id": "-> building_state (heuristic)"
+  },
+  "infrastructure_pending": {
+    "placeable_id": "-> placeable_desc (heuristic)"
+  },
+  "infrastructure_rule": {
+    "interaction_id": "UNMAPPED",
+    "placeable_id": "-> placeable_desc (heuristic)"
+  },
+  "inter_module_response_message_counter": {
+    "last_processed_message_id": "UNMAPPED"
+  },
+  "interior_collapse_trigger_state": {
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic)",
+    "entity_id": "-> herd_state | building_state"
+  },
+  "interior_instance_desc": {
+    "biome": "-> biome_desc",
+    "interior_shape_id": "-> interior_shape_desc",
+    "intertior_environment_id": "-> interior_environment_desc"
+  },
+  "interior_network_desc": {
+    "building_id": "-> building_desc",
+    "child_interior_instances": "-> interior_instance_desc (contains)"
+  },
+  "interior_player_count_state": {
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic)"
+  },
+  "interior_portal_connections_desc": {
+    "entrance_portal_id": "-> building_portal_desc",
+    "entrance_spawn_id": "-> interior_spawn_desc",
+    "exit_portal_id": "-> building_portal_desc",
+    "exit_spawn_id": "-> interior_spawn_desc"
+  },
+  "interior_set_collapsed_timer": {
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic)"
+  },
+  "interior_spawn_desc": {
+    "building_id": "-> building_desc (spawns)",
+    "enemy_type": "-> enemy_desc",
+    "interior_instance_id": "-> interior_instance_desc",
+    "interior_spawn_random_group_id": "-> interior_spawn_random_group_desc (spawns)",
+    "loot_chests": "-> loot_chest_desc (spawns)",
+    "paving_id": "-> paving_tile_desc (spawns)",
+    "resource_clump_id": "-> resource_clump_desc (spawns)",
+    "traveler_ruin_entity_id": "-> Enemy: enemy_ai_params_desc, Traveler: building_desc by spawn_type (spawns; enemy spawns: the herd's enemy_ai_params_desc; traveler spawns: the ruin building (interior_helpers.rs))",
+    "traveler_type": "-> npc_desc"
+  },
+  "interior_spawn_destroy_trigger_desc": {
+    "destroyed_interior_spawn_ids": "-> interior_spawn_desc",
+    "trigger_interior_spawn_ids": "-> interior_spawn_desc"
+  },
+  "interior_spawn_random_group_desc": {
+    "resource_clump_ids": "-> resource_clump_desc (spawns)"
+  },
+  "interior_spawned_resource_state": {
+    "dimension_id": "UNMAPPED",
+    "interior_spawn_desc_id": "-> interior_spawn_desc (heuristic)",
+    "original_resource_id": "-> resource_desc (heuristic)"
+  },
+  "inventory_state": {
+    "owner_entity_id": "-> player_state | building_state | deployable_state_v2 | loot_chest_state",
+    "player_owner_entity_id": "-> player_state",
+    "pockets.contents.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type"
+  },
+  "item_conversion_recipe_desc": {
+    "input_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "output_item.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "required_equipment_id": "-> tool_type_desc (requires; a tool type, despite the name (item_convert.rs))"
+  },
+  "item_convert_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.conversion_recipe_id": "UNMAPPED"
+  },
+  "item_desc": {
+    "convert_to_on_durability_zero": "-> item_desc (produces)",
+    "item_list_id": "-> item_list_desc (produces)",
+    "secondary_knowledge_id": "-> secondary_knowledge_desc"
+  },
+  "item_list_desc": {
+    "possibilities.items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (contains)"
+  },
+  "knowledge_achievement_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_battle_action_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_building_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_cargo_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_claim_state": {
+    "entity_id": "-> player_state",
+    "entries.entity_id": "UNMAPPED"
+  },
+  "knowledge_construction_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_craft_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_deployable_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_enemy_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_extract_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_item_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_lore_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_npc_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_paving_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_pillar_shaping_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_resource_placement_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_resource_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_ruins_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_scroll_desc": {
+    "item_id": "-> item_desc",
+    "scroll_type": "-> knowledge_scroll_type_desc",
+    "secondary_knowledge_id": "-> secondary_knowledge_desc"
+  },
+  "knowledge_secondary_state": {
+    "entity_id": "-> player_state"
+  },
+  "knowledge_stat_modifier_desc": {
+    "secondary_knowledge_id": "-> secondary_knowledge_desc",
+    "stats.id": "-> character_stat_desc"
+  },
+  "knowledge_vault_state": {
+    "entity_id": "-> player_state"
+  },
+  "light_source_state": {
+    "entity_id": "-> building_state | resource_state"
+  },
+  "location_cache": {
+    "all_ruins.entity_id": "UNMAPPED",
+    "traveler_ruins.entity_id": "UNMAPPED"
+  },
+  "location_state": {
+    "entity_id": "-> building_state | resource_state | placeable_state | footprint_tile_state | herd_state | trade_session_state | pillar_shaping_state | paved_tile_state | project_site_state | dropped_inventory_state | claim_tile_state | loot_chest_state"
+  },
+  "loot_chest_desc": {
+    "chest_rarity": "-> chest_rarity_desc",
+    "loot_tables": "-> loot_table_desc (contains)"
+  },
+  "loot_chest_despawn_timer": {
+    "loot_chest_entity_id": "-> loot_chest_state (heuristic)"
+  },
+  "loot_chest_spawn_timer": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "building_spawn_id": "-> building_spawn_desc (heuristic)"
+  },
+  "loot_chest_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "building_spawn_id": "-> building_spawn_desc (heuristic)",
+    "loot_chest_id": "-> loot_chest_desc (heuristic)"
+  },
+  "loot_table_desc": {
+    "loot_item_stacks.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "loot_rarity": "-> loot_rarity_desc"
+  },
+  "lost_items_state": {
+    "inventory_entity_id": "-> inventory_state (heuristic)",
+    "owner_entity_id": "-> player_state"
+  },
+  "market_trade_event": {
+    "buyer_entity_id": "UNMAPPED",
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "listing_entity_id": "UNMAPPED",
+    "seller_entity_id": "UNMAPPED"
+  },
+  "marketplace_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic)"
+  },
+  "mobile_entity_state": {
+    "entity_id": "-> player_state | enemy_state | deployable_state_v2 | npc_state"
+  },
+  "moderation_action_log_entry": {
+    "report_entity_id": "UNMAPPED",
+    "reported_player_entity_id": "UNMAPPED"
+  },
+  "mounting_state": {
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic)",
+    "entity_id": "-> player_state"
+  },
+  "npc_desc": {
+    "task_skill_check": "-> skill_desc (the skills whose tasks this traveler offers (traveler_task_state.rs))"
+  },
+  "npc_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "npc_type": "-> npc_desc",
+    "previous_buildings": "-> building_state"
+  },
+  "on_durability_zero_timer": {
+    "broken_item_id": "-> item_desc (heuristic)",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "onboarding_reward_desc": {
+    "item_stack_rewards.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (rewards)"
+  },
+  "onboarding_state": {
+    "completed_quests": "UNMAPPED",
+    "completed_states": "UNMAPPED",
+    "current_quests": "UNMAPPED",
+    "entity_id": "-> player_state"
+  },
+  "parameters_desc": {
+    "nearby_flame_buff_id": "-> buff_desc",
+    "player_pathfinding_id": "-> pathfinding_desc",
+    "recommended_achievements": "ignored: how many achievements to recommend",
+    "traveler_task_weekly_credits.traveler_type": "-> npc_desc",
+    "traveler_tasks_times_of_day": "ignored: hours of the day (UTC)"
+  },
+  "partial_experience_state": {
+    "experience_stacks.skill_id": "-> skill_desc"
+  },
+  "passive_craft_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "owner_entity_id": "-> player_state",
+    "recipe_id": "-> crafting_recipe_desc"
+  },
+  "passive_craft_timer": {
+    "craft_entity_id": "UNMAPPED"
+  },
+  "paved_tile_state": {
+    "related_entity_id": "UNMAPPED",
+    "tile_type_id": "-> paving_tile_desc"
+  },
+  "paving_destroy_tile_start_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "paving_place_tile_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.tile_type_id": "UNMAPPED"
+  },
+  "paving_recipe_discovery_cargo_desc": {
+    "recipe_id": "-> paving_tile_desc",
+    "requirement_id": "-> cargo_desc (discovers)"
+  },
+  "paving_recipe_discovery_item_desc": {
+    "recipe_id": "-> paving_tile_desc",
+    "requirement_id": "-> item_desc (discovers)"
+  },
+  "paving_recipe_discovery_knowledge_desc": {
+    "recipe_id": "-> paving_tile_desc",
+    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+  },
+  "paving_tile_desc": {
+    "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "discovery_triggers": "-> secondary_knowledge_desc (discovers)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "input_cargo_id": "-> cargo_desc (consumes)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "stat_effects.id": "-> character_stat_desc"
+  },
+  "permission_state": {
+    "allowed_entity_id": "-> player_state",
+    "ordained_entity_id": "UNMAPPED"
+  },
+  "pillar_shaping_desc": {
+    "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "discovery_triggers": "-> secondary_knowledge_desc (discovers)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "input_cargo_id": "-> cargo_desc (consumes)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)"
+  },
+  "pillar_shaping_destroy_start_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "pillar_shaping_place_pillar_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.pillar_type_id": "UNMAPPED"
+  },
+  "pillar_shaping_recipe_discovery_cargo_desc": {
+    "recipe_id": "-> pillar_shaping_desc",
+    "requirement_id": "-> cargo_desc (discovers)"
+  },
+  "pillar_shaping_recipe_discovery_item_desc": {
+    "recipe_id": "-> pillar_shaping_desc",
+    "requirement_id": "-> item_desc (discovers)"
+  },
+  "pillar_shaping_recipe_discovery_knowledge_desc": {
+    "recipe_id": "-> pillar_shaping_desc",
+    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+  },
+  "pillar_shaping_state": {
+    "pillar_type_id": "-> pillar_shaping_desc"
+  },
+  "placeable_desc": {
+    "enemy_params_id": "-> enemy_ai_params_desc (spawns)"
+  },
+  "placeable_group_desc": {
+    "placeable_ids": "-> placeable_desc (contains)"
+  },
+  "placeable_growth_desc": {
+    "outcomes.placeable_id": "-> placeable_desc (produces)",
+    "outcomes_v2.placeable_id": "-> placeable_desc (produces)",
+    "placeable_id": "-> placeable_desc"
+  },
+  "placeable_growth_timer": {
+    "entity_id": "UNMAPPED",
+    "growth_recipe_id": "UNMAPPED"
+  },
+  "placeable_interact_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.interaction_id": "UNMAPPED",
+    "request.target_entity_id": "-> target_state (heuristic)"
+  },
+  "placeable_interaction_desc": {
+    "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
+    "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "on_destroy_outcomes.placeable_id": "-> placeable_desc (produces)",
+    "on_destroy_spawned_placeable_id": "-> placeable_desc (spawns)",
+    "on_destroy_yield.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "output_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "placeable_id": "-> placeable_desc",
+    "recipe_performance_id": "ignored: client animation asset",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "self_buffs.buff_id": "-> buff_desc",
+    "tool_requirements.tool_type": "-> tool_type_desc (requires)"
+  },
+  "placeable_place_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.placeable_placement_id": "-> placeable_placement_desc (heuristic)"
+  },
+  "placeable_placement_desc": {
+    "acceptable_pavements": "-> paving_tile_desc",
+    "acceptable_river_platforms": "-> floating_platform_desc",
+    "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
+    "buildings": "-> building_desc (requires; placement must be near one of these buildings (placeable_place.rs))",
+    "input_item.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "mass_place_level_requirements.skill_id": "-> skill_desc (requires)",
+    "mass_place_required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "max_distance_to_buildings": "ignored: a distance",
+    "placed_placeable_id": "-> placeable_desc (produces)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "required_biomes": "-> biome_desc",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "self_buffs.buff_id": "-> buff_desc",
+    "tool_requirements.tool_type": "-> tool_type_desc (requires)"
+  },
+  "placeable_state": {
+    "owner_entity_id": "-> player_state",
+    "placeable_id": "-> placeable_desc (heuristic)"
+  },
+  "player_action_desc": {
+    "allowed_concurrent_action_ids": "-> player_action_desc"
+  },
+  "player_action_state": {
+    "entity_id": "-> player_state",
+    "recipe_id": "-> Attack: combat_action_desc, Extract: extraction_recipe_desc, Build: construction_recipe_desc, Deconstruct: deconstruction_recipe_desc, Terraform: terraform_recipe_desc, Craft: crafting_recipe_desc, ConvertItems: item_conversion_recipe_desc, PlacePlaceable: placeable_placement_desc, InteractPlaceable: placeable_interaction_desc by action_type",
+    "target": "-> Attack: enemy_state, Extract: resource_state, PaveTile: paving_tile_desc, Build: project_site_state, Deconstruct: building_state, RepairBuilding: building_state, ResupplyClaim: building_state, Terraform: building_state, DeployDeployable: deployable_desc, StoreDeployable: deployable_state_v2, Climb: location_state, Craft: building_state, ResupplyEmpireNode: building_state, UseElevator: building_state, PlacePillarShaping: pillar_shaping_desc, DestroyPillarShaping: location_state, InteractPlaceable: placeable_state by action_type"
+  },
+  "player_climb_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.climb_type": "UNMAPPED"
+  },
+  "player_death_event": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "player_death_start_event": {
+    "actor_id": "UNMAPPED",
+    "timer.player_entity_id": "-> player_state (heuristic)",
+    "timer.scheduled_id": "UNMAPPED"
+  },
+  "player_death_timer": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "player_housing_customization_state": {
+    "entity_id": "-> player_state",
+    "floor_collectible_id": "-> collectible_desc (heuristic)",
+    "wall_collectible_id": "-> wall_desc (heuristic)"
+  },
+  "player_housing_desc": {
+    "rank": "ignored: housing tier, compared numerically (player_housing_update.rs)",
+    "secondary_knowledge_id": "-> secondary_knowledge_desc",
+    "template_building_id": "-> building_desc"
+  },
+  "player_housing_evict_player_timer": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "player_housing_moving_cost_state": {
+    "entity_id": "-> player_state"
+  },
+  "player_housing_state": {
+    "entity_id": "-> player_state",
+    "entrance_building_entity_id": "-> building_state",
+    "exit_portal_entity_id": "-> portal_state",
+    "network_entity_id": "-> building_state"
+  },
+  "player_lowercase_username_state": {
+    "entity_id": "-> player_state"
+  },
+  "player_move_event": {
+    "actor_id": "UNMAPPED",
+    "request.move_type": "UNMAPPED"
+  },
+  "player_note_state": {
+    "entity_id": "-> building_state"
+  },
+  "player_notification_event": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "player_prefs_state": {
+    "default_deployable_collectible_id": "-> deployable_desc (heuristic)",
+    "entity_id": "-> player_state"
+  },
+  "player_queue_state": {
+    "entity_id": "-> player_state"
+  },
+  "player_region_transfer_event": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "player_report_state": {
+    "chat_channel_context.channel_id": "UNMAPPED",
+    "chat_channel_context.entity_id": "UNMAPPED",
+    "chat_channel_context.owner_entity_id": "UNMAPPED",
+    "chat_channel_context.target_id": "UNMAPPED",
+    "chat_channel_context.title_id": "UNMAPPED",
+    "chat_user_context.channel_id": "UNMAPPED",
+    "chat_user_context.entity_id": "UNMAPPED",
+    "chat_user_context.owner_entity_id": "UNMAPPED",
+    "chat_user_context.target_id": "UNMAPPED",
+    "chat_user_context.title_id": "UNMAPPED",
+    "reported_chat_message.channel_id": "UNMAPPED",
+    "reported_chat_message.entity_id": "UNMAPPED",
+    "reported_chat_message.owner_entity_id": "UNMAPPED",
+    "reported_chat_message.target_id": "UNMAPPED",
+    "reported_chat_message.title_id": "UNMAPPED",
+    "reported_player_entity_id": "UNMAPPED",
+    "reporter_entity_id": "UNMAPPED"
+  },
+  "player_session_log": {
+    "entity_id": "UNMAPPED"
+  },
+  "player_set_name_outcome_event": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "player_settings_state": {
+    "entity_id": "-> player_state"
+  },
+  "player_teleport_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "player_teleport_home_start_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "player_teleport_waystone_start_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "player_use_elevator_timer": {
+    "destination_platform_entity_id": "-> building_state",
+    "origin_platform_entity_id": "-> building_state",
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "player_username_state": {
+    "entity_id": "-> player_state"
+  },
+  "player_vote_conclude_timer": {
+    "vote_entity_id": "UNMAPPED"
+  },
+  "player_vote_state": {
+    "initiator_entity_id": "UNMAPPED",
+    "participants_entity_id": "UNMAPPED"
+  },
+  "portal_state": {
+    "entity_id": "-> building_state",
+    "target_building_entity_id": "-> building_state"
+  },
+  "premium_item_desc": {
+    "collectible_ids": "-> collectible_desc (contains)"
+  },
+  "previous_player_skills_state": {
+    "experience_stacks.skill_id": "-> skill_desc (heuristic)"
+  },
+  "progressive_action_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "function_type": "-> building_function_type_mapping_desc",
+    "owner_entity_id": "-> player_state",
+    "recipe_id": "-> crafting_recipe_desc"
+  },
+  "project_site_advance_project_start_event": {
+    "actor_id": "UNMAPPED",
+    "request.owner_entity_id": "UNMAPPED"
+  },
+  "project_site_state": {
+    "cargos.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "construction_recipe_id": "-> construction_recipe_desc (heuristic)",
+    "items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "owner_id": "-> player_state",
+    "resource_placement_recipe_id": "-> resource_placement_recipe_desc (heuristic)"
+  },
+  "prospect_start_event": {
+    "actor_id": "UNMAPPED",
+    "prospecting_id": "-> prospecting_desc (heuristic)"
+  },
+  "prospecting_desc": {
+    "biome_requirements": "-> biome_desc (requires)",
+    "bread_crumb_count": "ignored: counts",
+    "bread_crumb_radius": "ignored: distances",
+    "consumed_items_by_ability_trigger.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "distance_between_bread_crumbs": "ignored: distances",
+    "enemy_ai_desc_id": "-> enemy_ai_params_desc",
+    "equipment_requirements": "-> item_desc (requires; equipment item ids (AbilityProspect.cs))",
+    "experience_per_node.skill_id": "-> skill_desc",
+    "placeholder_resource_clump_id": "-> resource_clump_desc",
+    "required_items_to_interact_with_reward.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (requires)",
+    "required_items_to_start.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "resource_clump_id": "-> resource_clump_desc (spawns)",
+    "step_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)"
+  },
+  "prospecting_state": {
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "entity_id": "-> player_state",
+    "prospecting_id": "-> prospecting_desc (heuristic)"
+  },
+  "public_progressive_action_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "entity_id": "-> progressive_action_state",
+    "owner_entity_id": "-> player_state"
+  },
+  "quest_chain_desc": {
+    "implicit_rewards.Achievement_": "-> achievement_desc (rewards)",
+    "implicit_rewards.Collectible_": "-> collectible_desc (rewards)",
+    "implicit_rewards.Experience_.skill_id": "-> skill_desc (rewards)",
+    "implicit_rewards.ItemStack_.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (rewards)",
+    "implicit_rewards.SecondaryKnowledge_": "-> secondary_knowledge_desc (rewards)",
+    "requirements.Achievement_": "-> achievement_desc (requires)",
+    "requirements.Collectible_": "-> collectible_desc (requires)",
+    "requirements.ItemStack_.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (requires)",
+    "requirements.Level_.skill_id": "-> skill_desc (requires)",
+    "requirements.QuestChain_": "-> quest_chain_desc (requires)",
+    "requirements.SecondaryKnowledge_": "-> secondary_knowledge_desc (requires)",
+    "rewards.Achievement_": "-> achievement_desc (rewards)",
+    "rewards.Collectible_": "-> collectible_desc (rewards)",
+    "rewards.Experience_.skill_id": "-> skill_desc (rewards)",
+    "rewards.ItemStack_.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (rewards)",
+    "rewards.SecondaryKnowledge_": "-> secondary_knowledge_desc (rewards)",
+    "stages": "-> quest_stage_desc (contains)"
+  },
+  "quest_chain_state": {
+    "player_entity_id": "-> player_state (heuristic)",
+    "quest_chain_desc_id": "-> quest_chain_desc (heuristic)",
+    "stage_id": "-> quest_stage_desc",
+    "stage_rewards_awarded": "-> stage_rewards_desc"
+  },
+  "quest_drop_desc": {
+    "enemy_id": "-> enemy_desc (EnemyType ordinal)",
+    "extraction_id": "-> extraction_recipe_desc",
+    "item_drop.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "item_list_id": "-> item_list_desc (produces)",
+    "required_quest_id": "-> quest_chain_desc (requires)",
+    "required_stage_id": "-> quest_stage_desc (requires)"
+  },
+  "quest_stage_desc": {
+    "chain_desc_id": "-> quest_chain_desc",
+    "completion_conditions.Achievement_": "-> achievement_desc (requires)",
+    "completion_conditions.Collectible_": "-> collectible_desc (requires)",
+    "completion_conditions.EquippedItem_": "-> item_desc (requires)",
+    "completion_conditions.ItemStack_.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (requires)",
+    "completion_conditions.Level_.skill_id": "-> skill_desc (requires)",
+    "completion_conditions.SecondaryKnowledge_": "-> secondary_knowledge_desc (requires)"
+  },
+  "refresh_player_knowledges_timer": {
+    "player_entity_ids": "-> player_state"
+  },
+  "regional_bank_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic)"
+  },
+  "rent_evict_timer": {
+    "rent_entity_id": "-> rent_state (heuristic)"
+  },
+  "rent_state": {
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "dimension_network_id": "UNMAPPED",
+    "white_list": "UNMAPPED"
+  },
+  "reset_mobile_entity_timer": {
+    "owner_entity_id": "UNMAPPED",
+    "strike_counter_to_update.entity_id": "UNMAPPED"
+  },
+  "resource_clump_desc": {
+    "direction": "ignored: directions",
+    "resource_id": "-> resource_desc (contains)",
+    "x": "ignored: offsets",
+    "z": "ignored: offsets"
+  },
+  "resource_count": {
+    "resource_id": "-> resource_desc (heuristic)"
+  },
+  "resource_depleted_event": {
+    "player_entity_id": "-> player_state (heuristic)",
+    "resource_entity_id": "-> resource_state (heuristic)"
+  },
+  "resource_desc": {
+    "enemy_params_id": "-> enemy_ai_params_desc (spawns)",
+    "on_destroy_building_outcomes.building_id": "-> building_desc (spawns)",
+    "on_destroy_yield.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "on_destroy_yield_resource_id": "-> resource_desc (produces)",
+    "spawn_priority": "ignored: a priority"
+  },
+  "resource_growth_recipe_desc": {
+    "grown_resource_id": "-> resource_desc (produces)",
+    "resource_id": "-> resource_desc"
+  },
+  "resource_growth_timer": {
+    "entity_id": "UNMAPPED",
+    "growth_recipe_id": "UNMAPPED"
+  },
+  "resource_health_state": {
+    "entity_id": "-> resource_state"
+  },
+  "resource_placement_recipe_desc": {
+    "consumed_cargo_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "consumed_resource": "-> resource_desc (consumes)",
+    "discovery_triggers": "-> secondary_knowledge_desc (discovers)",
+    "experience_per_progress.skill_id": "-> skill_desc",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "required_biomes": "-> biome_desc",
+    "required_claim_tech_ids": "-> claim_tech_desc (requires)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "resource_description_id": "-> resource_desc (produces)",
+    "tool_requirements.tool_type": "-> tool_type_desc (requires)"
+  },
+  "resource_placement_recipe_discovery_cargo_desc": {
+    "recipe_id": "-> resource_placement_recipe_desc",
+    "requirement_id": "-> cargo_desc (discovers)"
+  },
+  "resource_placement_recipe_discovery_item_desc": {
+    "recipe_id": "-> resource_placement_recipe_desc",
+    "requirement_id": "-> item_desc (discovers)"
+  },
+  "resource_placement_recipe_discovery_knowledge_desc": {
+    "recipe_id": "-> resource_placement_recipe_desc",
+    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+  },
+  "resource_spawn_timer": {
+    "entity_id": "UNMAPPED",
+    "resource_id": "-> resource_desc (heuristic)"
+  },
+  "resource_state": {
+    "resource_id": "-> resource_desc (heuristic)"
+  },
+  "resources_log": {
+    "resource_clumps.clump_id": "UNMAPPED",
+    "resources.resource_id": "-> resource_desc (heuristic)"
+  },
+  "respawn_resource_in_chunk_timer": {
+    "resource_clump_id": "-> resource_clump_desc (heuristic)"
+  },
+  "satiation_state": {
+    "entity_id": "-> player_state"
+  },
+  "sell_order_state": {
+    "claim_entity_id": "-> claim_state (heuristic)",
+    "item_id": "-> item_desc | cargo_desc",
+    "item_type": "ignored: i32 discriminator for item_id",
+    "owner_entity_id": "-> player_state"
+  },
+  "server_teleport_event": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "set_home_event": {
+    "actor_id": "UNMAPPED",
+    "request.target_entity_id": "-> target_state (heuristic)"
+  },
+  "signed_in_player_state": {
+    "entity_id": "-> player_state"
+  },
+  "single_resource_clump_info": {
+    "resource_clump_info.clump_id": "UNMAPPED"
+  },
+  "single_resource_to_clump_desc": {
+    "clump_id": "-> resource_clump_desc",
+    "resource_id": "-> resource_desc"
+  },
+  "skill_desc": {
+    "skill_type": "ignored: the SkillType ordinal this row describes (equal to id)"
+  },
+  "skill_level_knowledge_desc": {
+    "secondary_knowledge_id": "-> secondary_knowledge_desc",
+    "skill_id": "-> skill_desc"
+  },
+  "sleep_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "stage_rewards_desc": {
+    "chain_desc_id": "-> quest_chain_desc",
+    "rewards.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (rewards)"
+  },
+  "stamina_state": {
+    "entity_id": "-> player_state"
+  },
+  "storage_log_state": {
+    "data.DepositItem_.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "data.Reserved_.item1.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "data.Reserved_.item2.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "data.WithdrawItem_.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "object_entity_id": "-> building_state",
+    "subject_entity_id": "-> player_state"
+  },
+  "target_state": {
+    "target_entity_id": "UNMAPPED"
+  },
+  "targeting_matrix_desc": {
+    "categories_attacked": "-> targeting_matrix_desc"
+  },
+  "teleport_item_desc": {
+    "buff_id": "-> buff_desc"
+  },
+  "teleport_player_timer": {
+    "player_entity_id": "-> player_state (heuristic)"
+  },
+  "teleportation_energy_state": {
+    "entity_id": "-> player_state"
+  },
+  "terraform_progress_state": {
+    "entity_id": "-> building_state"
+  },
+  "terraform_recipe_desc": {
+    "output_item_stacks.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "recipe_performance_id": "ignored: client animation asset",
+    "tool_requirement.tool_type": "-> tool_type_desc (requires)"
+  },
+  "terraform_start_event": {
+    "actor_id": "UNMAPPED"
+  },
+  "terrain_chunk_state": {
+    "biome_density": "ignored: packed per-cell biome data",
+    "biomes": "ignored: packed per-cell biome data",
+    "elevations": "UNMAPPED",
+    "original_elevations": "UNMAPPED",
+    "water_body_types": "UNMAPPED",
+    "water_levels": "UNMAPPED",
+    "zoning_types": "UNMAPPED"
+  },
+  "threat_state": {
+    "owner_entity_id": "-> player_state | enemy_state",
+    "target_entity_id": "-> player_state | enemy_state"
+  },
+  "tool_desc": {
+    "item_id": "-> item_desc",
+    "tool_type": "-> tool_type_desc"
+  },
+  "tool_type_desc": {
+    "skill_id": "-> skill_desc"
+  },
+  "toolbar_state": {
+    "actions": "UNMAPPED",
+    "owner_entity_id": "-> player_state"
+  },
+  "trade_order_state": {
+    "offer_cargo_id": "ignored: obsolete; cargo is in offer_items (trade_order_state.rs)",
+    "offer_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "required_cargo_id": "ignored: obsolete; cargo is in required_items (trade_order_state.rs)",
+    "required_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "shop_entity_id": "-> deployable_state_v2 | building_state",
+    "traveler_trade_order_id": "-> traveler_trade_order_desc (heuristic)"
+  },
+  "trade_session_state": {
+    "acceptor_entity_id": "-> player_state",
+    "acceptor_offer.contents.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
+    "initiator_entity_id": "-> player_state",
+    "initiator_offer.contents.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type"
+  },
+  "transfer_player_timer": {
+    "entity_id": "UNMAPPED"
+  },
+  "traveler_task_credit_state": {
+    "player_entity_id": "-> player_state (heuristic)",
+    "traveler_id": "UNMAPPED"
+  },
+  "traveler_task_desc": {
+    "level_requirement.skill_id": "-> skill_desc (requires)",
+    "required_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "rewarded_experience.skill_id": "-> skill_desc (rewards)",
+    "rewarded_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (rewards)"
+  },
+  "traveler_task_knowledge_requirement_desc": {
+    "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "traveler_task_id": "-> traveler_task_desc"
+  },
+  "traveler_task_state": {
+    "player_entity_id": "-> player_state (heuristic)",
+    "task_id": "-> traveler_task_desc",
+    "traveler_id": "-> npc_desc"
+  },
+  "traveler_trade_order_desc": {
+    "achievement_requirements": "-> achievement_desc (requires)",
+    "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
+    "level_requirements.skill_id": "-> skill_desc (requires)",
+    "offer_cargo_id": "ignored: obsolete; cargo is in offer_items (trade_order_state.rs)",
+    "offer_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
+    "required_cargo_id": "ignored: obsolete; cargo is in required_items (trade_order_state.rs)",
+    "required_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
+    "required_knowledges": "-> secondary_knowledge_desc (requires)",
+    "traveler": "-> npc_desc"
+  },
+  "unclaimed_collectibles_state": {
+    "collectibles": "-> collectible_desc"
+  },
+  "user_state": {
+    "entity_id": "-> player_state"
+  },
+  "vault_state": {
+    "collectibles.id": "-> collectible_desc",
+    "entity_id": "-> player_state"
+  },
+  "wall_desc": {
+    "building_id": "-> building_desc"
+  },
+  "waystone_state": {
+    "building_entity_id": "-> building_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic)"
+  },
+  "weapon_desc": {
+    "item_id": "-> item_desc",
+    "weapon_type": "-> weapon_type_desc"
+  },
+  "world_entity_placement_results": {
+    "placements.entity_id": "UNMAPPED",
+    "placements.prototype_id": "UNMAPPED"
+  }
+}

@@ -8,3 +8,4 @@ export {
     type ItemNames,
     itemStackName,
 } from "./recipes.ts";
+export * from "./relations/index.ts";

@@ -4,9 +4,11 @@
   "private": true,
   "type": "module",
   "sideEffects": false,
-  "description": "BitCraft game rules over typed binding rows, such as crafting recipe display names. The root export is framework-free.",
+  "description": "BitCraft game rules and relations over typed binding rows: crafting recipe display names, the runtime relation graph and its generated edges (./edges), and relgen, which builds them from the relation spec and the schema (./relgen, Node). The root export is framework-free.",
   "exports": {
-    ".": "./src/index.ts"
+    ".": "./src/index.ts",
+    "./edges": "./src/relations/edges.generated.ts",
+    "./relgen": "./src/relgen.ts"
   },
   "peerDependencies": {
     "spacetimedb": "^2.14.0"

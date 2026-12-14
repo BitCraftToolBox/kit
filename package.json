@@ -9,7 +9,8 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json",
     "test": "node --import tsx --test \"packages/*/test/*.test.ts\" && npm run test:solid",
-    "test:solid": "node --conditions=browser --import tsx --test \"packages/*/test/solid-*.test.ts\""
+    "test:solid": "node --conditions=browser --import tsx --test \"packages/*/test/solid-*.test.ts\"",
+    "relgen": "tsx packages/model/src/node/relgen.ts"
   },
   "devDependencies": {
     "@types/node": "^26.1.2",

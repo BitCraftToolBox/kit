@@ -36,10 +36,13 @@ jobs:
           node-version: 24
           cache: npm
 
-      - name: Check
+      # relgen fails on schema fields the relation spec does not cover yet: run it locally, add
+      # spec entries and commit the bump by hand.
+      - name: Regenerate relations and check
         if: steps.update.outputs.changed == 'true'
         run: |
           npm ci
+          npm run relgen
           npm run typecheck
           npm test
 
@@ -48,6 +51,6 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add packages/bindings/region packages/bindings/global
+          git add packages/bindings/region packages/bindings/global packages/model/relations.lock.json packages/model/src/relations/edges.generated.ts
           git commit -m "Update BitCraft bindings: $(date -u +%F)"
           git push
