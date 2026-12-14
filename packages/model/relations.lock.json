@@ -306,15 +306,15 @@
   },
   "construction_recipe_discovery_cargo_desc": {
     "recipe_id": "-> construction_recipe_desc",
-    "requirement_id": "-> cargo_desc (discovers)"
+    "requirement_id": "-> cargo_desc"
   },
   "construction_recipe_discovery_item_desc": {
     "recipe_id": "-> construction_recipe_desc",
-    "requirement_id": "-> item_desc (discovers)"
+    "requirement_id": "-> item_desc"
   },
   "construction_recipe_discovery_knowledge_desc": {
     "recipe_id": "-> construction_recipe_desc",
-    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+    "requirement_id": "-> secondary_knowledge_desc"
   },
   "contribution_loot_desc": {
     "enemy_type_id": "-> enemy_desc",
@@ -359,15 +359,15 @@
   },
   "crafting_recipe_discovery_cargo_desc": {
     "recipe_id": "-> crafting_recipe_desc",
-    "requirement_id": "-> cargo_desc (discovers)"
+    "requirement_id": "-> cargo_desc"
   },
   "crafting_recipe_discovery_item_desc": {
     "recipe_id": "-> crafting_recipe_desc",
-    "requirement_id": "-> item_desc (discovers)"
+    "requirement_id": "-> item_desc"
   },
   "crafting_recipe_discovery_knowledge_desc": {
     "recipe_id": "-> crafting_recipe_desc",
-    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+    "requirement_id": "-> secondary_knowledge_desc"
   },
   "crumb_trail_contribution_lock_state": {
     "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)"
@@ -944,15 +944,15 @@
   },
   "paving_recipe_discovery_cargo_desc": {
     "recipe_id": "-> paving_tile_desc",
-    "requirement_id": "-> cargo_desc (discovers)"
+    "requirement_id": "-> cargo_desc"
   },
   "paving_recipe_discovery_item_desc": {
     "recipe_id": "-> paving_tile_desc",
-    "requirement_id": "-> item_desc (discovers)"
+    "requirement_id": "-> item_desc"
   },
   "paving_recipe_discovery_knowledge_desc": {
     "recipe_id": "-> paving_tile_desc",
-    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+    "requirement_id": "-> secondary_knowledge_desc"
   },
   "paving_tile_desc": {
     "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
@@ -982,15 +982,15 @@
   },
   "pillar_shaping_recipe_discovery_cargo_desc": {
     "recipe_id": "-> pillar_shaping_desc",
-    "requirement_id": "-> cargo_desc (discovers)"
+    "requirement_id": "-> cargo_desc"
   },
   "pillar_shaping_recipe_discovery_item_desc": {
     "recipe_id": "-> pillar_shaping_desc",
-    "requirement_id": "-> item_desc (discovers)"
+    "requirement_id": "-> item_desc"
   },
   "pillar_shaping_recipe_discovery_knowledge_desc": {
     "recipe_id": "-> pillar_shaping_desc",
-    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+    "requirement_id": "-> secondary_knowledge_desc"
   },
   "pillar_shaping_state": {
     "pillar_type_id": "-> pillar_shaping_desc"
@@ -1340,15 +1340,15 @@
   },
   "resource_placement_recipe_discovery_cargo_desc": {
     "recipe_id": "-> resource_placement_recipe_desc",
-    "requirement_id": "-> cargo_desc (discovers)"
+    "requirement_id": "-> cargo_desc"
   },
   "resource_placement_recipe_discovery_item_desc": {
     "recipe_id": "-> resource_placement_recipe_desc",
-    "requirement_id": "-> item_desc (discovers)"
+    "requirement_id": "-> item_desc"
   },
   "resource_placement_recipe_discovery_knowledge_desc": {
     "recipe_id": "-> resource_placement_recipe_desc",
-    "requirement_id": "-> secondary_knowledge_desc (discovers)"
+    "requirement_id": "-> secondary_knowledge_desc"
   },
   "resource_spawn_timer": {
     "entity_id": "UNMAPPED",

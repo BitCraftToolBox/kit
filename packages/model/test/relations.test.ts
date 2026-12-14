@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import {describe, it} from "node:test";
 
-import {createRelationGraph, distinctRows, type RelationEdge} from "../src/index.ts";
+import {createRelationGraph, distinctRows, itemListContainers, type RelationEdge} from "../src/index.ts";
 import {
     type AlgebraicType, edgeJson, generateEdgesModule, ignored, type ModuleSchema, poly, readSchema, ref, relgen,
     type RelationSpec, versionTagInRange,
@@ -160,7 +160,7 @@ describe("generated extractors", () => {
     });
 
     it("cover the BitCraft static tables", () => {
-        const ids = new Set(EDGES.map(e => e.id));
+        const ids = new Set<string>(EDGES.map(e => e.id));
         for (const id of [
             "crafting_recipe_desc.crafted_item_stacks.item_id", "item_list_desc.possibilities.items.item_id",
             "quest_chain_desc.requirements.QuestChain_", "enemy_ai_params_desc.enemy_type", "building_spawn_desc.spawn_ids",
@@ -194,6 +194,8 @@ describe("createRelationGraph", () => {
         assert.equal(g.resolve({table: "list", key: 5}), data.list![0]);
         assert.deepEqual(distinctRows(g.in({table: "list", key: 5})), [data.item![0]]);
         assert.deepEqual(g.edgesTo("list").map(e => e.id), ["item.list"]);
+        // recipe 2 holds item 11, recipe 1 holds item 10: table order, not query order
+        assert.deepEqual(g.inAll([{table: "item", key: 11}, {table: "item", key: 10}, {table: "cargo", key: 10}]).map(l => l.row.id), [1, 2]);
     });
 
     it("rebuilds indexes when a table's rows are replaced", () => {
@@ -203,5 +205,41 @@ describe("createRelationGraph", () => {
         current.recipe = [{id: 3, parts: [{kind: "item", id: 11}]}];
         assert.deepEqual(g.in({table: "item", key: 11}).map(i => i.row.id), [3]);
         assert.equal(g.resolve({table: "missing", key: 1}), undefined);
+    });
+});
+
+describe("follow and item lists", () => {
+    type Row = {id: number; listId?: number; items?: number[]; params?: number[]; enemy?: number};
+    const edges: RelationEdge[] = [
+        {id: "item_list_desc.possibilities.items.item_id", source: "item_list_desc", targets: ["item_desc"], role: "contains", list: true,
+            refs: (r: Row, emit) => r.items?.forEach(i => emit("item_desc", i))},
+        {id: "item_desc.item_list_id", source: "item_desc", targets: ["item_list_desc"], role: "produces", list: false,
+            refs: (r: Row, emit) => r.listId && emit("item_list_desc", r.listId)},
+        {id: "resource.params", source: "resource", targets: ["params"], role: "spawns", list: true,
+            refs: (r: Row, emit) => r.params?.forEach(p => emit("params", p))},
+        {id: "params.enemy", source: "params", targets: ["enemy"], role: "ref", list: false,
+            refs: (r: Row, emit) => r.enemy && emit("enemy", r.enemy)},
+    ];
+    const data: Record<string, Row[]> = {
+        // box 3 opens list 100 (item 1, box 4); box 4 opens list 101 (item 1, item 2); box 5 opens list 102 (box 3)
+        item_desc: [{id: 1}, {id: 2}, {id: 3, listId: 100}, {id: 4, listId: 101}, {id: 5, listId: 102}],
+        item_list_desc: [{id: 100, items: [1, 4]}, {id: 101, items: [1, 2]}, {id: 102, items: [3]}],
+        resource: [{id: 7, params: [20, 21]}, {id: 8, params: [21]}],
+        params: [{id: 20, enemy: 30}, {id: 21, enemy: 30}],
+        enemy: [{id: 30}],
+    };
+    const keys = Object.fromEntries(Object.keys(data).map(t => [t, (r: Row) => r.id]));
+    const g = createRelationGraph({edges, keys, rows: t => data[t]});
+
+    it("follows multi-step paths both ways, distinct per step", () => {
+        assert.deepEqual(g.follow({table: "resource", key: 7}, [{out: "resource.params"}, {out: "params.enemy"}]).map(l => l.row.id), [30]);
+        assert.deepEqual(g.follow({table: "enemy", key: 30}, [{in: "params.enemy"}, {in: "resource.params"}]).map(l => l.row.id), [7, 8]);
+        assert.deepEqual(g.follow({table: "resource", row: data.resource![1]!}, [{out: "resource.params"}]).map(l => l.row.id), [21]);
+    });
+
+    it("finds item-list containers transitively, nearest first", () => {
+        assert.deepEqual(itemListContainers(g, {table: "item_desc", key: 1}).map(r => r.key), [3, 4, 5]);
+        assert.deepEqual(itemListContainers(g, {table: "item_desc", key: 2}).map(r => r.key), [4, 3, 5]);
+        assert.deepEqual(itemListContainers(g, {table: "item_desc", key: 5}), []);
     });
 });

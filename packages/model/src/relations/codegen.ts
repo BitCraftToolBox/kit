@@ -26,6 +26,7 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
     const typeName = (table: string) => `R_${table}`;
 
     const body: string[] = [];
+    const emittedIds: string[] = [];
     for (const e of selected) {
         const code: string[] = [];
         let counter = 0;
@@ -96,6 +97,7 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
             indent = indent.slice(4);
             push(open.pop()!);
         }
+        emittedIds.push(e.id);
         body.push([
             `    {`,
             `        id: ${JSON.stringify(e.id)},`,
@@ -132,9 +134,13 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
     for (const t of rowTables) lines.push(`import type ${typeName(t)}Row from "${options.bindings}${t}_table";`);
     lines.push("");
     for (const t of rowTables) lines.push(`type ${typeName(t)} = Infer<typeof ${typeName(t)}Row>;`);
-    lines.push(`type TypedEdge<R> = RelationEdge & {refs(row: R, emit: (table: string, key: number | bigint) => void): void};`);
+    lines.push(`type TypedEdge<R> = RelationEdge<EdgeId> & {refs(row: R, emit: (table: string, key: number | bigint) => void): void};`);
     lines.push("");
     for (const name of enums) lines.push(`const ORDINAL_${name} = enumOrdinals(${name});`);
+    lines.push("");
+    lines.push(`/** Every edge id below: \`table.path\`. */`);
+    lines.push(`export type EdgeId =`);
+    lines.push(...emittedIds.map((id, i) => `    | ${JSON.stringify(id)}${i === emittedIds.length - 1 ? ";" : ""}`));
     lines.push("");
     lines.push(`/** Tables the edges below connect. */`);
     lines.push(`export type EdgeTable = ${rowTables.map(t => JSON.stringify(t)).join(" | ")};`);
@@ -144,7 +150,7 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
     lines.push(...keys);
     lines.push(`} as const;`);
     lines.push("");
-    lines.push(`export const EDGES: readonly RelationEdge[] = [`);
+    lines.push(`export const EDGES: readonly RelationEdge<EdgeId>[] = [`);
     lines.push(...body);
     lines.push(`];`);
     lines.push("");

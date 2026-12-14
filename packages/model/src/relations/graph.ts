@@ -1,7 +1,7 @@
 /**
  * Runtime relation graph over loaded rows: outgoing refs of a row, incoming references to an
- * object, and ref resolution. Indexes are built lazily and kept until a table's row array changes
- * identity, so callers pass the current arrays on every read and never hold the indexes.
+ * object, multi-step paths and ref resolution. Indexes are built lazily and kept until a table's row
+ * array changes identity, so callers pass the current arrays on every read and never hold the indexes.
  */
 import type {AlgebraicType} from "spacetimedb";
 import type {Role} from "./spec.ts";
@@ -14,8 +14,8 @@ export interface Ref {
     key: Key;
 }
 
-export interface RelationEdge {
-    id: string;
+export interface RelationEdge<Id extends string = string> {
+    id: Id;
     source: string;
     targets: readonly string[];
     role: Role;
@@ -24,13 +24,13 @@ export interface RelationEdge {
     refs(row: any, emit: (table: string, key: Key) => void): void;
 }
 
-export interface EdgeFilter {
-    edge?: string | readonly string[];
+export interface EdgeFilter<Id extends string = string> {
+    edge?: Id | readonly Id[];
     role?: Role | readonly Role[];
 }
 
-export interface RelationGraphOptions {
-    edges: readonly RelationEdge[];
+export interface RelationGraphOptions<Id extends string = string> {
+    edges: readonly RelationEdge<Id>[];
     /** Primary key of each table the graph resolves into. */
     keys: Readonly<Record<string, (row: any) => Key>>;
     /**
@@ -40,36 +40,56 @@ export interface RelationGraphOptions {
     rows(table: string): readonly object[] | undefined;
 }
 
-export interface Incoming<R = any> {
-    edge: RelationEdge;
+/** A row and its table. */
+export interface Located<R = any> {
     table: string;
     row: R;
 }
 
-export interface Outgoing {
-    edge: RelationEdge;
+export interface Incoming<R = any, Id extends string = string> extends Located<R> {
+    edge: RelationEdge<Id>;
+}
+
+export interface Outgoing<Id extends string = string> {
+    edge: RelationEdge<Id>;
     ref: Ref;
 }
 
-export interface RelationGraph {
+/** One step of `follow`: back along edges to the rows holding them, or forward along them to the rows they name. */
+export type Step<Id extends string = string> = {in: Id | readonly Id[]} | {out: Id | readonly Id[]};
+
+export interface RelationGraph<Id extends string = string> {
     /** References `row` (from `table`) holds, in edge order. */
-    out(table: string, row: object, filter?: EdgeFilter): Outgoing[];
+    out(table: string, row: object, filter?: EdgeFilter<Id>): Outgoing<Id>[];
     /** Rows that reference `ref`, once per (edge, row), in edge then row order. */
-    in(ref: Ref, filter?: EdgeFilter & {sources?: readonly string[]}): Incoming[];
+    in(ref: Ref, filter?: EdgeFilter<Id> & {sources?: readonly string[]}): Incoming<any, Id>[];
+    /**
+     * Rows that reference any of `refs`, each once: by source table in the order edges first reach
+     * it, then in the table's row order.
+     */
+    inAll<R = any>(refs: readonly Ref[], filter?: EdgeFilter<Id> & {sources?: readonly string[]}): Located<R>[];
+    /**
+     * Rows reached from `start` by taking each step in turn, distinct per step and in first-seen order.
+     * An `{in}` step after the first needs the current rows' keys, so those tables need a `keys` entry.
+     */
+    follow<R = any>(start: Ref | Located, steps: readonly Step<Id>[]): Located<R>[];
     /** The row `ref` points at, if its table is loaded and has it. */
     resolve<R = any>(ref: Ref): R | undefined;
+    /** The ref of a row, if its table has a key. */
+    refOf(table: string, row: object): Ref | undefined;
     /** Edges leaving / entering a table. */
-    edgesFrom(table: string): readonly RelationEdge[];
-    edgesTo(table: string): readonly RelationEdge[];
+    edgesFrom(table: string): readonly RelationEdge<Id>[];
+    edgesTo(table: string): readonly RelationEdge<Id>[];
 }
 
 const asSet = <T>(v: T | readonly T[] | undefined): Set<T> | undefined =>
     v === undefined ? undefined : new Set(Array.isArray(v) ? v : [v as T]);
+const asArray = <T>(v: T | readonly T[]): readonly T[] => (Array.isArray(v) ? v : [v as T]);
 
-export function createRelationGraph(options: RelationGraphOptions): RelationGraph {
+export function createRelationGraph<Id extends string>(options: RelationGraphOptions<Id>): RelationGraph<Id> {
     const {edges, keys, rows} = options;
-    const from = new Map<string, RelationEdge[]>();
-    const to = new Map<string, RelationEdge[]>();
+    const from = new Map<string, RelationEdge<Id>[]>();
+    const to = new Map<string, RelationEdge<Id>[]>();
     for (const e of edges) {
         (from.get(e.source) ?? from.set(e.source, []).get(e.source)!).push(e);
         for (const t of new Set(e.targets)) (to.get(t) ?? to.set(t, []).get(t)!).push(e);
@@ -78,7 +98,7 @@ export function createRelationGraph(options: RelationGraphOptions): RelationGrap
     // rows array → primary key index
     const keyIndexes = new WeakMap<readonly object[], Map<Key, object>>();
     // edge → (source rows array → target table → key → rows)
-    const reverse = new Map<RelationEdge, WeakMap<readonly object[], Map<string, Map<Key, object[]>>>>();
+    const reverse = new Map<RelationEdge<Id>, WeakMap<readonly object[], Map<string, Map<Key, object[]>>>>();
 
     const keyIndex = (table: string): Map<Key, object> | undefined => {
         const list = rows(table);
@@ -93,7 +113,7 @@ export function createRelationGraph(options: RelationGraphOptions): RelationGrap
         return index;
     };
 
-    const reverseIndex = (edge: RelationEdge): Map<string, Map<Key, object[]>> | undefined => {
+    const reverseIndex = (edge: RelationEdge<Id>): Map<string, Map<Key, object[]>> | undefined => {
         const list = rows(edge.source);
         if (!list) return undefined;
         let byRows = reverse.get(edge);
@@ -115,14 +135,24 @@ export function createRelationGraph(options: RelationGraphOptions): RelationGrap
         return index;
     };
 
-    const matches = (e: RelationEdge, edgeIds?: Set<string>, roles?: Set<Role>) =>
+    // rows array → row → position
+    const positions = new WeakMap<readonly object[], Map<object, number>>();
+    const positionOf = (table: string, row: object): number => {
+        const list = rows(table);
+        if (!list) return 0;
+        let index = positions.get(list);
+        if (!index) positions.set(list, index = new Map(list.map((r, i) => [r, i])));
+        return index.get(row) ?? 0;
+    };
+
+    const matches = (e: RelationEdge<Id>, edgeIds?: Set<string>, roles?: Set<Role>) =>
         (!edgeIds || edgeIds.has(e.id)) && (!roles || roles.has(e.role));
 
-    return {
+    const graph: RelationGraph<Id> = {
         out(table, row, filter = {}) {
-            const edgeIds = asSet(filter.edge);
+            const edgeIds = asSet<string>(filter.edge);
             const roles = asSet(filter.role);
-            const out: Outgoing[] = [];
+            const out: Outgoing<Id>[] = [];
             for (const edge of from.get(table) ?? []) {
                 if (!matches(edge, edgeIds, roles)) continue;
                 edge.refs(row, (t, key) => out.push({edge, ref: {table: t, key}}));
@@ -130,28 +160,77 @@ export function createRelationGraph(options: RelationGraphOptions): RelationGrap
             return out;
         },
         in(ref, filter = {}) {
-            const edgeIds = asSet(filter.edge);
+            const edgeIds = asSet<string>(filter.edge);
             const roles = asSet(filter.role);
             const sources = asSet(filter.sources);
-            const out: Incoming[] = [];
+            const out: Incoming<any, Id>[] = [];
             for (const edge of to.get(ref.table) ?? []) {
                 if (!matches(edge, edgeIds, roles) || (sources && !sources.has(edge.source))) continue;
                 for (const row of reverseIndex(edge)?.get(ref.table)?.get(ref.key) ?? []) out.push({edge, table: edge.source, row});
             }
             return out;
         },
+        inAll(refs, filter = {}) {
+            const tableOrder = new Map<string, number>();
+            const hits = new Map<object, Located>();
+            for (const ref of refs) {
+                for (const i of graph.in(ref, filter)) {
+                    if (!tableOrder.has(i.table)) tableOrder.set(i.table, tableOrder.size);
+                    if (!hits.has(i.row)) hits.set(i.row, {table: i.table, row: i.row});
+                }
+            }
+            return [...hits.values()].sort((a, b) =>
+                tableOrder.get(a.table)! - tableOrder.get(b.table)! || positionOf(a.table, a.row) - positionOf(b.table, b.row));
+        },
+        follow(start, steps) {
+            let refs: Ref[] = "row" in start ? [] : [start];
+            let frontier: Located[] = "row" in start ? [start] : [];
+            for (const step of steps) {
+                const next = new Map<object, Located>();
+                const add = (l: Located) => {
+                    if (!next.has(l.row)) next.set(l.row, l);
+                };
+                if ("in" in step) {
+                    const edge = asArray(step.in);
+                    const targets = refs.length ? refs : frontier.flatMap(l => graph.refOf(l.table, l.row) ?? []);
+                    for (const ref of targets) for (const i of graph.in(ref, {edge})) add({table: i.table, row: i.row});
+                } else {
+                    const edge = asArray(step.out);
+                    const current = refs.length
+                        ? refs.flatMap(ref => {
+                            const row = graph.resolve(ref);
+                            return row ? [{table: ref.table, row}] : [];
+                        })
+                        : frontier;
+                    for (const l of current) {
+                        for (const o of graph.out(l.table, l.row, {edge})) {
+                            const row = graph.resolve(o.ref);
+                            if (row) add({table: o.ref.table, row});
+                        }
+                    }
+                }
+                refs = [];
+                frontier = [...next.values()];
+            }
+            return frontier;
+        },
         resolve(ref) {
             return keyIndex(ref.table)?.get(ref.key) as never;
+        },
+        refOf(table, row) {
+            const keyOf = keys[table];
+            return keyOf ? {table, key: keyOf(row)} : undefined;
         },
         edgesFrom: table => from.get(table) ?? [],
         edgesTo: table => to.get(table) ?? [],
     };
+    return graph;
 }
 
-/** Distinct rows of `incoming`, keeping first-seen order (a row can reference an object through several edges). */
-export function distinctRows<R>(incoming: readonly Incoming<R>[]): R[] {
+/** Distinct rows, keeping first-seen order (a row can reference an object through several edges). */
+export function distinctRows<R>(located: readonly {row: R}[]): R[] {
     const seen = new Set<R>();
-    for (const i of incoming) seen.add(i.row);
+    for (const l of located) seen.add(l.row);
     return [...seen];
 }
 

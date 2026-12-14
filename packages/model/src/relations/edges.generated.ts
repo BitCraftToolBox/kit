@@ -238,12 +238,362 @@ type R_traveler_trade_order_desc = Infer<typeof R_traveler_trade_order_descRow>;
 type R_wall_desc = Infer<typeof R_wall_descRow>;
 type R_weapon_desc = Infer<typeof R_weapon_descRow>;
 type R_weapon_type_desc = Infer<typeof R_weapon_type_descRow>;
-type TypedEdge<R> = RelationEdge & {refs(row: R, emit: (table: string, key: number | bigint) => void): void};
+type TypedEdge<R> = RelationEdge<EdgeId> & {refs(row: R, emit: (table: string, key: number | bigint) => void): void};
 
 const ORDINAL_Biome = enumOrdinals(Biome);
 const ORDINAL_CharacterStatType = enumOrdinals(CharacterStatType);
 const ORDINAL_EnemyType = enumOrdinals(EnemyType);
 const ORDINAL_NpcType = enumOrdinals(NpcType);
+
+/** Every edge id below: `table.path`. */
+export type EdgeId =
+    | "ability_custom_desc.buffs.buff_id"
+    | "ability_custom_desc.linked_ability_buff_desc_id"
+    | "ability_custom_desc.required_buff_ids"
+    | "ability_custom_desc.profession_hit_skill_id"
+    | "ability_custom_desc.input_item_stacks.item_id"
+    | "ability_custom_desc.output_item_stacks.item_stack.item_id"
+    | "ability_custom_desc.spawned_placeables.placeable_id"
+    | "ability_unlock_desc.ability_data.Eat_"
+    | "ability_unlock_desc.ability_data.CombatAction_"
+    | "ability_unlock_desc.ability_data.Custom_"
+    | "ability_unlock_desc.ability_data.Prospecting_"
+    | "ability_unlock_desc.ability_data.Equip_"
+    | "ability_unlock_desc.ability_data.DeployableDeploy_"
+    | "ability_unlock_desc.ability_data.AddToToolbelt_"
+    | "ability_unlock_desc.ability_data.DeployableToggle_"
+    | "ability_unlock_desc.ability_data.Emote_"
+    | "ability_unlock_desc.ability_data.PlaceablePlace_"
+    | "ability_unlock_desc.level_requirements.skill_id"
+    | "ability_unlock_desc.required_claim_tech_id"
+    | "ability_unlock_desc.required_knowledges"
+    | "ability_unlock_desc.blocking_knowledges"
+    | "achievement_desc.requisites"
+    | "achievement_desc.skill_id"
+    | "achievement_desc.resource_disc"
+    | "achievement_desc.crafting_disc"
+    | "achievement_desc.cargo_disc"
+    | "achievement_desc.item_disc"
+    | "achievement_desc.collectible_rewards"
+    | "buff_desc.buff_type_id"
+    | "buff_desc.stats.id"
+    | "building_buff_desc.building_id"
+    | "building_buff_desc.buffs.buff_id"
+    | "building_claim_desc.building_id"
+    | "building_desc.functions.function_type"
+    | "building_desc.functions.allowed_item_id_per_slot"
+    | "building_desc.infrastructure_placeable_interaction_ids"
+    | "building_desc.infrastructure_fuels.item_id"
+    | "building_desc.infrastructure_fuels.outputs.item_id"
+    | "building_function_type_mapping_desc.type_id"
+    | "building_function_type_mapping_desc.desc_ids"
+    | "building_map_icon_desc.building_id"
+    | "building_portal_desc.building_id"
+    | "building_repairs_desc.cargo_id"
+    | "building_spawn_desc.building_id"
+    | "building_spawn_desc.traveler_type"
+    | "building_spawn_desc.enemy_type"
+    | "building_spawn_desc.spawn_ids"
+    | "cargo_desc.secondary_knowledge_id"
+    | "cargo_desc.on_destroy_yield_cargos"
+    | "chest_rarity_desc.loot_rarities.rarity"
+    | "claim_tech_desc.requirements"
+    | "claim_tech_desc.input.item_id"
+    | "claim_tech_desc.unlocks_techs"
+    | "claim_tech_desc.blocking_claim_techs"
+    | "clothing_desc.item_id"
+    | "collectible_desc.item_deed_id"
+    | "collectible_desc.required_knowledges_to_use"
+    | "collectible_desc.required_knowledges_to_convert"
+    | "combat_action_desc.weapon_type_requirements"
+    | "combat_action_desc.self_buffs.buff_id"
+    | "combat_action_desc.target_buffs.buff_id"
+    | "combat_action_desc.level_requirement.skill_id"
+    | "combat_action_multi_hit_desc.id"
+    | "construction_recipe_desc.consumed_building"
+    | "construction_recipe_desc.level_requirements.skill_id"
+    | "construction_recipe_desc.tool_requirements.tool_type"
+    | "construction_recipe_desc.consumed_item_stacks.item_id"
+    | "construction_recipe_desc.consumed_cargo_stacks.item_id"
+    | "construction_recipe_desc.experience_per_progress.skill_id"
+    | "construction_recipe_desc.discovery_triggers"
+    | "construction_recipe_desc.required_knowledges"
+    | "construction_recipe_desc.required_claim_tech_ids"
+    | "construction_recipe_desc.building_description_id"
+    | "construction_recipe_discovery_cargo_desc.requirement_id"
+    | "construction_recipe_discovery_cargo_desc.recipe_id"
+    | "construction_recipe_discovery_item_desc.requirement_id"
+    | "construction_recipe_discovery_item_desc.recipe_id"
+    | "construction_recipe_discovery_knowledge_desc.requirement_id"
+    | "construction_recipe_discovery_knowledge_desc.recipe_id"
+    | "contribution_loot_desc.enemy_type_id"
+    | "contribution_loot_desc.item_list_id"
+    | "crafting_recipe_desc.building_requirement.building_type"
+    | "crafting_recipe_desc.level_requirements.skill_id"
+    | "crafting_recipe_desc.tool_requirements.tool_type"
+    | "crafting_recipe_desc.consumed_item_stacks.item_id"
+    | "crafting_recipe_desc.discovery_triggers"
+    | "crafting_recipe_desc.required_claim_tech_id"
+    | "crafting_recipe_desc.experience_per_progress.skill_id"
+    | "crafting_recipe_desc.crafted_item_stacks.item_id"
+    | "crafting_recipe_desc.required_knowledges"
+    | "crafting_recipe_desc.blocking_knowledges"
+    | "crafting_recipe_desc.self_buffs.buff_id"
+    | "crafting_recipe_discovery_cargo_desc.requirement_id"
+    | "crafting_recipe_discovery_cargo_desc.recipe_id"
+    | "crafting_recipe_discovery_item_desc.requirement_id"
+    | "crafting_recipe_discovery_item_desc.recipe_id"
+    | "crafting_recipe_discovery_knowledge_desc.requirement_id"
+    | "crafting_recipe_discovery_knowledge_desc.recipe_id"
+    | "deconstruction_recipe_desc.consumed_building"
+    | "deconstruction_recipe_desc.level_requirements.skill_id"
+    | "deconstruction_recipe_desc.tool_requirements.tool_type"
+    | "deconstruction_recipe_desc.output_item_stacks.item_id"
+    | "deconstruction_recipe_desc.experience_per_progress.skill_id"
+    | "deployable_appearance_override_desc.collectible_id"
+    | "deployable_desc.deploy_from_collectible_id"
+    | "deployable_desc.pathfinding_id"
+    | "deployable_desc.stats.id"
+    | "deployable_desc.experience_per_progress.skill_id"
+    | "distant_visible_entity_desc.description_id"
+    | "elevator_desc.building_id"
+    | "emote_desc.enabled_by_collectible_id"
+    | "emote_desc.tool_type"
+    | "empire_supplies_desc.cargo_id"
+    | "empire_territory_desc.crown_collectible_id"
+    | "enemy_ai_params_desc.enemy_type"
+    | "enemy_ai_params_desc.biome"
+    | "enemy_desc.pathfinding_id"
+    | "enemy_desc.targeting_matrix_id"
+    | "enemy_desc.combat_actions_ids"
+    | "enemy_desc.extracted_item_stacks.item_stack.item_id"
+    | "enemy_desc.experience_per_damage_dealt.skill_id"
+    | "enemy_scaling_desc.enemy_type_id"
+    | "environment_debuff_desc.buff_id"
+    | "equipment_desc.item_id"
+    | "equipment_desc.level_requirement.skill_id"
+    | "equipment_desc.stats.id"
+    | "equipment_desc.required_achievements"
+    | "equipment_desc.required_knowledges"
+    | "equipment_desc.equipment_buff_id"
+    | "equipment_desc.equipment_buff_skill_id"
+    | "equipment_preset_knowledge_desc.knowledge_id"
+    | "extraction_recipe_desc.resource_id"
+    | "extraction_recipe_desc.cargo_id"
+    | "extraction_recipe_desc.discovery_triggers"
+    | "extraction_recipe_desc.required_knowledges"
+    | "extraction_recipe_desc.blocking_knowledges"
+    | "extraction_recipe_desc.extracted_item_stacks.item_stack.item_id"
+    | "extraction_recipe_desc.consumed_item_stacks.item_id"
+    | "extraction_recipe_desc.tool_requirements.tool_type"
+    | "extraction_recipe_desc.level_requirements.skill_id"
+    | "extraction_recipe_desc.experience_per_progress.skill_id"
+    | "extraction_recipe_desc.empire_rank_requirement"
+    | "extraction_recipe_desc.spawned_placeables.placeable_id"
+    | "extraction_recipe_desc.self_buffs.buff_id"
+    | "extraction_recipe_desc.required_buffs.buff_id"
+    | "floating_platform_desc.building_id"
+    | "floating_platform_desc.allowed_biomes"
+    | "food_desc.item_id"
+    | "food_desc.buffs.buff_id"
+    | "food_desc.output_item_stacks.item_id"
+    | "furniture_emote_desc.emote_id"
+    | "gate_desc.building_id"
+    | "interior_instance_desc.interior_shape_id"
+    | "interior_instance_desc.biome"
+    | "interior_instance_desc.intertior_environment_id"
+    | "interior_network_desc.building_id"
+    | "interior_network_desc.child_interior_instances"
+    | "interior_portal_connections_desc.entrance_spawn_id"
+    | "interior_portal_connections_desc.entrance_portal_id"
+    | "interior_portal_connections_desc.exit_spawn_id"
+    | "interior_portal_connections_desc.exit_portal_id"
+    | "interior_spawn_desc.interior_instance_id"
+    | "interior_spawn_desc.building_id"
+    | "interior_spawn_desc.paving_id"
+    | "interior_spawn_desc.loot_chests"
+    | "interior_spawn_desc.resource_clump_id"
+    | "interior_spawn_desc.enemy_type"
+    | "interior_spawn_desc.traveler_type"
+    | "interior_spawn_desc.traveler_ruin_entity_id"
+    | "interior_spawn_desc.interior_spawn_random_group_id"
+    | "interior_spawn_destroy_trigger_desc.destroyed_interior_spawn_ids"
+    | "interior_spawn_destroy_trigger_desc.trigger_interior_spawn_ids"
+    | "interior_spawn_random_group_desc.resource_clump_ids"
+    | "item_conversion_recipe_desc.output_item.item_id"
+    | "item_conversion_recipe_desc.input_items.item_id"
+    | "item_conversion_recipe_desc.required_equipment_id"
+    | "item_desc.convert_to_on_durability_zero"
+    | "item_desc.secondary_knowledge_id"
+    | "item_desc.item_list_id"
+    | "item_list_desc.possibilities.items.item_id"
+    | "knowledge_scroll_desc.item_id"
+    | "knowledge_scroll_desc.scroll_type"
+    | "knowledge_scroll_desc.secondary_knowledge_id"
+    | "knowledge_stat_modifier_desc.secondary_knowledge_id"
+    | "knowledge_stat_modifier_desc.stats.id"
+    | "loot_chest_desc.chest_rarity"
+    | "loot_chest_desc.loot_tables"
+    | "loot_table_desc.loot_rarity"
+    | "loot_table_desc.loot_item_stacks.item_stack.item_id"
+    | "npc_desc.task_skill_check"
+    | "onboarding_reward_desc.item_stack_rewards.item_id"
+    | "parameters_desc.player_pathfinding_id"
+    | "parameters_desc.nearby_flame_buff_id"
+    | "parameters_desc.traveler_task_weekly_credits.traveler_type"
+    | "paving_recipe_discovery_cargo_desc.requirement_id"
+    | "paving_recipe_discovery_cargo_desc.recipe_id"
+    | "paving_recipe_discovery_item_desc.requirement_id"
+    | "paving_recipe_discovery_item_desc.recipe_id"
+    | "paving_recipe_discovery_knowledge_desc.requirement_id"
+    | "paving_recipe_discovery_knowledge_desc.recipe_id"
+    | "paving_tile_desc.consumed_item_stacks.item_id"
+    | "paving_tile_desc.input_cargo_id"
+    | "paving_tile_desc.experience_per_progress.skill_id"
+    | "paving_tile_desc.discovery_triggers"
+    | "paving_tile_desc.required_knowledges"
+    | "paving_tile_desc.stat_effects.id"
+    | "pillar_shaping_desc.consumed_item_stacks.item_id"
+    | "pillar_shaping_desc.input_cargo_id"
+    | "pillar_shaping_desc.experience_per_progress.skill_id"
+    | "pillar_shaping_desc.discovery_triggers"
+    | "pillar_shaping_desc.required_knowledges"
+    | "pillar_shaping_recipe_discovery_cargo_desc.requirement_id"
+    | "pillar_shaping_recipe_discovery_cargo_desc.recipe_id"
+    | "pillar_shaping_recipe_discovery_item_desc.requirement_id"
+    | "pillar_shaping_recipe_discovery_item_desc.recipe_id"
+    | "pillar_shaping_recipe_discovery_knowledge_desc.requirement_id"
+    | "pillar_shaping_recipe_discovery_knowledge_desc.recipe_id"
+    | "placeable_desc.enemy_params_id"
+    | "placeable_group_desc.placeable_ids"
+    | "placeable_growth_desc.placeable_id"
+    | "placeable_growth_desc.outcomes.placeable_id"
+    | "placeable_growth_desc.outcomes_v2.placeable_id"
+    | "placeable_interaction_desc.placeable_id"
+    | "placeable_interaction_desc.required_knowledges"
+    | "placeable_interaction_desc.blocking_knowledges"
+    | "placeable_interaction_desc.consumed_item_stacks.item_id"
+    | "placeable_interaction_desc.output_item_stacks.item_id"
+    | "placeable_interaction_desc.tool_requirements.tool_type"
+    | "placeable_interaction_desc.level_requirements.skill_id"
+    | "placeable_interaction_desc.experience_per_progress.skill_id"
+    | "placeable_interaction_desc.on_destroy_spawned_placeable_id"
+    | "placeable_interaction_desc.on_destroy_outcomes.placeable_id"
+    | "placeable_interaction_desc.self_buffs.buff_id"
+    | "placeable_interaction_desc.on_destroy_yield.item_id"
+    | "placeable_placement_desc.placed_placeable_id"
+    | "placeable_placement_desc.input_item.item_id"
+    | "placeable_placement_desc.level_requirements.skill_id"
+    | "placeable_placement_desc.tool_requirements.tool_type"
+    | "placeable_placement_desc.required_knowledges"
+    | "placeable_placement_desc.blocking_knowledges"
+    | "placeable_placement_desc.required_biomes"
+    | "placeable_placement_desc.buildings"
+    | "placeable_placement_desc.self_buffs.buff_id"
+    | "placeable_placement_desc.acceptable_pavements"
+    | "placeable_placement_desc.acceptable_river_platforms"
+    | "placeable_placement_desc.mass_place_level_requirements.skill_id"
+    | "placeable_placement_desc.mass_place_required_knowledges"
+    | "player_action_desc.allowed_concurrent_action_ids"
+    | "player_housing_desc.secondary_knowledge_id"
+    | "player_housing_desc.template_building_id"
+    | "premium_item_desc.collectible_ids"
+    | "prospecting_desc.resource_clump_id"
+    | "prospecting_desc.placeholder_resource_clump_id"
+    | "prospecting_desc.enemy_ai_desc_id"
+    | "prospecting_desc.biome_requirements"
+    | "prospecting_desc.equipment_requirements"
+    | "prospecting_desc.required_items_to_start.item_id"
+    | "prospecting_desc.required_items_to_interact_with_reward.item_id"
+    | "prospecting_desc.consumed_items_by_ability_trigger.item_id"
+    | "prospecting_desc.experience_per_node.skill_id"
+    | "prospecting_desc.step_item_stacks.item_id"
+    | "quest_chain_desc.stages"
+    | "quest_chain_desc.requirements.QuestChain_"
+    | "quest_chain_desc.requirements.Achievement_"
+    | "quest_chain_desc.requirements.Collectible_"
+    | "quest_chain_desc.requirements.Level_.skill_id"
+    | "quest_chain_desc.requirements.ItemStack_.item_id"
+    | "quest_chain_desc.requirements.SecondaryKnowledge_"
+    | "quest_chain_desc.rewards.ItemStack_.item_id"
+    | "quest_chain_desc.rewards.Achievement_"
+    | "quest_chain_desc.rewards.Collectible_"
+    | "quest_chain_desc.rewards.Experience_.skill_id"
+    | "quest_chain_desc.rewards.SecondaryKnowledge_"
+    | "quest_chain_desc.implicit_rewards.ItemStack_.item_id"
+    | "quest_chain_desc.implicit_rewards.Achievement_"
+    | "quest_chain_desc.implicit_rewards.Collectible_"
+    | "quest_chain_desc.implicit_rewards.Experience_.skill_id"
+    | "quest_chain_desc.implicit_rewards.SecondaryKnowledge_"
+    | "quest_drop_desc.extraction_id"
+    | "quest_drop_desc.enemy_id"
+    | "quest_drop_desc.item_list_id"
+    | "quest_drop_desc.required_quest_id"
+    | "quest_drop_desc.required_stage_id"
+    | "quest_drop_desc.item_drop.item_stack.item_id"
+    | "quest_stage_desc.chain_desc_id"
+    | "quest_stage_desc.completion_conditions.ItemStack_.item_stack.item_id"
+    | "quest_stage_desc.completion_conditions.Achievement_"
+    | "quest_stage_desc.completion_conditions.Collectible_"
+    | "quest_stage_desc.completion_conditions.Level_.skill_id"
+    | "quest_stage_desc.completion_conditions.SecondaryKnowledge_"
+    | "quest_stage_desc.completion_conditions.EquippedItem_"
+    | "resource_clump_desc.resource_id"
+    | "resource_desc.on_destroy_yield.item_id"
+    | "resource_desc.on_destroy_yield_resource_id"
+    | "resource_desc.enemy_params_id"
+    | "resource_desc.on_destroy_building_outcomes.building_id"
+    | "resource_growth_recipe_desc.resource_id"
+    | "resource_growth_recipe_desc.grown_resource_id"
+    | "resource_placement_recipe_desc.consumed_resource"
+    | "resource_placement_recipe_desc.level_requirements.skill_id"
+    | "resource_placement_recipe_desc.tool_requirements.tool_type"
+    | "resource_placement_recipe_desc.consumed_item_stacks.item_id"
+    | "resource_placement_recipe_desc.consumed_cargo_stacks.item_id"
+    | "resource_placement_recipe_desc.experience_per_progress.skill_id"
+    | "resource_placement_recipe_desc.discovery_triggers"
+    | "resource_placement_recipe_desc.required_knowledges"
+    | "resource_placement_recipe_desc.required_claim_tech_ids"
+    | "resource_placement_recipe_desc.required_biomes"
+    | "resource_placement_recipe_desc.resource_description_id"
+    | "resource_placement_recipe_discovery_cargo_desc.requirement_id"
+    | "resource_placement_recipe_discovery_cargo_desc.recipe_id"
+    | "resource_placement_recipe_discovery_item_desc.requirement_id"
+    | "resource_placement_recipe_discovery_item_desc.recipe_id"
+    | "resource_placement_recipe_discovery_knowledge_desc.requirement_id"
+    | "resource_placement_recipe_discovery_knowledge_desc.recipe_id"
+    | "single_resource_to_clump_desc.resource_id"
+    | "single_resource_to_clump_desc.clump_id"
+    | "skill_level_knowledge_desc.skill_id"
+    | "skill_level_knowledge_desc.secondary_knowledge_id"
+    | "stage_rewards_desc.chain_desc_id"
+    | "stage_rewards_desc.rewards.item_id"
+    | "targeting_matrix_desc.categories_attacked"
+    | "teleport_item_desc.buff_id"
+    | "terraform_recipe_desc.tool_requirement.tool_type"
+    | "terraform_recipe_desc.output_item_stacks.item_stack.item_id"
+    | "tool_desc.item_id"
+    | "tool_desc.tool_type"
+    | "tool_type_desc.skill_id"
+    | "traveler_task_desc.level_requirement.skill_id"
+    | "traveler_task_desc.required_items.item_id"
+    | "traveler_task_desc.rewarded_items.item_id"
+    | "traveler_task_desc.rewarded_experience.skill_id"
+    | "traveler_task_knowledge_requirement_desc.traveler_task_id"
+    | "traveler_task_knowledge_requirement_desc.required_knowledges"
+    | "traveler_task_knowledge_requirement_desc.blocking_knowledges"
+    | "traveler_trade_order_desc.traveler"
+    | "traveler_trade_order_desc.offer_items.item_id"
+    | "traveler_trade_order_desc.required_items.item_id"
+    | "traveler_trade_order_desc.level_requirements.skill_id"
+    | "traveler_trade_order_desc.achievement_requirements"
+    | "traveler_trade_order_desc.required_knowledges"
+    | "traveler_trade_order_desc.blocking_knowledges"
+    | "wall_desc.building_id"
+    | "weapon_desc.item_id"
+    | "weapon_desc.weapon_type"
+    | "compendium_resource_biomes.resource_id"
+    | "compendium_resource_biomes.biome";
 
 /** Tables the edges below connect. */
 export type EdgeTable = "ability_custom_desc" | "ability_unlock_desc" | "achievement_desc" | "biome_desc" | "buff_desc" | "buff_type_desc" | "building_buff_desc" | "building_claim_desc" | "building_desc" | "building_function_type_mapping_desc" | "building_map_icon_desc" | "building_portal_desc" | "building_repairs_desc" | "building_spawn_desc" | "building_type_desc" | "cargo_desc" | "character_stat_desc" | "chest_rarity_desc" | "claim_tech_desc" | "clothing_desc" | "collectible_desc" | "combat_action_desc" | "combat_action_multi_hit_desc" | "compendium_resource_biomes" | "construction_recipe_desc" | "construction_recipe_discovery_cargo_desc" | "construction_recipe_discovery_item_desc" | "construction_recipe_discovery_knowledge_desc" | "contribution_loot_desc" | "crafting_recipe_desc" | "crafting_recipe_discovery_cargo_desc" | "crafting_recipe_discovery_item_desc" | "crafting_recipe_discovery_knowledge_desc" | "deconstruction_recipe_desc" | "deployable_appearance_override_desc" | "deployable_desc" | "distant_visible_entity_desc" | "elevator_desc" | "emote_desc" | "empire_rank_desc" | "empire_supplies_desc" | "empire_territory_desc" | "enemy_ai_params_desc" | "enemy_desc" | "enemy_scaling_desc" | "environment_debuff_desc" | "equipment_desc" | "equipment_preset_knowledge_desc" | "extraction_recipe_desc" | "floating_platform_desc" | "food_desc" | "furniture_emote_desc" | "gate_desc" | "interior_environment_desc" | "interior_instance_desc" | "interior_network_desc" | "interior_portal_connections_desc" | "interior_shape_desc" | "interior_spawn_desc" | "interior_spawn_destroy_trigger_desc" | "interior_spawn_random_group_desc" | "item_conversion_recipe_desc" | "item_desc" | "item_list_desc" | "knowledge_scroll_desc" | "knowledge_scroll_type_desc" | "knowledge_stat_modifier_desc" | "loot_chest_desc" | "loot_rarity_desc" | "loot_table_desc" | "npc_desc" | "onboarding_reward_desc" | "parameters_desc" | "pathfinding_desc" | "paving_recipe_discovery_cargo_desc" | "paving_recipe_discovery_item_desc" | "paving_recipe_discovery_knowledge_desc" | "paving_tile_desc" | "pillar_shaping_desc" | "pillar_shaping_recipe_discovery_cargo_desc" | "pillar_shaping_recipe_discovery_item_desc" | "pillar_shaping_recipe_discovery_knowledge_desc" | "placeable_desc" | "placeable_group_desc" | "placeable_growth_desc" | "placeable_interaction_desc" | "placeable_placement_desc" | "player_action_desc" | "player_housing_desc" | "premium_item_desc" | "prospecting_desc" | "quest_chain_desc" | "quest_drop_desc" | "quest_stage_desc" | "resource_clump_desc" | "resource_desc" | "resource_growth_recipe_desc" | "resource_placement_recipe_desc" | "resource_placement_recipe_discovery_cargo_desc" | "resource_placement_recipe_discovery_item_desc" | "resource_placement_recipe_discovery_knowledge_desc" | "secondary_knowledge_desc" | "single_resource_to_clump_desc" | "skill_desc" | "skill_level_knowledge_desc" | "stage_rewards_desc" | "targeting_matrix_desc" | "teleport_item_desc" | "terraform_recipe_desc" | "tool_desc" | "tool_type_desc" | "traveler_task_desc" | "traveler_task_knowledge_requirement_desc" | "traveler_trade_order_desc" | "wall_desc" | "weapon_desc" | "weapon_type_desc";
@@ -305,7 +655,7 @@ export const TABLE_KEYS = {
     weapon_type_desc: (r: R_weapon_type_desc) => r.id,
 } as const;
 
-export const EDGES: readonly RelationEdge[] = [
+export const EDGES: readonly RelationEdge<EdgeId>[] = [
     {
         id: "ability_custom_desc.buffs.buff_id",
         source: "ability_custom_desc",
@@ -1235,7 +1585,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "construction_recipe_discovery_cargo_desc.requirement_id",
         source: "construction_recipe_discovery_cargo_desc",
         targets: ["cargo_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_cargo_desc, emit) {
             if (r.requirementId) emit("cargo_desc", r.requirementId);
@@ -1255,7 +1605,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "construction_recipe_discovery_item_desc.requirement_id",
         source: "construction_recipe_discovery_item_desc",
         targets: ["item_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_item_desc, emit) {
             if (r.requirementId) emit("item_desc", r.requirementId);
@@ -1275,7 +1625,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "construction_recipe_discovery_knowledge_desc.requirement_id",
         source: "construction_recipe_discovery_knowledge_desc",
         targets: ["secondary_knowledge_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_knowledge_desc, emit) {
             if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
@@ -1451,7 +1801,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "crafting_recipe_discovery_cargo_desc.requirement_id",
         source: "crafting_recipe_discovery_cargo_desc",
         targets: ["cargo_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_cargo_desc, emit) {
             if (r.requirementId) emit("cargo_desc", r.requirementId);
@@ -1471,7 +1821,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "crafting_recipe_discovery_item_desc.requirement_id",
         source: "crafting_recipe_discovery_item_desc",
         targets: ["item_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_item_desc, emit) {
             if (r.requirementId) emit("item_desc", r.requirementId);
@@ -1491,7 +1841,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "crafting_recipe_discovery_knowledge_desc.requirement_id",
         source: "crafting_recipe_discovery_knowledge_desc",
         targets: ["secondary_knowledge_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_knowledge_desc, emit) {
             if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
@@ -2607,7 +2957,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "paving_recipe_discovery_cargo_desc.requirement_id",
         source: "paving_recipe_discovery_cargo_desc",
         targets: ["cargo_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_cargo_desc, emit) {
             if (r.requirementId) emit("cargo_desc", r.requirementId);
@@ -2627,7 +2977,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "paving_recipe_discovery_item_desc.requirement_id",
         source: "paving_recipe_discovery_item_desc",
         targets: ["item_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_item_desc, emit) {
             if (r.requirementId) emit("item_desc", r.requirementId);
@@ -2647,7 +2997,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "paving_recipe_discovery_knowledge_desc.requirement_id",
         source: "paving_recipe_discovery_knowledge_desc",
         targets: ["secondary_knowledge_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_knowledge_desc, emit) {
             if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
@@ -2797,7 +3147,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "pillar_shaping_recipe_discovery_cargo_desc.requirement_id",
         source: "pillar_shaping_recipe_discovery_cargo_desc",
         targets: ["cargo_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_cargo_desc, emit) {
             if (r.requirementId) emit("cargo_desc", r.requirementId);
@@ -2817,7 +3167,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "pillar_shaping_recipe_discovery_item_desc.requirement_id",
         source: "pillar_shaping_recipe_discovery_item_desc",
         targets: ["item_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_item_desc, emit) {
             if (r.requirementId) emit("item_desc", r.requirementId);
@@ -2837,7 +3187,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "pillar_shaping_recipe_discovery_knowledge_desc.requirement_id",
         source: "pillar_shaping_recipe_discovery_knowledge_desc",
         targets: ["secondary_knowledge_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_knowledge_desc, emit) {
             if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
@@ -4036,7 +4386,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "resource_placement_recipe_discovery_cargo_desc.requirement_id",
         source: "resource_placement_recipe_discovery_cargo_desc",
         targets: ["cargo_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_cargo_desc, emit) {
             if (r.requirementId) emit("cargo_desc", r.requirementId);
@@ -4056,7 +4406,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "resource_placement_recipe_discovery_item_desc.requirement_id",
         source: "resource_placement_recipe_discovery_item_desc",
         targets: ["item_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_item_desc, emit) {
             if (r.requirementId) emit("item_desc", r.requirementId);
@@ -4076,7 +4426,7 @@ export const EDGES: readonly RelationEdge[] = [
         id: "resource_placement_recipe_discovery_knowledge_desc.requirement_id",
         source: "resource_placement_recipe_discovery_knowledge_desc",
         targets: ["secondary_knowledge_desc"],
-        role: "discovers",
+        role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_knowledge_desc, emit) {
             if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);

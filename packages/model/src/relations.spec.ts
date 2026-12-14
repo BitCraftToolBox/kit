@@ -8,7 +8,10 @@ import {ignored, poly, ref, type RelationSpec, type TargetSpec} from "./relation
 const ITEM = {Item: "item_desc", Cargo: "cargo_desc"};
 const ENTITY_STATE = {Building: "building_state", Enemy: "enemy_state", Npc: "npc_state", Resource: "resource_state", Player: "player_state", None: null};
 const ATTACK = {attacker_entity_id: poly("attacker_type", ENTITY_STATE), defender_entity_id: poly("defender_type", ENTITY_STATE)};
-const DISCOVERY = (recipe: string, requirement: string) => ({recipe_id: recipe, requirement_id: ref(requirement, {role: "discovers"})});
+// A re-check index, not the discovery rule: acquiring the requirement re-evaluates the recipe, and the
+// recipe row decides (triggers, required knowledges, input scores). Rows also come from zero-score
+// inputs and, for crafting, blocking knowledges, so the edge carries no `discovers` role.
+const DISCOVERY = (recipe: string, requirement: string) => ({recipe_id: recipe, requirement_id: requirement});
 
 export default {
     ignoreTables: ["staged_", "inter_module_message"],
@@ -255,8 +258,10 @@ export default {
         "weapon_desc.item_id": "item_desc",
         "weapon_desc.weapon_type": "weapon_type_desc",
         "wall_desc.building_id": "building_desc",
-        // Private lookup tables the server derives from each recipe's consumed stacks, discovery
-        // triggers and required knowledges (import_reducers.rs).
+        // Private tables rebuilt from the recipes on every import (import_reducers.rs): consumed
+        // stacks by item type, discovery triggers and required knowledges. Crafting also adds blocking
+        // knowledges; construction and resource placement add consumed cargo stacks; pillar shaping
+        // adds `input_cargo_id`, paving does not.
         ...prefixed("construction_recipe_discovery_", {
             item_desc: DISCOVERY("construction_recipe_desc", "item_desc"),
             cargo_desc: DISCOVERY("construction_recipe_desc", "cargo_desc"),
