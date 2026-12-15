@@ -2,10 +2,12 @@
  * Item lists as edges: opening an item with an `item_list_id` rolls its list at once, so whatever
  * produces or rewards that item effectively produces the list's contents.
  */
+import type {EdgeId} from "./edges.generated.ts";
 import type {Key, Ref, RelationGraph} from "./graph.ts";
 
-const LIST_CONTENTS = "item_list_desc.possibilities.items.item_id";
-const ITEM_LIST = "item_desc.item_list_id";
+// Typed so a renamed or dropped edge fails the typecheck instead of silently finding no containers.
+const LIST_CONTENTS = "item_list_desc.possibilities.items.item_id" satisfies EdgeId;
+const ITEM_LIST = "item_desc.item_list_id" satisfies EdgeId;
 
 /**
  * Items whose item list contains `ref` (an `item_desc` or `cargo_desc` ref), following lists of

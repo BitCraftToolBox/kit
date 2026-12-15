@@ -1,6 +1,7 @@
 /**
- * A SpacetimeDB `RawModuleDefV9` schema (the `region_schema.json` automata publishes) walked into
- * per-table leaves: every scalar or enum a row holds, at any depth, with its path.
+ * A SpacetimeDB `RawModuleDefV9` schema (the bindings' `schema.json`, or a cereal-data snapshot's
+ * `region_schema.json`) walked into per-table leaves: every scalar or enum a row holds, at any depth,
+ * with its path.
  */
 
 export interface AlgebraicType {
@@ -32,7 +33,7 @@ export interface ModuleSchema {
 }
 
 /** One step from a row to a leaf, in the shape the TS bindings give rows. */
-export type Step =
+export type PathStep =
     | {kind: "field"; name: string; js: string}
     | {kind: "array"}
     | {kind: "option"}
@@ -41,7 +42,7 @@ export type Step =
 export interface Leaf {
     /** Dotted snake_case path; array and option levels are transparent, sum variants are `Variant_`. */
     path: string;
-    steps: Step[];
+    steps: PathStep[];
     inList: boolean;
     /** Primitive kind (`I32`, `U64`, `String`, …) or a special product (`Identity`, `Timestamp`, …). */
     prim?: string;
@@ -169,7 +170,7 @@ export function readSchema(schema: ModuleSchema): SchemaModel {
     }
     return {tables, enums, products, unions};
 
-    function walkProduct(t: AlgebraicType, owner: string | undefined, path: string, steps: Step[], inList: boolean, out: Leaf[], seen: Set<number>) {
+    function walkProduct(t: AlgebraicType, owner: string | undefined, path: string, steps: PathStep[], inList: boolean, out: Leaf[], seen: Set<number>) {
         for (const el of t.Product!.elements) {
             const field = nameOf(el.name);
             if (!field) continue;
@@ -179,7 +180,7 @@ export function readSchema(schema: ModuleSchema): SchemaModel {
     }
 
     function walk(
-        t: AlgebraicType, path: string, steps: Step[], inList: boolean, scalarList: boolean,
+        t: AlgebraicType, path: string, steps: PathStep[], inList: boolean, scalarList: boolean,
         owner: Leaf["owner"], union: Leaf["union"], parentPath: string, out: Leaf[], seen: Set<number>,
     ): void {
         if (t.Ref !== undefined) {
@@ -215,7 +216,7 @@ export function readSchema(schema: ModuleSchema): SchemaModel {
     }
 
     function walkSum(
-        t: AlgebraicType, name: string | undefined, path: string, steps: Step[], inList: boolean,
+        t: AlgebraicType, name: string | undefined, path: string, steps: PathStep[], inList: boolean,
         owner: Leaf["owner"], parentPath: string, out: Leaf[], seen: Set<number>,
     ) {
         for (const v of t.Sum!.variants) {

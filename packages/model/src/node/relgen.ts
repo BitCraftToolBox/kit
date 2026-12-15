@@ -2,21 +2,23 @@
  * relgen CLI: resolves `relations.spec.ts` against the region schema and writes
  * `relations.lock.json` and `src/relations/edges.generated.ts`. `--check` writes nothing and fails
  * when either file is stale, the spec has problems, or a strict table has an unmapped id-like field.
+ * Fields of non-strict tables that nothing covers are `unreviewed` in the lock and never fail.
  *
- * `--rows <dir>` also lists value-based proposals for unmapped fields from a directory of cereal-style
- * JSON rows (GameData's `cereal/cs` `static/`).
+ * `--rows <dir>` also lists value-based proposals from a directory of cereal-style JSON rows
+ * (GameData's `cereal/cs` `static/`).
  *
- *   tsx packages/model/src/node/relgen.ts [--schema region_schema.json] [--check] [--edges-json out.json] [--rows dir]
+ *   tsx packages/model/src/node/relgen.ts [--schema schema.json] [--check] [--edges-json out.json] [--rows dir]
+ *
+ * The schema defaults to `packages/bindings/region/schema.json`.
  */
 import fs from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
 import spec from "../relations.spec.ts";
 import {generateEdgesModule} from "../relations/codegen.ts";
-import {edgeJson, relgen} from "../relations/relgen.ts";
+import {edgeJson, isStrictTable, relgen} from "../relations/relgen.ts";
 import {type ModuleSchema, readSchema} from "../relations/schema.ts";
 import {proposeFromValues} from "../relations/values.ts";
-import {globMatch} from "../relations/spec.ts";
 
 const pkg = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const LOCK = path.join(pkg, "relations.lock.json");
@@ -25,18 +27,24 @@ const GENERATED = path.join(pkg, "src/relations/edges.generated.ts");
 const args = process.argv.slice(2);
 const flag = (name: string) => {
     const i = args.indexOf(name);
-    return i >= 0 ? args[i + 1] : undefined;
+    if (i < 0) return undefined;
+    const value = args[i + 1];
+    if (value === undefined || value.startsWith("--")) {
+        console.error(`${name} needs a value`);
+        process.exit(2);
+    }
+    return value;
 };
 const check = args.includes("--check");
 const schemaPath = path.resolve(flag("--schema") ?? path.join(pkg, "../bindings/region/schema.json"));
 if (!fs.existsSync(schemaPath)) {
-    console.error(`Schema not found: ${schemaPath} (pass --schema <region_schema.json>)`);
+    console.error(`Schema not found: ${schemaPath} (pass --schema <schema.json>)`);
     process.exit(2);
 }
 
 const schema = readSchema(JSON.parse(fs.readFileSync(schemaPath, "utf8")) as ModuleSchema);
 const result = relgen(schema, spec, {strictSpec: true});
-const isStatic = (table: string) => spec.strict.some(g => globMatch(g, table));
+const isStatic = (table: string) => isStrictTable(spec, table);
 
 const lock = `${JSON.stringify(result.lock, null, 2)}\n`;
 const generated = generateEdgesModule(schema, result.edges, {
@@ -47,7 +55,7 @@ const generated = generateEdgesModule(schema, result.edges, {
 
 const edgeCount = result.edges.length;
 const staticCount = result.edges.filter(e => isStatic(e.source)).length;
-console.log(`${edgeCount} edges (${staticCount} from static tables), ${result.proposals.length} proposals, ${result.unmapped.length} unmapped in strict tables`);
+console.log(`${edgeCount} edges (${staticCount} from static tables), ${result.proposals.length} proposals, ${result.unmapped.length} unmapped in strict tables, ${result.unreviewed.length} unreviewed in other tables`);
 for (const p of result.problems) console.error(`spec: ${p}`);
 for (const u of result.unmapped) console.error(`unmapped: ${u}`);
 

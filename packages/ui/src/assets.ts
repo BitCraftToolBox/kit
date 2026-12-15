@@ -13,17 +13,18 @@ export interface SpritePath {
     variants: number[];
 }
 
-const VARIANT_SUFFIX = /^([/\w]+)\[((?:,\d+)+)]$/;
+const VARIANT_SUFFIX = /^(.*?)\[([^\]]*)]$/;
 
 /**
  * Splits an `icon_asset_name` into its path and quantity variants. A name like
  * `Items/HexCoin[,3,10,500]` (only hex coins have one today) has one sprite per threshold:
- * `Items/HexCoin3`, `Items/HexCoin10`, … and the plain `Items/HexCoin`.
+ * `Items/HexCoin3`, `Items/HexCoin10`, … and the plain `Items/HexCoin`. A bracket suffix is always
+ * removed from the path; entries in it that are not numbers are dropped.
  */
 export function parseSpritePath(path: string): SpritePath {
     const match = VARIANT_SUFFIX.exec(path);
     if (!match) return {base: path, variants: []};
-    const variants = match[2]!.split(",").filter(Boolean).map(Number).sort((a, b) => a - b);
+    const variants = match[2]!.split(",").filter(s => /^\s*\d+\s*$/.test(s)).map(Number).sort((a, b) => a - b);
     return {base: match[1]!, variants};
 }
 
@@ -53,7 +54,7 @@ export interface AssetResolver {
     readonly base: string;
     /** Sprite URL for an `icon_asset_name` (paths under `sprites/`), picking the quantity variant. */
     sprite(path: string, quantity?: number): string;
-    /** Every sprite URL of a path: the plain one, then one per quantity variant. */
+    /** Every sprite URL of a path: the plain one, then one per quantity variant (the unknown sprite for an empty path). */
     spriteVariants(path: string): string[];
     /** Rarity frame for an icon shape. */
     frame(shape: IconShape, rarityTag: string | undefined, theme: Theme): string;
@@ -72,6 +73,7 @@ export function createAssetResolver({base = DEFAULT_ASSET_BASE, unknown}: AssetR
         base,
         sprite: (path, quantity) => (path ? spriteUrl(spritePathFor(path, quantity)) : unknownUrl),
         spriteVariants(path) {
+            if (!path) return [unknownUrl];
             const {base: plain, variants} = parseSpritePath(path);
             return [spriteUrl(plain), ...variants.map(n => spriteUrl(`${plain}${n}`))];
         },

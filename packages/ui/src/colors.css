@@ -1,6 +1,6 @@
 /*
  * Tier and rarity colors as CSS variables, the same values as TIER_COLORS and RARITY_COLORS in
- * @bctb/ui (test/colors.test.ts keeps them equal). Light by default; dark under `.dark`,
+ * @bctb/ui (test/ui.test.ts keeps them and the selectors below in step). Light by default; dark under `.dark`,
  * `[data-kb-theme="dark"]` (Kobalte's color mode) or `[data-bc-theme="dark"]`; midnight under
  * `[data-bc-theme="midnight"]`, or `[data-bc-midnight]` on a dark element.
  * Import it into a cascade layer of the app's choice: `@import "@bctb/ui/colors.css" layer(base);`.

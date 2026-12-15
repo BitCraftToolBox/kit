@@ -6,7 +6,15 @@
 import type {AlgebraicType} from "spacetimedb";
 import type {Role} from "./spec.ts";
 
+/**
+ * A primary key value. The graph compares keys by value after turning a bigint within the safe
+ * integer range into a number, so a `u64` reference meets an `i32` key (`player_action_state.target`).
+ */
 export type Key = number | bigint | string;
+
+const MIN_SAFE = BigInt(Number.MIN_SAFE_INTEGER);
+const MAX_SAFE = BigInt(Number.MAX_SAFE_INTEGER);
+const normalize = (key: Key): Key => (typeof key === "bigint" && key >= MIN_SAFE && key <= MAX_SAFE ? Number(key) : key);
 
 /** A reference to one object: its table and primary key (enum keys by ordinal). */
 export interface Ref {
@@ -56,7 +64,7 @@ export interface Outgoing<Id extends string = string> {
 }
 
 /** One step of `follow`: back along edges to the rows holding them, or forward along them to the rows they name. */
-export type Step<Id extends string = string> = {in: Id | readonly Id[]} | {out: Id | readonly Id[]};
+export type FollowStep<Id extends string = string> = {in: Id | readonly Id[]} | {out: Id | readonly Id[]};
 
 export interface RelationGraph<Id extends string = string> {
     /** References `row` (from `table`) holds, in edge order. */
@@ -70,9 +78,10 @@ export interface RelationGraph<Id extends string = string> {
     inAll<R = any>(refs: readonly Ref[], filter?: EdgeFilter<Id> & {sources?: readonly string[]}): Located<R>[];
     /**
      * Rows reached from `start` by taking each step in turn, distinct per step and in first-seen order.
-     * An `{in}` step after the first needs the current rows' keys, so those tables need a `keys` entry.
+     * An `{in}` step after the first, or from a `Located` start, needs the current rows' keys, so
+     * those tables need a `keys` entry (the generated `TABLE_KEYS` has one for every keyed edge table).
      */
-    follow<R = any>(start: Ref | Located, steps: readonly Step<Id>[]): Located<R>[];
+    follow<R = any>(start: Ref | Located, steps: readonly FollowStep<Id>[]): Located<R>[];
     /** The row `ref` points at, if its table is loaded and has it. */
     resolve<R = any>(ref: Ref): R | undefined;
     /** The ref of a row, if its table has a key. */
@@ -107,7 +116,7 @@ export function createRelationGraph<Id extends string>(options: RelationGraphOpt
         let index = keyIndexes.get(list);
         if (!index) {
             index = new Map();
-            for (const row of list) index.set(keyOf(row), row);
+            for (const row of list) index.set(normalize(keyOf(row)), row);
             keyIndexes.set(list, index);
         }
         return index;
@@ -122,7 +131,8 @@ export function createRelationGraph<Id extends string>(options: RelationGraphOpt
         if (!index) {
             const built = new Map<string, Map<Key, object[]>>();
             for (const row of list) {
-                edge.refs(row, (table, key) => {
+                edge.refs(row, (table, raw) => {
+                    const key = normalize(raw);
                     let byKey = built.get(table);
                     if (!byKey) built.set(table, byKey = new Map());
                     const hits = byKey.get(key);
@@ -155,7 +165,7 @@ export function createRelationGraph<Id extends string>(options: RelationGraphOpt
             const out: Outgoing<Id>[] = [];
             for (const edge of from.get(table) ?? []) {
                 if (!matches(edge, edgeIds, roles)) continue;
-                edge.refs(row, (t, key) => out.push({edge, ref: {table: t, key}}));
+                edge.refs(row, (t, key) => out.push({edge, ref: {table: t, key: normalize(key)}}));
             }
             return out;
         },
@@ -166,7 +176,7 @@ export function createRelationGraph<Id extends string>(options: RelationGraphOpt
             const out: Incoming<any, Id>[] = [];
             for (const edge of to.get(ref.table) ?? []) {
                 if (!matches(edge, edgeIds, roles) || (sources && !sources.has(edge.source))) continue;
-                for (const row of reverseIndex(edge)?.get(ref.table)?.get(ref.key) ?? []) out.push({edge, table: edge.source, row});
+                for (const row of reverseIndex(edge)?.get(ref.table)?.get(normalize(ref.key)) ?? []) out.push({edge, table: edge.source, row});
             }
             return out;
         },
@@ -215,11 +225,11 @@ export function createRelationGraph<Id extends string>(options: RelationGraphOpt
             return frontier;
         },
         resolve(ref) {
-            return keyIndex(ref.table)?.get(ref.key) as never;
+            return keyIndex(ref.table)?.get(normalize(ref.key)) as never;
         },
         refOf(table, row) {
             const keyOf = keys[table];
-            return keyOf ? {table, key: keyOf(row)} : undefined;
+            return keyOf ? {table, key: normalize(keyOf(row))} : undefined;
         },
         edgesFrom: table => from.get(table) ?? [],
         edgesTo: table => to.get(table) ?? [],

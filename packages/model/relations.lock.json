@@ -1,6 +1,6 @@
 {
   "a_i_debug_state": {
-    "target_entity_id": "-> target_state (heuristic)"
+    "target_entity_id": "-> target_state (heuristic, unreviewed)"
   },
   "ability_custom_desc": {
     "buffs.buff_id": "-> buff_desc",
@@ -55,48 +55,48 @@
     "skill_id": "-> skill_desc (requires)"
   },
   "action_bar_state": {
-    "ability_entity_id": "-> ability_state (heuristic)",
-    "player_entity_id": "-> player_state (heuristic)"
+    "ability_entity_id": "-> ability_state (heuristic, unreviewed)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "action_state": {
-    "action_id": "UNMAPPED",
-    "owner_entity_id": "UNMAPPED"
+    "action_id": "unreviewed",
+    "owner_entity_id": "unreviewed"
   },
   "active_buff_state": {
-    "active_buffs.buff_id": "-> buff_desc (heuristic)",
+    "active_buffs.buff_id": "-> buff_desc (heuristic, unreviewed)",
     "entity_id": "-> player_state | enemy_state"
   },
   "active_environment_buff_state": {
-    "buff_id": "-> buff_desc (heuristic)",
-    "entity_id": "UNMAPPED"
+    "buff_id": "-> buff_desc (heuristic, unreviewed)",
+    "entity_id": "unreviewed"
   },
   "alert_state": {
-    "player_entity_id": "-> player_state (heuristic)",
-    "target_entity_id": "-> target_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)",
+    "target_entity_id": "-> target_state (heuristic, unreviewed)"
   },
   "attached_herds_state": {
     "entity_id": "-> resource_state | building_state | placeable_state",
     "herds_entity_ids": "-> herd_state"
   },
   "attack_event": {
-    "attacker_entity_id": "UNMAPPED",
-    "combat_action_id": "-> combat_action_desc (heuristic)",
-    "defender_entity_id": "UNMAPPED"
+    "attacker_entity_id": "unreviewed",
+    "combat_action_id": "-> combat_action_desc (heuristic, unreviewed)",
+    "defender_entity_id": "unreviewed"
   },
   "attack_impact_event": {
     "timer.attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
-    "timer.combat_action_id": "-> combat_action_desc (heuristic)",
+    "timer.combat_action_id": "-> combat_action_desc (heuristic, unreviewed)",
     "timer.defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type",
-    "timer.scheduled_id": "UNMAPPED"
+    "timer.scheduled_id": "unreviewed"
   },
   "attack_impact_timer": {
     "attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
-    "combat_action_id": "-> combat_action_desc (heuristic)",
+    "combat_action_id": "-> combat_action_desc (heuristic, unreviewed)",
     "defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
   },
   "attack_impact_timer_migrated": {
     "attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
-    "combat_action_id": "-> combat_action_desc (heuristic)",
+    "combat_action_id": "-> combat_action_desc (heuristic, unreviewed)",
     "defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
   },
   "attack_outcome_state": {
@@ -104,23 +104,23 @@
   },
   "attack_timer": {
     "attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
-    "combat_action_id": "-> combat_action_desc (heuristic)",
+    "combat_action_id": "-> combat_action_desc (heuristic, unreviewed)",
     "defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
   },
   "auto_claim_state": {
-    "owner_entity_id": "UNMAPPED"
+    "owner_entity_id": "unreviewed"
   },
   "bank_state": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "claim_entity_id": "-> claim_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)"
   },
   "barter_stall_inventory_event": {
-    "actor_entity_id": "UNMAPPED",
+    "actor_entity_id": "unreviewed",
     "added_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
-    "claim_entity_id": "-> claim_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
     "removed_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
-    "shop_entity_id": "UNMAPPED",
-    "trade_order_entity_id": "-> trade_order_state (heuristic)"
+    "shop_entity_id": "unreviewed",
+    "trade_order_entity_id": "-> trade_order_state (heuristic, unreviewed)"
   },
   "barter_stall_state": {
     "entity_id": "-> building_state | deployable_state_v2"
@@ -130,9 +130,9 @@
     "stats.id": "-> character_stat_desc"
   },
   "building_buff_activate_event": {
-    "actor_entity_id": "UNMAPPED",
-    "building_entity_id": "-> building_state (heuristic)",
-    "empire_entity_id": "-> empire_state (heuristic)"
+    "actor_entity_id": "unreviewed",
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "empire_entity_id": "-> empire_state (heuristic, unreviewed)"
   },
   "building_buff_desc": {
     "buffs.buff_id": "-> buff_desc",
@@ -142,8 +142,8 @@
     "building_id": "-> building_desc"
   },
   "building_deconstruct_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.building_entity_id": "-> building_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.building_entity_id": "-> building_state (heuristic, unreviewed)"
   },
   "building_desc": {
     "functions.allowed_item_id_per_slot": "-> cargo_desc (typed cargo storage: the cargo each slot accepts (pocket_swap_contents.rs))",
@@ -153,7 +153,7 @@
     "infrastructure_placeable_interaction_ids": "-> placeable_interaction_desc"
   },
   "building_despawn_timer": {
-    "entity_id": "UNMAPPED"
+    "entity_id": "unreviewed"
   },
   "building_function_type_mapping_desc": {
     "desc_ids": "-> building_desc",
@@ -169,8 +169,8 @@
     "building_id": "-> building_desc"
   },
   "building_repair_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.building_entity_id": "-> building_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.building_entity_id": "-> building_state (heuristic, unreviewed)"
   },
   "building_repairs_desc": {
     "cargo_id": "-> cargo_desc (consumes)"
@@ -182,12 +182,12 @@
     "traveler_type": "-> npc_desc"
   },
   "building_state": {
-    "building_description_id": "-> building_desc (heuristic)",
-    "claim_entity_id": "-> claim_state (heuristic)",
+    "building_description_id": "-> building_desc (heuristic, unreviewed)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
     "constructed_by_player_entity_id": "-> player_state"
   },
   "buy_order_state": {
-    "claim_entity_id": "-> claim_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
     "item_id": "-> item_desc | cargo_desc",
     "item_type": "ignored: i32 discriminator for item_id",
     "owner_entity_id": "-> player_state"
@@ -200,33 +200,33 @@
     "entity_id": "-> player_state"
   },
   "chat_message_state": {
-    "channel_id": "UNMAPPED",
+    "channel_id": "unreviewed",
     "owner_entity_id": "-> player_state",
-    "target_id": "UNMAPPED",
+    "target_id": "unreviewed",
     "title_id": "-> collectible_desc"
   },
   "chest_rarity_desc": {
     "loot_rarities.rarity": "-> loot_rarity_desc (chance of each loot table rarity (chest_rarity.rs))"
   },
   "claim_local_state": {
-    "building_description_id": "-> building_desc (heuristic)",
+    "building_description_id": "-> building_desc (heuristic, unreviewed)",
     "entity_id": "-> claim_state"
   },
   "claim_local_supply_security_threshold_state": {
     "entity_id": "-> claim_state"
   },
   "claim_member_state": {
-    "claim_entity_id": "-> claim_state (heuristic)",
-    "player_entity_id": "-> player_state (heuristic)"
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "claim_recruitment_state": {
-    "claim_entity_id": "-> claim_state (heuristic)",
-    "required_skill_id": "-> skill_desc (heuristic)"
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
+    "required_skill_id": "-> skill_desc (heuristic, unreviewed)"
   },
   "claim_resupply_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.building_entity_id": "-> building_state (heuristic)",
-    "request.from_pocket.inventory_entity_id": "-> inventory_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "request.from_pocket.inventory_entity_id": "-> inventory_state (heuristic, unreviewed)"
   },
   "claim_state": {
     "owner_building_entity_id": "-> building_state",
@@ -240,22 +240,22 @@
   },
   "claim_tech_state": {
     "entity_id": "-> claim_state",
-    "learned": "UNMAPPED",
-    "scheduled_id": "UNMAPPED"
+    "learned": "unreviewed",
+    "scheduled_id": "unreviewed"
   },
   "claim_tech_unlock_timer": {
-    "claim_entity_id": "-> claim_state (heuristic)",
-    "tech_id": "UNMAPPED"
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
+    "tech_id": "unreviewed"
   },
   "claim_tile_state": {
     "claim_id": "-> claim_state"
   },
   "claim_treasury_event": {
-    "actor_entity_id": "UNMAPPED",
-    "claim_entity_id": "-> claim_state (heuristic)"
+    "actor_entity_id": "unreviewed",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)"
   },
   "closed_listing_state": {
-    "claim_entity_id": "-> claim_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
     "item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
     "owner_entity_id": "-> player_state"
   },
@@ -263,7 +263,7 @@
     "item_id": "-> collectible_desc (keyed by collectible id despite the name)"
   },
   "collect_stats_timer": {
-    "entity_id": "UNMAPPED"
+    "entity_id": "unreviewed"
   },
   "collectible_desc": {
     "item_deed_id": "-> item_desc",
@@ -281,7 +281,7 @@
     "id": "-> combat_action_desc"
   },
   "combat_immunity_state": {
-    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)"
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic, unreviewed)"
   },
   "combat_state": {
     "entity_id": "-> player_state | enemy_state | building_state",
@@ -321,27 +321,27 @@
     "item_list_id": "-> item_list_desc (rewards)"
   },
   "contribution_state": {
-    "enemy_entity_id": "-> enemy_state (heuristic)",
-    "player_entity_id": "-> player_state (heuristic)"
+    "enemy_entity_id": "-> enemy_state (heuristic, unreviewed)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "craft_completed_event": {
-    "actor_entity_id": "UNMAPPED",
-    "building_entity_id": "-> building_state (heuristic)",
-    "progressive_action_entity_id": "-> progressive_action_state (heuristic)",
-    "recipe_id": "UNMAPPED"
+    "actor_entity_id": "unreviewed",
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "progressive_action_entity_id": "-> progressive_action_state (heuristic, unreviewed)",
+    "recipe_id": "unreviewed"
   },
   "craft_continue_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.progressive_action_entity_id": "-> progressive_action_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.progressive_action_entity_id": "-> progressive_action_state (heuristic, unreviewed)"
   },
   "craft_event": {
-    "actor_entity_id": "UNMAPPED",
-    "target_entity_id": "-> target_state (heuristic)"
+    "actor_entity_id": "unreviewed",
+    "target_entity_id": "-> target_state (heuristic, unreviewed)"
   },
   "craft_initiate_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.building_entity_id": "-> building_state (heuristic)",
-    "request.recipe_id": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "request.building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "request.recipe_id": "unreviewed"
   },
   "crafting_recipe_desc": {
     "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
@@ -370,18 +370,18 @@
     "requirement_id": "-> secondary_knowledge_desc"
   },
   "crumb_trail_contribution_lock_state": {
-    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)"
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic, unreviewed)"
   },
   "crumb_trail_contribution_spent_state": {
-    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
-    "player_entity_id": "-> player_state (heuristic)"
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic, unreviewed)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "crumb_trail_exposed_state": {
-    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic, unreviewed)",
     "exposed_herd_entity_id": "-> herd_state"
   },
   "crumb_trail_state": {
-    "crumb_radiuses": "UNMAPPED",
+    "crumb_radiuses": "unreviewed",
     "prize_entity_ids": "-> resource_state | herd_state"
   },
   "deconstruction_recipe_desc": {
@@ -397,13 +397,13 @@
     "collectible_id": "-> collectible_desc"
   },
   "deployable_collectible_state": {
-    "collectible_id": "-> collectible_desc (heuristic)",
-    "deployable_desc_id": "-> deployable_desc (heuristic)",
-    "deployable_entity_id": "-> deployable_state_v2 (heuristic)",
+    "collectible_id": "-> collectible_desc (heuristic, unreviewed)",
+    "deployable_desc_id": "-> deployable_desc (heuristic, unreviewed)",
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic, unreviewed)",
     "owner_entity_id": "-> player_state"
   },
   "deployable_deploy_start_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "deployable_desc": {
     "deploy_from_collectible_id": "-> collectible_desc",
@@ -413,45 +413,45 @@
     "stats.id": "-> character_stat_desc"
   },
   "deployable_disembark_event": {
-    "actor_id": "UNMAPPED",
-    "deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+    "actor_id": "unreviewed",
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic, unreviewed)"
   },
   "deployable_dismount_timer": {
-    "deployable_entity_id": "-> deployable_state_v2 (heuristic)",
-    "player_entity_id": "-> player_state (heuristic)"
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic, unreviewed)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "deployable_mount_event": {
-    "actor_id": "UNMAPPED",
-    "deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+    "actor_id": "unreviewed",
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic, unreviewed)"
   },
   "deployable_move_event": {
-    "actor_id": "UNMAPPED",
-    "request.deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+    "actor_id": "unreviewed",
+    "request.deployable_entity_id": "-> deployable_state_v2 (heuristic, unreviewed)"
   },
   "deployable_state_v2": {
     "appearance_override_id": "-> deployable_appearance_override_desc",
-    "claim_entity_id": "-> claim_state (heuristic)",
-    "deployable_description_id": "-> deployable_desc (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
+    "deployable_description_id": "-> deployable_desc (heuristic, unreviewed)",
     "owner_id": "-> player_state"
   },
   "deployable_store_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.deployable_entity_id": "-> deployable_state_v2 (heuristic)"
+    "actor_id": "unreviewed",
+    "request.deployable_entity_id": "-> deployable_state_v2 (heuristic, unreviewed)"
   },
   "destroy_dimension_network_timer": {
-    "dimension_network_entity_id": "-> dimension_network_state (heuristic)"
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic, unreviewed)"
   },
   "dimension_description_state": {
-    "dimension_id": "UNMAPPED",
+    "dimension_id": "unreviewed",
     "dimension_network_entity_id": "-> building_state",
-    "interior_instance_id": "-> interior_instance_desc (heuristic)"
+    "interior_instance_id": "-> interior_instance_desc (heuristic, unreviewed)"
   },
   "dimension_network_state": {
-    "building_id": "-> building_desc (heuristic)",
-    "claim_entity_id": "-> claim_state (heuristic)",
+    "building_id": "-> building_desc (heuristic, unreviewed)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
     "entity_id": "-> building_state",
-    "entrance_dimension_id": "UNMAPPED",
-    "rent_entity_id": "-> rent_state (heuristic)"
+    "entrance_dimension_id": "unreviewed",
+    "rent_entity_id": "-> rent_state (heuristic, unreviewed)"
   },
   "distant_visible_entity_desc": {
     "description_id": "-> Building: building_desc, Enemy: enemy_desc, Npc: npc_desc, Resource: resource_desc, Player: player_state by entity_type"
@@ -468,7 +468,7 @@
     "owner_entity_id": "-> player_state"
   },
   "duel_despawn_timer": {
-    "entity_id": "UNMAPPED"
+    "entity_id": "unreviewed"
   },
   "duel_state": {
     "acceptor_entity_id": "-> player_state",
@@ -484,41 +484,41 @@
     "tool_type": "-> tool_type_desc"
   },
   "emote_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.emote_id": "-> emote_desc (heuristic)"
+    "actor_id": "unreviewed",
+    "request.emote_id": "-> emote_desc (heuristic, unreviewed)"
   },
   "empire_chunk_state": {
-    "empire_entity_id": "-> empire_state (heuristic)",
+    "empire_entity_id": "-> empire_state (heuristic, unreviewed)",
     "watchtower_entity_id": "-> empire_node_state"
   },
   "empire_lowercase_name_state": {
     "entity_id": "-> empire_state"
   },
   "empire_node_siege_state": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "empire_entity_id": "-> empire_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "empire_entity_id": "-> empire_state (heuristic, unreviewed)"
   },
   "empire_node_state": {
-    "empire_entity_id": "-> empire_state (heuristic)"
+    "empire_entity_id": "-> empire_state (heuristic, unreviewed)"
   },
   "empire_player_data_state": {
-    "empire_entity_id": "-> empire_state (heuristic)",
+    "empire_entity_id": "-> empire_state (heuristic, unreviewed)",
     "entity_id": "-> player_state",
     "rank": "-> empire_rank_desc"
   },
   "empire_rank_state": {
-    "empire_entity_id": "-> empire_state (heuristic)",
+    "empire_entity_id": "-> empire_state (heuristic, unreviewed)",
     "rank": "-> empire_rank_desc"
   },
   "empire_resupply_node_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.building_entity_id": "-> building_state (heuristic)",
-    "request.from_pocket.inventory_entity_id": "-> inventory_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "request.from_pocket.inventory_entity_id": "-> inventory_state (heuristic, unreviewed)"
   },
   "empire_settlement_state": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "claim_entity_id": "-> claim_state (heuristic)",
-    "empire_entity_id": "-> empire_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
+    "empire_entity_id": "-> empire_state (heuristic, unreviewed)"
   },
   "empire_state": {
     "capital_building_entity_id": "-> building_state"
@@ -543,37 +543,37 @@
   },
   "enemy_despawn_event": {
     "enemy_type": "-> enemy_desc",
-    "entity_id": "UNMAPPED"
+    "entity_id": "unreviewed"
   },
   "enemy_despawn_timer": {
-    "attacker_entity_id": "UNMAPPED",
-    "entity_id": "UNMAPPED"
+    "attacker_entity_id": "unreviewed",
+    "entity_id": "unreviewed"
   },
   "enemy_mob_monitor_state": {
     "enemy_type": "-> enemy_desc",
     "entity_id": "-> enemy_state",
-    "herd_entity_id": "-> herd_state (heuristic)"
+    "herd_entity_id": "-> herd_state (heuristic, unreviewed)"
   },
   "enemy_move_event": {
-    "request.entity_id": "UNMAPPED"
+    "request.entity_id": "unreviewed"
   },
   "enemy_scaling_desc": {
     "enemy_type_id": "-> enemy_desc"
   },
   "enemy_scaling_state": {
-    "enemy_scaling_id": "-> enemy_scaling_desc (heuristic)"
+    "enemy_scaling_id": "-> enemy_scaling_desc (heuristic, unreviewed)"
   },
   "enemy_state": {
     "enemy_type": "-> enemy_desc",
-    "herd_entity_id": "-> herd_state (heuristic)"
+    "herd_entity_id": "-> herd_state (heuristic, unreviewed)"
   },
   "entity_attack_start_event": {
     "request.attacker_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by attacker_type",
-    "request.combat_action_id": "-> combat_action_desc (heuristic)",
+    "request.combat_action_id": "-> combat_action_desc (heuristic, unreviewed)",
     "request.defender_entity_id": "-> Building: building_state, Enemy: enemy_state, Npc: npc_state, Resource: resource_state, Player: player_state by defender_type"
   },
   "environment_damage_event": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "environment_debuff_desc": {
     "buff_id": "-> buff_desc"
@@ -592,7 +592,7 @@
   },
   "equipment_preset_state": {
     "equipment_slots.item.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "equipment_state": {
     "entity_id": "-> player_state",
@@ -600,28 +600,28 @@
   },
   "experience_state": {
     "entity_id": "-> player_state",
-    "experience_stacks.skill_id": "-> skill_desc (heuristic)"
+    "experience_stacks.skill_id": "-> skill_desc (heuristic, unreviewed)"
   },
   "exploration_chunks_state_v2": {
-    "bitmap": "UNMAPPED",
+    "bitmap": "unreviewed",
     "entity_id": "-> player_state"
   },
   "exposed_breadcrumbs": {
-    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic, unreviewed)",
     "exposed_herd_entity_id": "-> herd_state"
   },
   "extract_event": {
-    "actor_entity_id": "UNMAPPED",
-    "target_entity_id": "-> target_state (heuristic)"
+    "actor_entity_id": "unreviewed",
+    "target_entity_id": "-> target_state (heuristic, unreviewed)"
   },
   "extract_outcome_state_v1": {
     "entity_id": "-> player_state",
     "target_entity_id": "-> resource_state | placeable_state"
   },
   "extract_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.recipe_id": "UNMAPPED",
-    "request.target_entity_id": "-> target_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.recipe_id": "unreviewed",
+    "request.target_entity_id": "-> target_state (heuristic, unreviewed)"
   },
   "extraction_recipe_desc": {
     "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
@@ -653,8 +653,8 @@
     "owner_entity_id": "-> resource_state | building_state | project_site_state | loot_chest_state"
   },
   "force_generate_types": {
-    "terrain_cell.water_body_type": "UNMAPPED",
-    "terrain_cell.zoning_type": "UNMAPPED"
+    "terrain_cell.water_body_type": "unreviewed",
+    "terrain_cell.zoning_type": "unreviewed"
   },
   "furniture_emote_desc": {
     "emote_id": "-> emote_desc"
@@ -663,7 +663,7 @@
     "building_id": "-> building_desc"
   },
   "global_search_state": {
-    "found_entity_id": "UNMAPPED"
+    "found_entity_id": "unreviewed"
   },
   "growth_state": {
     "entity_id": "-> resource_state | placeable_state",
@@ -673,30 +673,30 @@
     "entity_id": "-> player_state | enemy_state | building_state | placeable_state"
   },
   "herd_state": {
-    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
-    "enemy_ai_params_desc_id": "-> enemy_ai_params_desc (heuristic)"
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic, unreviewed)",
+    "enemy_ai_params_desc_id": "-> enemy_ai_params_desc (heuristic, unreviewed)"
   },
   "hide_deployable_timer": {
-    "entity_id": "UNMAPPED"
+    "entity_id": "unreviewed"
   },
   "identity_role": {
     "identity": "-> user_state"
   },
   "infrastructure_coverage": {
-    "building_entity_id": "-> building_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)"
   },
   "infrastructure_pending": {
-    "placeable_id": "-> placeable_desc (heuristic)"
+    "placeable_id": "-> placeable_desc (heuristic, unreviewed)"
   },
   "infrastructure_rule": {
-    "interaction_id": "UNMAPPED",
-    "placeable_id": "-> placeable_desc (heuristic)"
+    "interaction_id": "unreviewed",
+    "placeable_id": "-> placeable_desc (heuristic, unreviewed)"
   },
   "inter_module_response_message_counter": {
-    "last_processed_message_id": "UNMAPPED"
+    "last_processed_message_id": "unreviewed"
   },
   "interior_collapse_trigger_state": {
-    "dimension_network_entity_id": "-> dimension_network_state (heuristic)",
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic, unreviewed)",
     "entity_id": "-> herd_state | building_state"
   },
   "interior_instance_desc": {
@@ -709,7 +709,7 @@
     "child_interior_instances": "-> interior_instance_desc (contains)"
   },
   "interior_player_count_state": {
-    "dimension_network_entity_id": "-> dimension_network_state (heuristic)"
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic, unreviewed)"
   },
   "interior_portal_connections_desc": {
     "entrance_portal_id": "-> building_portal_desc",
@@ -718,7 +718,7 @@
     "exit_spawn_id": "-> interior_spawn_desc"
   },
   "interior_set_collapsed_timer": {
-    "dimension_network_entity_id": "-> dimension_network_state (heuristic)"
+    "dimension_network_entity_id": "-> dimension_network_state (heuristic, unreviewed)"
   },
   "interior_spawn_desc": {
     "building_id": "-> building_desc (spawns)",
@@ -739,9 +739,9 @@
     "resource_clump_ids": "-> resource_clump_desc (spawns)"
   },
   "interior_spawned_resource_state": {
-    "dimension_id": "UNMAPPED",
-    "interior_spawn_desc_id": "-> interior_spawn_desc (heuristic)",
-    "original_resource_id": "-> resource_desc (heuristic)"
+    "dimension_id": "unreviewed",
+    "interior_spawn_desc_id": "-> interior_spawn_desc (heuristic, unreviewed)",
+    "original_resource_id": "-> resource_desc (heuristic, unreviewed)"
   },
   "inventory_state": {
     "owner_entity_id": "-> player_state | building_state | deployable_state_v2 | loot_chest_state",
@@ -755,8 +755,8 @@
     "required_equipment_id": "-> tool_type_desc (requires; a tool type, despite the name (item_convert.rs))"
   },
   "item_convert_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.conversion_recipe_id": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "request.conversion_recipe_id": "unreviewed"
   },
   "item_desc": {
     "convert_to_on_durability_zero": "-> item_desc (produces)",
@@ -780,7 +780,7 @@
   },
   "knowledge_claim_state": {
     "entity_id": "-> player_state",
-    "entries.entity_id": "UNMAPPED"
+    "entries.entity_id": "unreviewed"
   },
   "knowledge_construction_state": {
     "entity_id": "-> player_state"
@@ -840,8 +840,8 @@
     "entity_id": "-> building_state | resource_state"
   },
   "location_cache": {
-    "all_ruins.entity_id": "UNMAPPED",
-    "traveler_ruins.entity_id": "UNMAPPED"
+    "all_ruins.entity_id": "unreviewed",
+    "traveler_ruins.entity_id": "unreviewed"
   },
   "location_state": {
     "entity_id": "-> building_state | resource_state | placeable_state | footprint_tile_state | herd_state | trade_session_state | pillar_shaping_state | paved_tile_state | project_site_state | dropped_inventory_state | claim_tile_state | loot_chest_state"
@@ -851,66 +851,66 @@
     "loot_tables": "-> loot_table_desc (contains)"
   },
   "loot_chest_despawn_timer": {
-    "loot_chest_entity_id": "-> loot_chest_state (heuristic)"
+    "loot_chest_entity_id": "-> loot_chest_state (heuristic, unreviewed)"
   },
   "loot_chest_spawn_timer": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "building_spawn_id": "-> building_spawn_desc (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "building_spawn_id": "-> building_spawn_desc (heuristic, unreviewed)"
   },
   "loot_chest_state": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "building_spawn_id": "-> building_spawn_desc (heuristic)",
-    "loot_chest_id": "-> loot_chest_desc (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "building_spawn_id": "-> building_spawn_desc (heuristic, unreviewed)",
+    "loot_chest_id": "-> loot_chest_desc (heuristic, unreviewed)"
   },
   "loot_table_desc": {
     "loot_item_stacks.item_stack.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)",
     "loot_rarity": "-> loot_rarity_desc"
   },
   "lost_items_state": {
-    "inventory_entity_id": "-> inventory_state (heuristic)",
+    "inventory_entity_id": "-> inventory_state (heuristic, unreviewed)",
     "owner_entity_id": "-> player_state"
   },
   "market_trade_event": {
-    "buyer_entity_id": "UNMAPPED",
-    "claim_entity_id": "-> claim_state (heuristic)",
+    "buyer_entity_id": "unreviewed",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
     "item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
-    "listing_entity_id": "UNMAPPED",
-    "seller_entity_id": "UNMAPPED"
+    "listing_entity_id": "unreviewed",
+    "seller_entity_id": "unreviewed"
   },
   "marketplace_state": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "claim_entity_id": "-> claim_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)"
   },
   "mobile_entity_state": {
     "entity_id": "-> player_state | enemy_state | deployable_state_v2 | npc_state"
   },
   "moderation_action_log_entry": {
-    "report_entity_id": "UNMAPPED",
-    "reported_player_entity_id": "UNMAPPED"
+    "report_entity_id": "unreviewed",
+    "reported_player_entity_id": "unreviewed"
   },
   "mounting_state": {
-    "deployable_entity_id": "-> deployable_state_v2 (heuristic)",
+    "deployable_entity_id": "-> deployable_state_v2 (heuristic, unreviewed)",
     "entity_id": "-> player_state"
   },
   "npc_desc": {
     "task_skill_check": "-> skill_desc (the skills whose tasks this traveler offers (traveler_task_state.rs))"
   },
   "npc_state": {
-    "building_entity_id": "-> building_state (heuristic)",
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
     "npc_type": "-> npc_desc",
     "previous_buildings": "-> building_state"
   },
   "on_durability_zero_timer": {
-    "broken_item_id": "-> item_desc (heuristic)",
-    "player_entity_id": "-> player_state (heuristic)"
+    "broken_item_id": "-> item_desc (heuristic, unreviewed)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "onboarding_reward_desc": {
     "item_stack_rewards.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (rewards)"
   },
   "onboarding_state": {
-    "completed_quests": "UNMAPPED",
-    "completed_states": "UNMAPPED",
-    "current_quests": "UNMAPPED",
+    "completed_quests": "unreviewed",
+    "completed_states": "unreviewed",
+    "current_quests": "unreviewed",
     "entity_id": "-> player_state"
   },
   "parameters_desc": {
@@ -924,23 +924,23 @@
     "experience_stacks.skill_id": "-> skill_desc"
   },
   "passive_craft_state": {
-    "building_entity_id": "-> building_state (heuristic)",
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
     "owner_entity_id": "-> player_state",
     "recipe_id": "-> crafting_recipe_desc"
   },
   "passive_craft_timer": {
-    "craft_entity_id": "UNMAPPED"
+    "craft_entity_id": "unreviewed"
   },
   "paved_tile_state": {
-    "related_entity_id": "UNMAPPED",
+    "related_entity_id": "unreviewed",
     "tile_type_id": "-> paving_tile_desc"
   },
   "paving_destroy_tile_start_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "paving_place_tile_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.tile_type_id": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "request.tile_type_id": "unreviewed"
   },
   "paving_recipe_discovery_cargo_desc": {
     "recipe_id": "-> paving_tile_desc",
@@ -964,7 +964,7 @@
   },
   "permission_state": {
     "allowed_entity_id": "-> player_state",
-    "ordained_entity_id": "UNMAPPED"
+    "ordained_entity_id": "unreviewed"
   },
   "pillar_shaping_desc": {
     "consumed_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
@@ -974,11 +974,11 @@
     "required_knowledges": "-> secondary_knowledge_desc (requires)"
   },
   "pillar_shaping_destroy_start_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "pillar_shaping_place_pillar_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.pillar_type_id": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "request.pillar_type_id": "unreviewed"
   },
   "pillar_shaping_recipe_discovery_cargo_desc": {
     "recipe_id": "-> pillar_shaping_desc",
@@ -1007,13 +1007,13 @@
     "placeable_id": "-> placeable_desc"
   },
   "placeable_growth_timer": {
-    "entity_id": "UNMAPPED",
-    "growth_recipe_id": "UNMAPPED"
+    "entity_id": "unreviewed",
+    "growth_recipe_id": "unreviewed"
   },
   "placeable_interact_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.interaction_id": "UNMAPPED",
-    "request.target_entity_id": "-> target_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.interaction_id": "unreviewed",
+    "request.target_entity_id": "-> target_state (heuristic, unreviewed)"
   },
   "placeable_interaction_desc": {
     "blocking_knowledges": "-> secondary_knowledge_desc (blocks)",
@@ -1031,8 +1031,8 @@
     "tool_requirements.tool_type": "-> tool_type_desc (requires)"
   },
   "placeable_place_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.placeable_placement_id": "-> placeable_placement_desc (heuristic)"
+    "actor_id": "unreviewed",
+    "request.placeable_placement_id": "-> placeable_placement_desc (heuristic, unreviewed)"
   },
   "placeable_placement_desc": {
     "acceptable_pavements": "-> paving_tile_desc",
@@ -1053,7 +1053,7 @@
   },
   "placeable_state": {
     "owner_entity_id": "-> player_state",
-    "placeable_id": "-> placeable_desc (heuristic)"
+    "placeable_id": "-> placeable_desc (heuristic, unreviewed)"
   },
   "player_action_desc": {
     "allowed_concurrent_action_ids": "-> player_action_desc"
@@ -1064,24 +1064,24 @@
     "target": "-> Attack: enemy_state, Extract: resource_state, PaveTile: paving_tile_desc, Build: project_site_state, Deconstruct: building_state, RepairBuilding: building_state, ResupplyClaim: building_state, Terraform: building_state, DeployDeployable: deployable_desc, StoreDeployable: deployable_state_v2, Climb: location_state, Craft: building_state, ResupplyEmpireNode: building_state, UseElevator: building_state, PlacePillarShaping: pillar_shaping_desc, DestroyPillarShaping: location_state, InteractPlaceable: placeable_state by action_type"
   },
   "player_climb_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.climb_type": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "request.climb_type": "unreviewed"
   },
   "player_death_event": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "player_death_start_event": {
-    "actor_id": "UNMAPPED",
-    "timer.player_entity_id": "-> player_state (heuristic)",
-    "timer.scheduled_id": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "timer.player_entity_id": "-> player_state (heuristic, unreviewed)",
+    "timer.scheduled_id": "unreviewed"
   },
   "player_death_timer": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "player_housing_customization_state": {
     "entity_id": "-> player_state",
-    "floor_collectible_id": "-> collectible_desc (heuristic)",
-    "wall_collectible_id": "-> wall_desc (heuristic)"
+    "floor_collectible_id": "-> collectible_desc (heuristic, unreviewed)",
+    "wall_collectible_id": "-> wall_desc (heuristic, unreviewed)"
   },
   "player_housing_desc": {
     "rank": "ignored: housing tier, compared numerically (player_housing_update.rs)",
@@ -1089,8 +1089,8 @@
     "template_building_id": "-> building_desc"
   },
   "player_housing_evict_player_timer": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "player_entity_id": "-> player_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "player_housing_moving_cost_state": {
     "entity_id": "-> player_state"
@@ -1105,76 +1105,76 @@
     "entity_id": "-> player_state"
   },
   "player_move_event": {
-    "actor_id": "UNMAPPED",
-    "request.move_type": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "request.move_type": "unreviewed"
   },
   "player_note_state": {
     "entity_id": "-> building_state"
   },
   "player_notification_event": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "player_prefs_state": {
-    "default_deployable_collectible_id": "-> deployable_desc (heuristic)",
+    "default_deployable_collectible_id": "-> deployable_desc (heuristic, unreviewed)",
     "entity_id": "-> player_state"
   },
   "player_queue_state": {
     "entity_id": "-> player_state"
   },
   "player_region_transfer_event": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "player_report_state": {
-    "chat_channel_context.channel_id": "UNMAPPED",
-    "chat_channel_context.entity_id": "UNMAPPED",
-    "chat_channel_context.owner_entity_id": "UNMAPPED",
-    "chat_channel_context.target_id": "UNMAPPED",
-    "chat_channel_context.title_id": "UNMAPPED",
-    "chat_user_context.channel_id": "UNMAPPED",
-    "chat_user_context.entity_id": "UNMAPPED",
-    "chat_user_context.owner_entity_id": "UNMAPPED",
-    "chat_user_context.target_id": "UNMAPPED",
-    "chat_user_context.title_id": "UNMAPPED",
-    "reported_chat_message.channel_id": "UNMAPPED",
-    "reported_chat_message.entity_id": "UNMAPPED",
-    "reported_chat_message.owner_entity_id": "UNMAPPED",
-    "reported_chat_message.target_id": "UNMAPPED",
-    "reported_chat_message.title_id": "UNMAPPED",
-    "reported_player_entity_id": "UNMAPPED",
-    "reporter_entity_id": "UNMAPPED"
+    "chat_channel_context.channel_id": "unreviewed",
+    "chat_channel_context.entity_id": "unreviewed",
+    "chat_channel_context.owner_entity_id": "unreviewed",
+    "chat_channel_context.target_id": "unreviewed",
+    "chat_channel_context.title_id": "unreviewed",
+    "chat_user_context.channel_id": "unreviewed",
+    "chat_user_context.entity_id": "unreviewed",
+    "chat_user_context.owner_entity_id": "unreviewed",
+    "chat_user_context.target_id": "unreviewed",
+    "chat_user_context.title_id": "unreviewed",
+    "reported_chat_message.channel_id": "unreviewed",
+    "reported_chat_message.entity_id": "unreviewed",
+    "reported_chat_message.owner_entity_id": "unreviewed",
+    "reported_chat_message.target_id": "unreviewed",
+    "reported_chat_message.title_id": "unreviewed",
+    "reported_player_entity_id": "unreviewed",
+    "reporter_entity_id": "unreviewed"
   },
   "player_session_log": {
-    "entity_id": "UNMAPPED"
+    "entity_id": "unreviewed"
   },
   "player_set_name_outcome_event": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "player_settings_state": {
     "entity_id": "-> player_state"
   },
   "player_teleport_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "player_teleport_home_start_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "player_teleport_waystone_start_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "player_use_elevator_timer": {
     "destination_platform_entity_id": "-> building_state",
     "origin_platform_entity_id": "-> building_state",
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "player_username_state": {
     "entity_id": "-> player_state"
   },
   "player_vote_conclude_timer": {
-    "vote_entity_id": "UNMAPPED"
+    "vote_entity_id": "unreviewed"
   },
   "player_vote_state": {
-    "initiator_entity_id": "UNMAPPED",
-    "participants_entity_id": "UNMAPPED"
+    "initiator_entity_id": "unreviewed",
+    "participants_entity_id": "unreviewed"
   },
   "portal_state": {
     "entity_id": "-> building_state",
@@ -1184,28 +1184,28 @@
     "collectible_ids": "-> collectible_desc (contains)"
   },
   "previous_player_skills_state": {
-    "experience_stacks.skill_id": "-> skill_desc (heuristic)"
+    "experience_stacks.skill_id": "-> skill_desc (heuristic, unreviewed)"
   },
   "progressive_action_state": {
-    "building_entity_id": "-> building_state (heuristic)",
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
     "function_type": "-> building_function_type_mapping_desc",
     "owner_entity_id": "-> player_state",
     "recipe_id": "-> crafting_recipe_desc"
   },
   "project_site_advance_project_start_event": {
-    "actor_id": "UNMAPPED",
-    "request.owner_entity_id": "UNMAPPED"
+    "actor_id": "unreviewed",
+    "request.owner_entity_id": "unreviewed"
   },
   "project_site_state": {
     "cargos.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
-    "construction_recipe_id": "-> construction_recipe_desc (heuristic)",
+    "construction_recipe_id": "-> construction_recipe_desc (heuristic, unreviewed)",
     "items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type",
     "owner_id": "-> player_state",
-    "resource_placement_recipe_id": "-> resource_placement_recipe_desc (heuristic)"
+    "resource_placement_recipe_id": "-> resource_placement_recipe_desc (heuristic, unreviewed)"
   },
   "prospect_start_event": {
-    "actor_id": "UNMAPPED",
-    "prospecting_id": "-> prospecting_desc (heuristic)"
+    "actor_id": "unreviewed",
+    "prospecting_id": "-> prospecting_desc (heuristic, unreviewed)"
   },
   "prospecting_desc": {
     "biome_requirements": "-> biome_desc (requires)",
@@ -1223,12 +1223,12 @@
     "step_item_stacks.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (produces)"
   },
   "prospecting_state": {
-    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic)",
+    "crumb_trail_entity_id": "-> crumb_trail_state (heuristic, unreviewed)",
     "entity_id": "-> player_state",
-    "prospecting_id": "-> prospecting_desc (heuristic)"
+    "prospecting_id": "-> prospecting_desc (heuristic, unreviewed)"
   },
   "public_progressive_action_state": {
-    "building_entity_id": "-> building_state (heuristic)",
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
     "entity_id": "-> progressive_action_state",
     "owner_entity_id": "-> player_state"
   },
@@ -1252,8 +1252,8 @@
     "stages": "-> quest_stage_desc (contains)"
   },
   "quest_chain_state": {
-    "player_entity_id": "-> player_state (heuristic)",
-    "quest_chain_desc_id": "-> quest_chain_desc (heuristic)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)",
+    "quest_chain_desc_id": "-> quest_chain_desc (heuristic, unreviewed)",
     "stage_id": "-> quest_stage_desc",
     "stage_rewards_awarded": "-> stage_rewards_desc"
   },
@@ -1278,20 +1278,20 @@
     "player_entity_ids": "-> player_state"
   },
   "regional_bank_state": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "claim_entity_id": "-> claim_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)"
   },
   "rent_evict_timer": {
-    "rent_entity_id": "-> rent_state (heuristic)"
+    "rent_entity_id": "-> rent_state (heuristic, unreviewed)"
   },
   "rent_state": {
-    "claim_entity_id": "-> claim_state (heuristic)",
-    "dimension_network_id": "UNMAPPED",
-    "white_list": "UNMAPPED"
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
+    "dimension_network_id": "unreviewed",
+    "white_list": "unreviewed"
   },
   "reset_mobile_entity_timer": {
-    "owner_entity_id": "UNMAPPED",
-    "strike_counter_to_update.entity_id": "UNMAPPED"
+    "owner_entity_id": "unreviewed",
+    "strike_counter_to_update.entity_id": "unreviewed"
   },
   "resource_clump_desc": {
     "direction": "ignored: directions",
@@ -1300,11 +1300,11 @@
     "z": "ignored: offsets"
   },
   "resource_count": {
-    "resource_id": "-> resource_desc (heuristic)"
+    "resource_id": "-> resource_desc (heuristic, unreviewed)"
   },
   "resource_depleted_event": {
-    "player_entity_id": "-> player_state (heuristic)",
-    "resource_entity_id": "-> resource_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)",
+    "resource_entity_id": "-> resource_state (heuristic, unreviewed)"
   },
   "resource_desc": {
     "enemy_params_id": "-> enemy_ai_params_desc (spawns)",
@@ -1318,8 +1318,8 @@
     "resource_id": "-> resource_desc"
   },
   "resource_growth_timer": {
-    "entity_id": "UNMAPPED",
-    "growth_recipe_id": "UNMAPPED"
+    "entity_id": "unreviewed",
+    "growth_recipe_id": "unreviewed"
   },
   "resource_health_state": {
     "entity_id": "-> resource_state"
@@ -1351,40 +1351,40 @@
     "requirement_id": "-> secondary_knowledge_desc"
   },
   "resource_spawn_timer": {
-    "entity_id": "UNMAPPED",
-    "resource_id": "-> resource_desc (heuristic)"
+    "entity_id": "unreviewed",
+    "resource_id": "-> resource_desc (heuristic, unreviewed)"
   },
   "resource_state": {
-    "resource_id": "-> resource_desc (heuristic)"
+    "resource_id": "-> resource_desc (heuristic, unreviewed)"
   },
   "resources_log": {
-    "resource_clumps.clump_id": "UNMAPPED",
-    "resources.resource_id": "-> resource_desc (heuristic)"
+    "resource_clumps.clump_id": "unreviewed",
+    "resources.resource_id": "-> resource_desc (heuristic, unreviewed)"
   },
   "respawn_resource_in_chunk_timer": {
-    "resource_clump_id": "-> resource_clump_desc (heuristic)"
+    "resource_clump_id": "-> resource_clump_desc (heuristic, unreviewed)"
   },
   "satiation_state": {
     "entity_id": "-> player_state"
   },
   "sell_order_state": {
-    "claim_entity_id": "-> claim_state (heuristic)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)",
     "item_id": "-> item_desc | cargo_desc",
     "item_type": "ignored: i32 discriminator for item_id",
     "owner_entity_id": "-> player_state"
   },
   "server_teleport_event": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "set_home_event": {
-    "actor_id": "UNMAPPED",
-    "request.target_entity_id": "-> target_state (heuristic)"
+    "actor_id": "unreviewed",
+    "request.target_entity_id": "-> target_state (heuristic, unreviewed)"
   },
   "signed_in_player_state": {
     "entity_id": "-> player_state"
   },
   "single_resource_clump_info": {
-    "resource_clump_info.clump_id": "UNMAPPED"
+    "resource_clump_info.clump_id": "unreviewed"
   },
   "single_resource_to_clump_desc": {
     "clump_id": "-> resource_clump_desc",
@@ -1398,7 +1398,7 @@
     "skill_id": "-> skill_desc"
   },
   "sleep_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "stage_rewards_desc": {
     "chain_desc_id": "-> quest_chain_desc",
@@ -1416,7 +1416,7 @@
     "subject_entity_id": "-> player_state"
   },
   "target_state": {
-    "target_entity_id": "UNMAPPED"
+    "target_entity_id": "unreviewed"
   },
   "targeting_matrix_desc": {
     "categories_attacked": "-> targeting_matrix_desc"
@@ -1425,7 +1425,7 @@
     "buff_id": "-> buff_desc"
   },
   "teleport_player_timer": {
-    "player_entity_id": "-> player_state (heuristic)"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)"
   },
   "teleportation_energy_state": {
     "entity_id": "-> player_state"
@@ -1439,16 +1439,16 @@
     "tool_requirement.tool_type": "-> tool_type_desc (requires)"
   },
   "terraform_start_event": {
-    "actor_id": "UNMAPPED"
+    "actor_id": "unreviewed"
   },
   "terrain_chunk_state": {
     "biome_density": "ignored: packed per-cell biome data",
     "biomes": "ignored: packed per-cell biome data",
-    "elevations": "UNMAPPED",
-    "original_elevations": "UNMAPPED",
-    "water_body_types": "UNMAPPED",
-    "water_levels": "UNMAPPED",
-    "zoning_types": "UNMAPPED"
+    "elevations": "unreviewed",
+    "original_elevations": "unreviewed",
+    "water_body_types": "unreviewed",
+    "water_levels": "unreviewed",
+    "zoning_types": "unreviewed"
   },
   "threat_state": {
     "owner_entity_id": "-> player_state | enemy_state",
@@ -1462,7 +1462,7 @@
     "skill_id": "-> skill_desc"
   },
   "toolbar_state": {
-    "actions": "UNMAPPED",
+    "actions": "unreviewed",
     "owner_entity_id": "-> player_state"
   },
   "trade_order_state": {
@@ -1471,7 +1471,7 @@
     "required_cargo_id": "ignored: obsolete; cargo is in required_items (trade_order_state.rs)",
     "required_items.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type (consumes)",
     "shop_entity_id": "-> deployable_state_v2 | building_state",
-    "traveler_trade_order_id": "-> traveler_trade_order_desc (heuristic)"
+    "traveler_trade_order_id": "-> traveler_trade_order_desc (heuristic, unreviewed)"
   },
   "trade_session_state": {
     "acceptor_entity_id": "-> player_state",
@@ -1480,11 +1480,11 @@
     "initiator_offer.contents.item_id": "-> Item: item_desc, Cargo: cargo_desc by item_type"
   },
   "transfer_player_timer": {
-    "entity_id": "UNMAPPED"
+    "entity_id": "unreviewed"
   },
   "traveler_task_credit_state": {
-    "player_entity_id": "-> player_state (heuristic)",
-    "traveler_id": "UNMAPPED"
+    "player_entity_id": "-> player_state (heuristic, unreviewed)",
+    "traveler_id": "unreviewed"
   },
   "traveler_task_desc": {
     "level_requirement.skill_id": "-> skill_desc (requires)",
@@ -1498,7 +1498,7 @@
     "traveler_task_id": "-> traveler_task_desc"
   },
   "traveler_task_state": {
-    "player_entity_id": "-> player_state (heuristic)",
+    "player_entity_id": "-> player_state (heuristic, unreviewed)",
     "task_id": "-> traveler_task_desc",
     "traveler_id": "-> npc_desc"
   },
@@ -1527,15 +1527,15 @@
     "building_id": "-> building_desc"
   },
   "waystone_state": {
-    "building_entity_id": "-> building_state (heuristic)",
-    "claim_entity_id": "-> claim_state (heuristic)"
+    "building_entity_id": "-> building_state (heuristic, unreviewed)",
+    "claim_entity_id": "-> claim_state (heuristic, unreviewed)"
   },
   "weapon_desc": {
     "item_id": "-> item_desc",
     "weapon_type": "-> weapon_type_desc"
   },
   "world_entity_placement_results": {
-    "placements.entity_id": "UNMAPPED",
-    "placements.prototype_id": "UNMAPPED"
+    "placements.entity_id": "unreviewed",
+    "placements.prototype_id": "unreviewed"
   }
 }

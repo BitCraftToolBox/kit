@@ -67,6 +67,8 @@ export interface RelationSpec {
     /**
      * Roles for edges the entry itself gives none. Keys: `table.path` prefix, `*.field` (a row field
      * in any table) or `Type.field`. The longest matching `table.path` wins, then `Type.field`, then `*.field`.
+     * Unlike `*.leaf` in `fields` (the last path segment), `*.field` here is the first one, so
+     * `*.output` covers every leaf under a row's `output`.
      */
     roles: Record<string, Role>;
     /**

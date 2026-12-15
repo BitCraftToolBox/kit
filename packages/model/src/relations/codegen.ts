@@ -1,9 +1,13 @@
 /**
  * Emits `edges.generated.ts`: relgen's edges as typed extractors over the TS bindings' row shapes,
  * so the runtime graph never walks paths. The bindings type-check every extractor.
+ *
+ * Extractors emit every value as stored, 0 included: several tables have a real row at key 0
+ * (`character_stat_desc` Maximum Health, `empire_rank_desc` Emperor, `biome_desc` Dev), and a 0 that
+ * means "none" resolves to nothing in the graph. Only an enum source's `None` variant is skipped.
  */
 import type {Edge} from "./relgen.ts";
-import type {SchemaModel, Step} from "./schema.ts";
+import type {PathStep, SchemaModel} from "./schema.ts";
 
 export interface CodegenOptions {
     /** Tables whose rows the graph can hold; edges from other tables are left out. */
@@ -37,7 +41,7 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
         let expr = "r";
         let indent = "        ";
         const push = (s: string) => code.push(indent + s);
-        e.steps.forEach((step: Step, i) => {
+        e.steps.forEach((step: PathStep, i) => {
             if (i === lastField) parentExpr = expr;
             switch (step.kind) {
                 case "field":
@@ -83,15 +87,13 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
         }
         const targets = e.targets.filter(t => options.tables(t.table));
         if (!targets.length) continue;
-        const skipZero = !e.sourceEnum;
-        const emit = (table: string) => skipZero ? `if (${value}) emit(${JSON.stringify(table)}, ${value});` : `emit(${JSON.stringify(table)}, ${value});`;
         if (e.discriminator) {
             const disc = `${parentExpr}.${e.discriminator.js}.tag`;
             const cases = targets.map(t => `${disc} === ${JSON.stringify(t.when)} ? ${JSON.stringify(t.table)}`).join(" : ");
             push(`const t = ${cases} : undefined;`);
-            push(skipZero ? `if (t && ${value}) emit(t, ${value});` : `if (t) emit(t, ${value});`);
+            push(`if (t) emit(t, ${value});`);
         } else {
-            for (const t of targets) push(emit(t.table));
+            for (const t of targets) push(`emit(${JSON.stringify(t.table)}, ${value});`);
         }
         while (open.length) {
             indent = indent.slice(4);
@@ -113,7 +115,7 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
     }
 
     const keys: string[] = [];
-    for (const table of [...targetTables].sort()) {
+    for (const table of rowTables) {
         const info = schema.tables.get(table)!;
         if (!info.primaryKey) continue;
         const leaf = info.leaves.find(l => l.path === info.primaryKey)!;
@@ -145,7 +147,7 @@ export function generateEdgesModule(schema: SchemaModel, edges: readonly Edge[],
     lines.push(`/** Tables the edges below connect. */`);
     lines.push(`export type EdgeTable = ${rowTables.map(t => JSON.stringify(t)).join(" | ")};`);
     lines.push("");
-    lines.push(`/** Primary key of each target table, as edges emit it (enum keys by ordinal). */`);
+    lines.push(`/** Primary key of each table above that has one, as edges emit it (enum keys by ordinal). */`);
     lines.push(`export const TABLE_KEYS = {`);
     lines.push(...keys);
     lines.push(`} as const;`);

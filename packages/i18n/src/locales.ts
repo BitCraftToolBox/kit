@@ -68,14 +68,25 @@ const LOCALE_ALIASES: Record<string, string> = {
     "pt-pt": "pt-BR",
 };
 
-/** The best of `locales` for one BCP-47 tag (`de-AT` → `de`, `zh-TW` → `zh-Hant`), or `undefined`. */
+/**
+ * The best of `locales` for one BCP-47 tag (`de-AT` → `de`, `zh-TW` → `zh-Hant`,
+ * `zh-Hant-HK` → `zh-Hant`), or `undefined`.
+ */
 export function matchLocale<L extends string>(tag: string, locales: readonly L[]): L | undefined {
-    const lower = tag.toLowerCase();
-    const find = (candidate: string | undefined) => candidate === undefined ? undefined : locales.find(l => l.toLowerCase() === candidate.toLowerCase());
-    const base = lower.split("-")[0]!;
-    // A tag with its own alias goes nowhere else: zh-TW must not fall back to zh's zh-Hans.
-    if (Object.hasOwn(LOCALE_ALIASES, lower)) return find(lower) ?? find(LOCALE_ALIASES[lower]);
-    return find(lower) ?? find(Object.hasOwn(LOCALE_ALIASES, base) ? LOCALE_ALIASES[base] : undefined) ?? find(base);
+    const find = (candidate: string) => locales.find(l => l.toLowerCase() === candidate);
+    const [language = "", ...subtags] = tag.toLowerCase().split("-");
+    const script = subtags.find(s => /^[a-z]{4}$/.test(s));
+    const region = subtags.find(s => /^([a-z]{2}|\d{3})$/.test(s));
+    // From the most specific form down, the first one that is offered or has an alias decides: a
+    // tag with its own alias goes nowhere else, so zh-TW and zh-Hant-TW never fall back to zh's zh-Hans.
+    const forms = [tag.toLowerCase(), script && `${language}-${script}`, region && `${language}-${region}`, language];
+    for (const form of forms) {
+        if (!form) continue;
+        const offered = find(form);
+        if (offered) return offered;
+        if (Object.hasOwn(LOCALE_ALIASES, form)) return find(LOCALE_ALIASES[form]!.toLowerCase());
+    }
+    return undefined;
 }
 
 /** The first of `preferred` (e.g. `navigator.languages`) that matches one of `locales`. */

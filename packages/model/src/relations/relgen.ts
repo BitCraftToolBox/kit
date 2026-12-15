@@ -2,7 +2,7 @@
  * relgen: resolves a relation spec against a schema into edges, plus a lock of every id-like
  * field and how it was resolved. Pure; the CLI and cereal's generator do the file I/O.
  */
-import {INTEGER_PRIMS, type Leaf, migrationBase, migrationInfo, type SchemaModel, type Step} from "./schema.ts";
+import {INTEGER_PRIMS, type Leaf, migrationBase, migrationInfo, type PathStep, type SchemaModel} from "./schema.ts";
 import {
     type EdgeOptions, globMatch, isIgnored, isPoly, isRef, type RelationSpec, type Role, type TableTarget, type TargetSpec,
 } from "./spec.ts";
@@ -24,7 +24,7 @@ export interface Edge {
     id: string;
     source: string;
     path: string;
-    steps: Step[];
+    steps: PathStep[];
     isList: boolean;
     targets: EdgeTarget[];
     /** Polymorphic edges: the sibling enum field that picks the target, and values that point nowhere. */
@@ -77,15 +77,32 @@ export interface RelgenResult {
     edges: Edge[];
     /** Heuristic matches that were not accepted as edges. */
     proposals: Proposal[];
-    /** table → path → resolution, for every id-like or mapped field. */
+    /**
+     * table → path → resolution, for every id-like or mapped field:
+     * - `-> table` (with role, note): an edge from a spec entry;
+     * - `-> table (heuristic, unreviewed)`: a name match accepted without a spec entry (non-strict
+     *   tables, or every table with `acceptHeuristics`);
+     * - `ignored: reason`;
+     * - `no edge: reason`: a spec entry matched but gave no target in this schema or version;
+     * - `UNMAPPED` (strict tables, fails `relgen --check`) or `unreviewed` (other tables), either
+     *   with `(proposed: table, reason)` when a name heuristic matched but was not accepted.
+     */
     lock: Record<string, Record<string, string>>;
     /** Id-like fields with no mapping, in tables the spec marks strict. */
     unmapped: string[];
+    /** Id-like fields in non-strict tables that no spec entry covers and no heuristic accepted. */
+    unreviewed: string[];
     /** Spec entries that matched nothing, or targets that do not exist. */
     problems: string[];
 }
 
 const leafName = (path: string) => path.slice(path.lastIndexOf(".") + 1);
+
+/** Whether the spec marks a table strict; `_vN` tables count as their base (`foo_desc_v2` is `foo_desc`). */
+export function isStrictTable(spec: Pick<RelationSpec, "strict">, table: string): boolean {
+    const base = migrationBase(table).base;
+    return spec.strict.some(g => globMatch(g, base));
+}
 
 /** Inclusive min, exclusive max; tags are `YYYY-MM-DD` with an optional `-N` patch suffix. */
 export function versionTagInRange(tag: string, since?: string, until?: string): boolean {
@@ -176,7 +193,7 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
             if (options.versionTag && !versionTagInRange(options.versionTag, since, until)) continue;
             const current = resolveCurrent(table);
             if (!schema.tables.has(current) || excluded(current)) {
-                specProblem(`${where}: target table "${table}" does not exist`);
+                specProblem(`${where}: target table "${table}" does not exist or is excluded`);
                 continue;
             }
             if (!out.includes(current)) out.push(current);
@@ -188,7 +205,10 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
     const proposals: Proposal[] = [];
     const lock: Record<string, Record<string, string>> = {};
     const unmapped: string[] = [];
+    const unreviewed: string[] = [];
 
+    // Role keys: `table.path` matches a path prefix, `Type.field` a struct field, and `*.field` the
+    // first path segment (a row field). In `fields`, by contrast, `*.leaf` is the last segment.
     const roleFor = (table: string, leaf: Leaf): Role | undefined => {
         const base = migrationBase(table).base;
         let best: {len: number; role: Role} | undefined;
@@ -221,7 +241,7 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
     for (const [table, info] of schema.tables) {
         if (excluded(table)) continue;
         const base = migrationBase(table).base;
-        const strict = spec.strict.some(g => globMatch(g, base));
+        const strict = isStrictTable(spec, table);
         const leaves = new Map(info.leaves.map(l => [l.path, l]));
 
         for (const leaf of info.leaves) {
@@ -252,6 +272,8 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
             const record = (line: string) => ((lock[table] ??= {})[leaf.path] = line);
 
             if (spec_ !== undefined) {
+                // Once a spec entry matches, the field is decided by it: no heuristic fallback, even
+                // when the entry yields no target here (version range, a table this schema lacks).
                 used.add(usedKey!);
                 const where = `${table}.${leaf.path}`;
                 if (isIgnored(spec_)) {
@@ -266,7 +288,9 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
                     const discPath = leaf.parentPath ? `${leaf.parentPath}.${spec_.poly}` : spec_.poly;
                     const disc = leaves.get(discPath);
                     if (!disc?.enumName) {
-                        specProblem(`${where}: discriminator "${spec_.poly}" is not an enum field beside it`);
+                        const reason = `discriminator "${spec_.poly}" is not an enum field beside it`;
+                        specProblem(`${where}: ${reason}`);
+                        record(`no edge: ${reason}`);
                         continue;
                     }
                     const targets: EdgeTarget[] = [];
@@ -303,8 +327,10 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
                 if (edge && edge.targets.length) {
                     edges.push(edge);
                     record(describe(edge));
-                    continue;
+                } else {
+                    record(options.versionTag ? `no edge: no target in ${options.versionTag}` : "no edge: no target in this schema");
                 }
+                continue;
             }
 
             if (!idLike) continue;
@@ -323,11 +349,11 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
                     continue;
                 }
                 proposals.push({table, path: leaf.path, target: h.target, reason: h.reason});
-                record(`UNMAPPED (proposed: ${h.target}, ${h.reason})`);
+                record(`${strict ? "UNMAPPED" : "unreviewed"} (proposed: ${h.target}, ${h.reason})`);
             } else {
-                record("UNMAPPED");
+                record(strict ? "UNMAPPED" : "unreviewed");
             }
-            if (strict) unmapped.push(`${table}.${leaf.path}`);
+            (strict ? unmapped : unreviewed).push(`${table}.${leaf.path}`);
         }
     }
 
@@ -351,14 +377,14 @@ export function relgen(schema: SchemaModel, spec: RelationSpec, options: RelgenO
     for (const t of Object.keys(lock).sort()) {
         sortedLock[t] = Object.fromEntries(Object.entries(lock[t]!).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)));
     }
-    return {edges, proposals, lock: sortedLock, unmapped, problems};
+    return {edges, proposals, lock: sortedLock, unmapped, unreviewed, problems};
 }
 
 function describe(e: Edge): string {
     const targets = e.discriminator
         ? `${e.targets.map(t => `${t.when}: ${t.table}`).join(", ")} by ${e.discriminator.field}`
         : e.targets.map(t => t.table).join(" | ");
-    const extra = [e.role !== "ref" ? e.role : undefined, e.origin === "heuristic" ? "heuristic" : undefined, e.note]
+    const extra = [e.role !== "ref" ? e.role : undefined, e.origin === "heuristic" ? "heuristic, unreviewed" : undefined, e.note]
         .filter(Boolean).join("; ");
     return `-> ${targets}${extra ? ` (${extra})` : ""}`;
 }

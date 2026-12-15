@@ -1,7 +1,10 @@
 /**
- * Value-based proposals: for integer fields relgen left unmapped, which table's primary keys the
- * field's values fall into. Advisory only, like the name heuristics: accepting one means adding a
- * spec entry. Rows are cereal-style JSON (snake_case keys, sum variants as `{"Variant_": value}`).
+ * Value-based proposals: which table's primary keys an integer field's values fall into. Checked for
+ * fields relgen left without an edge (`UNMAPPED`/`unreviewed`: at least half the sampled values must
+ * be keys) and for any other unmapped integer whose name shares a word with the target table
+ * (`chest_rarity` → `chest_rarity_desc`: at least 90 %). Advisory only, like the name heuristics:
+ * accepting one means adding a spec entry. Rows are cereal-style JSON (snake_case keys, sum variants
+ * as `{"Variant_": value}`).
  */
 import type {RelgenResult} from "./relgen.ts";
 import {INTEGER_PRIMS, migrationBase, type SchemaModel} from "./schema.ts";
@@ -70,7 +73,8 @@ export function proposeFromValues(
             if (mapped.has(`${table}.${leaf.path}`) || result.lock[table]?.[leaf.path]?.startsWith("ignored")) continue;
             // Id-like fields relgen tracks, or any field whose name shares a word with the target
             // (`chest_rarity` → `chest_rarity_desc`); other integers are counts and sizes.
-            const unmapped = result.lock[table]?.[leaf.path]?.startsWith("UNMAPPED") ?? false;
+            const lockLine = result.lock[table]?.[leaf.path];
+            const unmapped = !!lockLine && (lockLine.startsWith("UNMAPPED") || lockLine.startsWith("unreviewed"));
             const words = new Set(leaf.path.slice(leaf.path.lastIndexOf(".") + 1).split("_").map(w => w.replace(/ies$/, "y").replace(/s$/, "")));
             const values = new Set<string>();
             for (const row of list.slice(0, sample)) {

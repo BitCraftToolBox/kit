@@ -598,60 +598,108 @@ export type EdgeId =
 /** Tables the edges below connect. */
 export type EdgeTable = "ability_custom_desc" | "ability_unlock_desc" | "achievement_desc" | "biome_desc" | "buff_desc" | "buff_type_desc" | "building_buff_desc" | "building_claim_desc" | "building_desc" | "building_function_type_mapping_desc" | "building_map_icon_desc" | "building_portal_desc" | "building_repairs_desc" | "building_spawn_desc" | "building_type_desc" | "cargo_desc" | "character_stat_desc" | "chest_rarity_desc" | "claim_tech_desc" | "clothing_desc" | "collectible_desc" | "combat_action_desc" | "combat_action_multi_hit_desc" | "compendium_resource_biomes" | "construction_recipe_desc" | "construction_recipe_discovery_cargo_desc" | "construction_recipe_discovery_item_desc" | "construction_recipe_discovery_knowledge_desc" | "contribution_loot_desc" | "crafting_recipe_desc" | "crafting_recipe_discovery_cargo_desc" | "crafting_recipe_discovery_item_desc" | "crafting_recipe_discovery_knowledge_desc" | "deconstruction_recipe_desc" | "deployable_appearance_override_desc" | "deployable_desc" | "distant_visible_entity_desc" | "elevator_desc" | "emote_desc" | "empire_rank_desc" | "empire_supplies_desc" | "empire_territory_desc" | "enemy_ai_params_desc" | "enemy_desc" | "enemy_scaling_desc" | "environment_debuff_desc" | "equipment_desc" | "equipment_preset_knowledge_desc" | "extraction_recipe_desc" | "floating_platform_desc" | "food_desc" | "furniture_emote_desc" | "gate_desc" | "interior_environment_desc" | "interior_instance_desc" | "interior_network_desc" | "interior_portal_connections_desc" | "interior_shape_desc" | "interior_spawn_desc" | "interior_spawn_destroy_trigger_desc" | "interior_spawn_random_group_desc" | "item_conversion_recipe_desc" | "item_desc" | "item_list_desc" | "knowledge_scroll_desc" | "knowledge_scroll_type_desc" | "knowledge_stat_modifier_desc" | "loot_chest_desc" | "loot_rarity_desc" | "loot_table_desc" | "npc_desc" | "onboarding_reward_desc" | "parameters_desc" | "pathfinding_desc" | "paving_recipe_discovery_cargo_desc" | "paving_recipe_discovery_item_desc" | "paving_recipe_discovery_knowledge_desc" | "paving_tile_desc" | "pillar_shaping_desc" | "pillar_shaping_recipe_discovery_cargo_desc" | "pillar_shaping_recipe_discovery_item_desc" | "pillar_shaping_recipe_discovery_knowledge_desc" | "placeable_desc" | "placeable_group_desc" | "placeable_growth_desc" | "placeable_interaction_desc" | "placeable_placement_desc" | "player_action_desc" | "player_housing_desc" | "premium_item_desc" | "prospecting_desc" | "quest_chain_desc" | "quest_drop_desc" | "quest_stage_desc" | "resource_clump_desc" | "resource_desc" | "resource_growth_recipe_desc" | "resource_placement_recipe_desc" | "resource_placement_recipe_discovery_cargo_desc" | "resource_placement_recipe_discovery_item_desc" | "resource_placement_recipe_discovery_knowledge_desc" | "secondary_knowledge_desc" | "single_resource_to_clump_desc" | "skill_desc" | "skill_level_knowledge_desc" | "stage_rewards_desc" | "targeting_matrix_desc" | "teleport_item_desc" | "terraform_recipe_desc" | "tool_desc" | "tool_type_desc" | "traveler_task_desc" | "traveler_task_knowledge_requirement_desc" | "traveler_trade_order_desc" | "wall_desc" | "weapon_desc" | "weapon_type_desc";
 
-/** Primary key of each target table, as edges emit it (enum keys by ordinal). */
+/** Primary key of each table above that has one, as edges emit it (enum keys by ordinal). */
 export const TABLE_KEYS = {
     ability_custom_desc: (r: R_ability_custom_desc) => r.id,
+    ability_unlock_desc: (r: R_ability_unlock_desc) => r.id,
     achievement_desc: (r: R_achievement_desc) => r.id,
     biome_desc: (r: R_biome_desc) => r.biomeType,
     buff_desc: (r: R_buff_desc) => r.id,
     buff_type_desc: (r: R_buff_type_desc) => r.id,
+    building_buff_desc: (r: R_building_buff_desc) => r.id,
+    building_claim_desc: (r: R_building_claim_desc) => r.buildingId,
     building_desc: (r: R_building_desc) => r.id,
     building_function_type_mapping_desc: (r: R_building_function_type_mapping_desc) => r.typeId,
+    building_map_icon_desc: (r: R_building_map_icon_desc) => r.buildingId,
     building_portal_desc: (r: R_building_portal_desc) => r.id,
+    building_repairs_desc: (r: R_building_repairs_desc) => r.cargoId,
+    building_spawn_desc: (r: R_building_spawn_desc) => r.id,
     building_type_desc: (r: R_building_type_desc) => r.id,
     cargo_desc: (r: R_cargo_desc) => r.id,
     character_stat_desc: (r: R_character_stat_desc) => r.statType,
     chest_rarity_desc: (r: R_chest_rarity_desc) => r.id,
     claim_tech_desc: (r: R_claim_tech_desc) => r.id,
+    clothing_desc: (r: R_clothing_desc) => r.itemId,
     collectible_desc: (r: R_collectible_desc) => r.id,
     combat_action_desc: (r: R_combat_action_desc) => r.id,
+    combat_action_multi_hit_desc: (r: R_combat_action_multi_hit_desc) => r.id,
     construction_recipe_desc: (r: R_construction_recipe_desc) => r.id,
+    contribution_loot_desc: (r: R_contribution_loot_desc) => r.id,
     crafting_recipe_desc: (r: R_crafting_recipe_desc) => r.id,
+    deconstruction_recipe_desc: (r: R_deconstruction_recipe_desc) => r.id,
+    deployable_appearance_override_desc: (r: R_deployable_appearance_override_desc) => r.id,
+    deployable_desc: (r: R_deployable_desc) => r.id,
+    distant_visible_entity_desc: (r: R_distant_visible_entity_desc) => r.id,
+    elevator_desc: (r: R_elevator_desc) => r.buildingId,
     emote_desc: (r: R_emote_desc) => r.id,
     empire_rank_desc: (r: R_empire_rank_desc) => r.rank,
+    empire_supplies_desc: (r: R_empire_supplies_desc) => r.cargoId,
+    empire_territory_desc: (r: R_empire_territory_desc) => r.id,
     enemy_ai_params_desc: (r: R_enemy_ai_params_desc) => r.id,
     enemy_desc: (r: R_enemy_desc) => r.enemyType,
+    enemy_scaling_desc: (r: R_enemy_scaling_desc) => r.id,
+    environment_debuff_desc: (r: R_environment_debuff_desc) => r.buffId,
+    equipment_desc: (r: R_equipment_desc) => r.itemId,
+    equipment_preset_knowledge_desc: (r: R_equipment_preset_knowledge_desc) => r.knowledgeId,
     extraction_recipe_desc: (r: R_extraction_recipe_desc) => r.id,
     floating_platform_desc: (r: R_floating_platform_desc) => r.buildingId,
+    food_desc: (r: R_food_desc) => r.itemId,
+    furniture_emote_desc: (r: R_furniture_emote_desc) => r.emoteId,
+    gate_desc: (r: R_gate_desc) => r.buildingId,
     interior_environment_desc: (r: R_interior_environment_desc) => r.id,
     interior_instance_desc: (r: R_interior_instance_desc) => r.id,
+    interior_network_desc: (r: R_interior_network_desc) => r.buildingId,
+    interior_portal_connections_desc: (r: R_interior_portal_connections_desc) => r.id,
     interior_shape_desc: (r: R_interior_shape_desc) => r.id,
     interior_spawn_desc: (r: R_interior_spawn_desc) => r.id,
+    interior_spawn_destroy_trigger_desc: (r: R_interior_spawn_destroy_trigger_desc) => r.id,
     interior_spawn_random_group_desc: (r: R_interior_spawn_random_group_desc) => r.id,
+    item_conversion_recipe_desc: (r: R_item_conversion_recipe_desc) => r.id,
     item_desc: (r: R_item_desc) => r.id,
     item_list_desc: (r: R_item_list_desc) => r.id,
+    knowledge_scroll_desc: (r: R_knowledge_scroll_desc) => r.itemId,
     knowledge_scroll_type_desc: (r: R_knowledge_scroll_type_desc) => r.id,
+    knowledge_stat_modifier_desc: (r: R_knowledge_stat_modifier_desc) => r.secondaryKnowledgeId,
     loot_chest_desc: (r: R_loot_chest_desc) => r.id,
     loot_rarity_desc: (r: R_loot_rarity_desc) => r.id,
     loot_table_desc: (r: R_loot_table_desc) => r.id,
     npc_desc: (r: R_npc_desc) => r.npcType,
+    onboarding_reward_desc: (r: R_onboarding_reward_desc) => r.stateId,
+    parameters_desc: (r: R_parameters_desc) => r.version,
     pathfinding_desc: (r: R_pathfinding_desc) => r.id,
     paving_tile_desc: (r: R_paving_tile_desc) => r.id,
     pillar_shaping_desc: (r: R_pillar_shaping_desc) => r.id,
     placeable_desc: (r: R_placeable_desc) => r.id,
+    placeable_group_desc: (r: R_placeable_group_desc) => r.id,
+    placeable_growth_desc: (r: R_placeable_growth_desc) => r.id,
     placeable_interaction_desc: (r: R_placeable_interaction_desc) => r.id,
+    placeable_placement_desc: (r: R_placeable_placement_desc) => r.id,
     player_action_desc: (r: R_player_action_desc) => r.actionTypeId,
+    player_housing_desc: (r: R_player_housing_desc) => r.secondaryKnowledgeId,
+    premium_item_desc: (r: R_premium_item_desc) => r.id,
     prospecting_desc: (r: R_prospecting_desc) => r.id,
     quest_chain_desc: (r: R_quest_chain_desc) => r.id,
+    quest_drop_desc: (r: R_quest_drop_desc) => r.id,
     quest_stage_desc: (r: R_quest_stage_desc) => r.id,
     resource_clump_desc: (r: R_resource_clump_desc) => r.id,
     resource_desc: (r: R_resource_desc) => r.id,
+    resource_growth_recipe_desc: (r: R_resource_growth_recipe_desc) => r.id,
     resource_placement_recipe_desc: (r: R_resource_placement_recipe_desc) => r.id,
     secondary_knowledge_desc: (r: R_secondary_knowledge_desc) => r.id,
+    single_resource_to_clump_desc: (r: R_single_resource_to_clump_desc) => r.resourceId,
     skill_desc: (r: R_skill_desc) => r.id,
+    skill_level_knowledge_desc: (r: R_skill_level_knowledge_desc) => r.id,
+    stage_rewards_desc: (r: R_stage_rewards_desc) => r.id,
     targeting_matrix_desc: (r: R_targeting_matrix_desc) => r.id,
+    teleport_item_desc: (r: R_teleport_item_desc) => r.id,
+    terraform_recipe_desc: (r: R_terraform_recipe_desc) => r.difference,
+    tool_desc: (r: R_tool_desc) => r.id,
     tool_type_desc: (r: R_tool_type_desc) => r.id,
     traveler_task_desc: (r: R_traveler_task_desc) => r.id,
+    traveler_task_knowledge_requirement_desc: (r: R_traveler_task_knowledge_requirement_desc) => r.travelerTaskId,
+    traveler_trade_order_desc: (r: R_traveler_trade_order_desc) => r.id,
+    wall_desc: (r: R_wall_desc) => r.buildingId,
+    weapon_desc: (r: R_weapon_desc) => r.itemId,
     weapon_type_desc: (r: R_weapon_type_desc) => r.id,
 } as const;
 
@@ -664,7 +712,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_ability_custom_desc, emit) {
             for (const a0 of r.buffs) {
-                if (a0.buffId) emit("buff_desc", a0.buffId);
+                emit("buff_desc", a0.buffId);
             }
         },
     } satisfies TypedEdge<R_ability_custom_desc>,
@@ -675,7 +723,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_ability_custom_desc, emit) {
-            if (r.linkedAbilityBuffDescId) emit("buff_desc", r.linkedAbilityBuffDescId);
+            emit("buff_desc", r.linkedAbilityBuffDescId);
         },
     } satisfies TypedEdge<R_ability_custom_desc>,
     {
@@ -688,7 +736,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.requiredBuffIds;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1) emit("buff_desc", a1);
+                    emit("buff_desc", a1);
                 }
             }
         },
@@ -700,7 +748,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_ability_custom_desc, emit) {
-            if (r.professionHitSkillId) emit("skill_desc", r.professionHitSkillId);
+            emit("skill_desc", r.professionHitSkillId);
         },
     } satisfies TypedEdge<R_ability_custom_desc>,
     {
@@ -714,7 +762,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 for (const a1 of o0) {
                     const t = a1.itemType.tag === "Item" ? "item_desc" : a1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && a1.itemId) emit(t, a1.itemId);
+                    if (t) emit(t, a1.itemId);
                 }
             }
         },
@@ -732,7 +780,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                     const o2 = a1.itemStack;
                     if (o2 !== undefined) {
                         const t = o2.itemType.tag === "Item" ? "item_desc" : o2.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                        if (t && o2.itemId) emit(t, o2.itemId);
+                        if (t) emit(t, o2.itemId);
                     }
                 }
             }
@@ -748,7 +796,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.spawnedPlaceables;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.placeableId) emit("placeable_desc", a1.placeableId);
+                    emit("placeable_desc", a1.placeableId);
                 }
             }
         },
@@ -764,7 +812,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "Eat") {
                     const v1 = o0.value;
-                    if (v1) emit("item_desc", v1);
+                    emit("item_desc", v1);
                 }
             }
         },
@@ -780,7 +828,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "CombatAction") {
                     const v1 = o0.value;
-                    if (v1) emit("combat_action_desc", v1);
+                    emit("combat_action_desc", v1);
                 }
             }
         },
@@ -796,7 +844,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "Custom") {
                     const v1 = o0.value;
-                    if (v1) emit("ability_custom_desc", v1);
+                    emit("ability_custom_desc", v1);
                 }
             }
         },
@@ -812,7 +860,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "Prospecting") {
                     const v1 = o0.value;
-                    if (v1) emit("prospecting_desc", v1);
+                    emit("prospecting_desc", v1);
                 }
             }
         },
@@ -828,7 +876,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "Equip") {
                     const v1 = o0.value;
-                    if (v1) emit("item_desc", v1);
+                    emit("item_desc", v1);
                 }
             }
         },
@@ -844,7 +892,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "DeployableDeploy") {
                     const v1 = o0.value;
-                    if (v1) emit("collectible_desc", v1);
+                    emit("collectible_desc", v1);
                 }
             }
         },
@@ -860,7 +908,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "AddToToolbelt") {
                     const v1 = o0.value;
-                    if (v1) emit("item_desc", v1);
+                    emit("item_desc", v1);
                 }
             }
         },
@@ -876,7 +924,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "DeployableToggle") {
                     const v1 = o0.value;
-                    if (v1) emit("collectible_desc", v1);
+                    emit("collectible_desc", v1);
                 }
             }
         },
@@ -892,7 +940,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "Emote") {
                     const v1 = o0.value;
-                    if (v1) emit("collectible_desc", v1);
+                    emit("collectible_desc", v1);
                 }
             }
         },
@@ -908,7 +956,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 if (o0.tag === "PlaceablePlace") {
                     const v1 = o0.value;
-                    if (v1) emit("placeable_desc", v1);
+                    emit("placeable_desc", v1);
                 }
             }
         },
@@ -921,7 +969,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_ability_unlock_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_ability_unlock_desc>,
@@ -932,7 +980,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "requires",
         list: false,
         refs(r: R_ability_unlock_desc, emit) {
-            if (r.requiredClaimTechId) emit("claim_tech_desc", r.requiredClaimTechId);
+            emit("claim_tech_desc", r.requiredClaimTechId);
         },
     } satisfies TypedEdge<R_ability_unlock_desc>,
     {
@@ -943,7 +991,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_ability_unlock_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_ability_unlock_desc>,
@@ -955,7 +1003,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_ability_unlock_desc, emit) {
             for (const a0 of r.blockingKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_ability_unlock_desc>,
@@ -967,7 +1015,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_achievement_desc, emit) {
             for (const a0 of r.requisites) {
-                if (a0) emit("achievement_desc", a0);
+                emit("achievement_desc", a0);
             }
         },
     } satisfies TypedEdge<R_achievement_desc>,
@@ -978,7 +1026,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "requires",
         list: false,
         refs(r: R_achievement_desc, emit) {
-            if (r.skillId) emit("skill_desc", r.skillId);
+            emit("skill_desc", r.skillId);
         },
     } satisfies TypedEdge<R_achievement_desc>,
     {
@@ -989,7 +1037,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_achievement_desc, emit) {
             for (const a0 of r.resourceDisc) {
-                if (a0) emit("resource_desc", a0);
+                emit("resource_desc", a0);
             }
         },
     } satisfies TypedEdge<R_achievement_desc>,
@@ -1001,7 +1049,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_achievement_desc, emit) {
             for (const a0 of r.craftingDisc) {
-                if (a0) emit("crafting_recipe_desc", a0);
+                emit("crafting_recipe_desc", a0);
             }
         },
     } satisfies TypedEdge<R_achievement_desc>,
@@ -1013,7 +1061,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_achievement_desc, emit) {
             for (const a0 of r.cargoDisc) {
-                if (a0) emit("cargo_desc", a0);
+                emit("cargo_desc", a0);
             }
         },
     } satisfies TypedEdge<R_achievement_desc>,
@@ -1025,7 +1073,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_achievement_desc, emit) {
             for (const a0 of r.itemDisc) {
-                if (a0) emit("item_desc", a0);
+                emit("item_desc", a0);
             }
         },
     } satisfies TypedEdge<R_achievement_desc>,
@@ -1037,7 +1085,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_achievement_desc, emit) {
             for (const a0 of r.collectibleRewards) {
-                if (a0) emit("collectible_desc", a0);
+                emit("collectible_desc", a0);
             }
         },
     } satisfies TypedEdge<R_achievement_desc>,
@@ -1048,7 +1096,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_buff_desc, emit) {
-            if (r.buffTypeId) emit("buff_type_desc", r.buffTypeId);
+            emit("buff_type_desc", r.buffTypeId);
         },
     } satisfies TypedEdge<R_buff_desc>,
     {
@@ -1070,7 +1118,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_building_buff_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_building_buff_desc>,
     {
@@ -1081,7 +1129,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_building_buff_desc, emit) {
             for (const a0 of r.buffs) {
-                if (a0.buffId) emit("buff_desc", a0.buffId);
+                emit("buff_desc", a0.buffId);
             }
         },
     } satisfies TypedEdge<R_building_buff_desc>,
@@ -1092,7 +1140,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_building_claim_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_building_claim_desc>,
     {
@@ -1103,7 +1151,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_building_desc, emit) {
             for (const a0 of r.functions) {
-                if (a0.functionType) emit("building_function_type_mapping_desc", a0.functionType);
+                emit("building_function_type_mapping_desc", a0.functionType);
             }
         },
     } satisfies TypedEdge<R_building_desc>,
@@ -1116,7 +1164,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_building_desc, emit) {
             for (const a0 of r.functions) {
                 for (const a1 of a0.allowedItemIdPerSlot) {
-                    if (a1) emit("cargo_desc", a1);
+                    emit("cargo_desc", a1);
                 }
             }
         },
@@ -1131,7 +1179,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.infrastructurePlaceableInteractionIds;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1) emit("placeable_interaction_desc", a1);
+                    emit("placeable_interaction_desc", a1);
                 }
             }
         },
@@ -1146,7 +1194,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.infrastructureFuels;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.itemId) emit("item_desc", a1.itemId);
+                    emit("item_desc", a1.itemId);
                 }
             }
         },
@@ -1163,7 +1211,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 for (const a1 of o0) {
                     for (const a2 of a1.outputs) {
                         const t = a2.itemType.tag === "Item" ? "item_desc" : a2.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                        if (t && a2.itemId) emit(t, a2.itemId);
+                        if (t) emit(t, a2.itemId);
                     }
                 }
             }
@@ -1176,7 +1224,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_building_function_type_mapping_desc, emit) {
-            if (r.typeId) emit("building_type_desc", r.typeId);
+            emit("building_type_desc", r.typeId);
         },
     } satisfies TypedEdge<R_building_function_type_mapping_desc>,
     {
@@ -1187,7 +1235,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_building_function_type_mapping_desc, emit) {
             for (const a0 of r.descIds) {
-                if (a0) emit("building_desc", a0);
+                emit("building_desc", a0);
             }
         },
     } satisfies TypedEdge<R_building_function_type_mapping_desc>,
@@ -1198,7 +1246,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_building_map_icon_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_building_map_icon_desc>,
     {
@@ -1208,7 +1256,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_building_portal_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_building_portal_desc>,
     {
@@ -1218,7 +1266,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "consumes",
         list: false,
         refs(r: R_building_repairs_desc, emit) {
-            if (r.cargoId) emit("cargo_desc", r.cargoId);
+            emit("cargo_desc", r.cargoId);
         },
     } satisfies TypedEdge<R_building_repairs_desc>,
     {
@@ -1228,7 +1276,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_building_spawn_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_building_spawn_desc>,
     {
@@ -1270,7 +1318,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_building_spawn_desc, emit) {
             for (const a0 of r.spawnIds) {
                 const t = r.spawnType.tag === "Building" ? "building_desc" : r.spawnType.tag === "Paving" ? "paving_tile_desc" : r.spawnType.tag === "Resource" ? "resource_desc" : r.spawnType.tag === "Chest" ? "loot_chest_desc" : undefined;
-                if (t && a0) emit(t, a0);
+                if (t) emit(t, a0);
             }
         },
     } satisfies TypedEdge<R_building_spawn_desc>,
@@ -1281,7 +1329,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_cargo_desc, emit) {
-            if (r.secondaryKnowledgeId) emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
+            emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
         },
     } satisfies TypedEdge<R_cargo_desc>,
     {
@@ -1292,7 +1340,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_cargo_desc, emit) {
             for (const a0 of r.onDestroyYieldCargos) {
-                if (a0) emit("cargo_desc", a0);
+                emit("cargo_desc", a0);
             }
         },
     } satisfies TypedEdge<R_cargo_desc>,
@@ -1304,7 +1352,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_chest_rarity_desc, emit) {
             for (const a0 of r.lootRarities) {
-                if (a0.rarity) emit("loot_rarity_desc", a0.rarity);
+                emit("loot_rarity_desc", a0.rarity);
             }
         },
     } satisfies TypedEdge<R_chest_rarity_desc>,
@@ -1316,7 +1364,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_claim_tech_desc, emit) {
             for (const a0 of r.requirements) {
-                if (a0) emit("claim_tech_desc", a0);
+                emit("claim_tech_desc", a0);
             }
         },
     } satisfies TypedEdge<R_claim_tech_desc>,
@@ -1329,7 +1377,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_claim_tech_desc, emit) {
             for (const a0 of r.input) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_claim_tech_desc>,
@@ -1341,7 +1389,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_claim_tech_desc, emit) {
             for (const a0 of r.unlocksTechs) {
-                if (a0) emit("claim_tech_desc", a0);
+                emit("claim_tech_desc", a0);
             }
         },
     } satisfies TypedEdge<R_claim_tech_desc>,
@@ -1355,7 +1403,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.blockingClaimTechs;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1) emit("claim_tech_desc", a1);
+                    emit("claim_tech_desc", a1);
                 }
             }
         },
@@ -1367,7 +1415,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_clothing_desc, emit) {
-            if (r.itemId) emit("collectible_desc", r.itemId);
+            emit("collectible_desc", r.itemId);
         },
     } satisfies TypedEdge<R_clothing_desc>,
     {
@@ -1377,7 +1425,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_collectible_desc, emit) {
-            if (r.itemDeedId) emit("item_desc", r.itemDeedId);
+            emit("item_desc", r.itemDeedId);
         },
     } satisfies TypedEdge<R_collectible_desc>,
     {
@@ -1388,7 +1436,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_collectible_desc, emit) {
             for (const a0 of r.requiredKnowledgesToUse) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_collectible_desc>,
@@ -1400,7 +1448,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_collectible_desc, emit) {
             for (const a0 of r.requiredKnowledgesToConvert) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_collectible_desc>,
@@ -1412,7 +1460,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_combat_action_desc, emit) {
             for (const a0 of r.weaponTypeRequirements) {
-                if (a0) emit("weapon_type_desc", a0);
+                emit("weapon_type_desc", a0);
             }
         },
     } satisfies TypedEdge<R_combat_action_desc>,
@@ -1424,7 +1472,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_combat_action_desc, emit) {
             for (const a0 of r.selfBuffs) {
-                if (a0.buffId) emit("buff_desc", a0.buffId);
+                emit("buff_desc", a0.buffId);
             }
         },
     } satisfies TypedEdge<R_combat_action_desc>,
@@ -1436,7 +1484,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_combat_action_desc, emit) {
             for (const a0 of r.targetBuffs) {
-                if (a0.buffId) emit("buff_desc", a0.buffId);
+                emit("buff_desc", a0.buffId);
             }
         },
     } satisfies TypedEdge<R_combat_action_desc>,
@@ -1449,7 +1497,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_combat_action_desc, emit) {
             const o0 = r.levelRequirement;
             if (o0 !== undefined) {
-                if (o0.skillId) emit("skill_desc", o0.skillId);
+                emit("skill_desc", o0.skillId);
             }
         },
     } satisfies TypedEdge<R_combat_action_desc>,
@@ -1460,7 +1508,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_combat_action_multi_hit_desc, emit) {
-            if (r.id) emit("combat_action_desc", r.id);
+            emit("combat_action_desc", r.id);
         },
     } satisfies TypedEdge<R_combat_action_multi_hit_desc>,
     {
@@ -1470,7 +1518,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "consumes",
         list: false,
         refs(r: R_construction_recipe_desc, emit) {
-            if (r.consumedBuilding) emit("building_desc", r.consumedBuilding);
+            emit("building_desc", r.consumedBuilding);
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
     {
@@ -1481,7 +1529,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1493,7 +1541,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.toolRequirements) {
-                if (a0.toolType) emit("tool_type_desc", a0.toolType);
+                emit("tool_type_desc", a0.toolType);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1506,7 +1554,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.consumedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1519,7 +1567,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.consumedCargoStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1531,7 +1579,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1543,7 +1591,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.discoveryTriggers) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1555,7 +1603,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1567,7 +1615,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_construction_recipe_desc, emit) {
             for (const a0 of r.requiredClaimTechIds) {
-                if (a0) emit("claim_tech_desc", a0);
+                emit("claim_tech_desc", a0);
             }
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
@@ -1578,7 +1626,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_construction_recipe_desc, emit) {
-            if (r.buildingDescriptionId) emit("building_desc", r.buildingDescriptionId);
+            emit("building_desc", r.buildingDescriptionId);
         },
     } satisfies TypedEdge<R_construction_recipe_desc>,
     {
@@ -1588,7 +1636,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_cargo_desc, emit) {
-            if (r.requirementId) emit("cargo_desc", r.requirementId);
+            emit("cargo_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_construction_recipe_discovery_cargo_desc>,
     {
@@ -1598,7 +1646,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_cargo_desc, emit) {
-            if (r.recipeId) emit("construction_recipe_desc", r.recipeId);
+            emit("construction_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_construction_recipe_discovery_cargo_desc>,
     {
@@ -1608,7 +1656,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_item_desc, emit) {
-            if (r.requirementId) emit("item_desc", r.requirementId);
+            emit("item_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_construction_recipe_discovery_item_desc>,
     {
@@ -1618,7 +1666,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_item_desc, emit) {
-            if (r.recipeId) emit("construction_recipe_desc", r.recipeId);
+            emit("construction_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_construction_recipe_discovery_item_desc>,
     {
@@ -1628,7 +1676,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_knowledge_desc, emit) {
-            if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
+            emit("secondary_knowledge_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_construction_recipe_discovery_knowledge_desc>,
     {
@@ -1638,7 +1686,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_construction_recipe_discovery_knowledge_desc, emit) {
-            if (r.recipeId) emit("construction_recipe_desc", r.recipeId);
+            emit("construction_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_construction_recipe_discovery_knowledge_desc>,
     {
@@ -1648,7 +1696,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_contribution_loot_desc, emit) {
-            if (r.enemyTypeId) emit("enemy_desc", r.enemyTypeId);
+            emit("enemy_desc", r.enemyTypeId);
         },
     } satisfies TypedEdge<R_contribution_loot_desc>,
     {
@@ -1658,7 +1706,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "rewards",
         list: false,
         refs(r: R_contribution_loot_desc, emit) {
-            if (r.itemListId) emit("item_list_desc", r.itemListId);
+            emit("item_list_desc", r.itemListId);
         },
     } satisfies TypedEdge<R_contribution_loot_desc>,
     {
@@ -1670,7 +1718,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_crafting_recipe_desc, emit) {
             const o0 = r.buildingRequirement;
             if (o0 !== undefined) {
-                if (o0.buildingType) emit("building_type_desc", o0.buildingType);
+                emit("building_type_desc", o0.buildingType);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1682,7 +1730,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1694,7 +1742,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.toolRequirements) {
-                if (a0.toolType) emit("tool_type_desc", a0.toolType);
+                emit("tool_type_desc", a0.toolType);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1707,7 +1755,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.consumedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1719,7 +1767,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.discoveryTriggers) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1730,7 +1778,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "requires",
         list: false,
         refs(r: R_crafting_recipe_desc, emit) {
-            if (r.requiredClaimTechId) emit("claim_tech_desc", r.requiredClaimTechId);
+            emit("claim_tech_desc", r.requiredClaimTechId);
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
     {
@@ -1741,7 +1789,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1754,7 +1802,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.craftedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1766,7 +1814,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1778,7 +1826,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_crafting_recipe_desc, emit) {
             for (const a0 of r.blockingKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_crafting_recipe_desc>,
@@ -1792,7 +1840,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.selfBuffs;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.buffId) emit("buff_desc", a1.buffId);
+                    emit("buff_desc", a1.buffId);
                 }
             }
         },
@@ -1804,7 +1852,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_cargo_desc, emit) {
-            if (r.requirementId) emit("cargo_desc", r.requirementId);
+            emit("cargo_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_crafting_recipe_discovery_cargo_desc>,
     {
@@ -1814,7 +1862,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_cargo_desc, emit) {
-            if (r.recipeId) emit("crafting_recipe_desc", r.recipeId);
+            emit("crafting_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_crafting_recipe_discovery_cargo_desc>,
     {
@@ -1824,7 +1872,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_item_desc, emit) {
-            if (r.requirementId) emit("item_desc", r.requirementId);
+            emit("item_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_crafting_recipe_discovery_item_desc>,
     {
@@ -1834,7 +1882,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_item_desc, emit) {
-            if (r.recipeId) emit("crafting_recipe_desc", r.recipeId);
+            emit("crafting_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_crafting_recipe_discovery_item_desc>,
     {
@@ -1844,7 +1892,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_knowledge_desc, emit) {
-            if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
+            emit("secondary_knowledge_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_crafting_recipe_discovery_knowledge_desc>,
     {
@@ -1854,7 +1902,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_crafting_recipe_discovery_knowledge_desc, emit) {
-            if (r.recipeId) emit("crafting_recipe_desc", r.recipeId);
+            emit("crafting_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_crafting_recipe_discovery_knowledge_desc>,
     {
@@ -1864,7 +1912,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "consumes",
         list: false,
         refs(r: R_deconstruction_recipe_desc, emit) {
-            if (r.consumedBuilding) emit("building_desc", r.consumedBuilding);
+            emit("building_desc", r.consumedBuilding);
         },
     } satisfies TypedEdge<R_deconstruction_recipe_desc>,
     {
@@ -1875,7 +1923,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_deconstruction_recipe_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_deconstruction_recipe_desc>,
@@ -1887,7 +1935,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_deconstruction_recipe_desc, emit) {
             for (const a0 of r.toolRequirements) {
-                if (a0.toolType) emit("tool_type_desc", a0.toolType);
+                emit("tool_type_desc", a0.toolType);
             }
         },
     } satisfies TypedEdge<R_deconstruction_recipe_desc>,
@@ -1900,7 +1948,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_deconstruction_recipe_desc, emit) {
             for (const a0 of r.outputItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_deconstruction_recipe_desc>,
@@ -1912,7 +1960,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_deconstruction_recipe_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_deconstruction_recipe_desc>,
@@ -1923,7 +1971,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_deployable_appearance_override_desc, emit) {
-            if (r.collectibleId) emit("collectible_desc", r.collectibleId);
+            emit("collectible_desc", r.collectibleId);
         },
     } satisfies TypedEdge<R_deployable_appearance_override_desc>,
     {
@@ -1933,7 +1981,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_deployable_desc, emit) {
-            if (r.deployFromCollectibleId) emit("collectible_desc", r.deployFromCollectibleId);
+            emit("collectible_desc", r.deployFromCollectibleId);
         },
     } satisfies TypedEdge<R_deployable_desc>,
     {
@@ -1943,7 +1991,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_deployable_desc, emit) {
-            if (r.pathfindingId) emit("pathfinding_desc", r.pathfindingId);
+            emit("pathfinding_desc", r.pathfindingId);
         },
     } satisfies TypedEdge<R_deployable_desc>,
     {
@@ -1966,7 +2014,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_deployable_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_deployable_desc>,
@@ -1978,7 +2026,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: false,
         refs(r: R_distant_visible_entity_desc, emit) {
             const t = r.entityType.tag === "Building" ? "building_desc" : r.entityType.tag === "Enemy" ? "enemy_desc" : r.entityType.tag === "Npc" ? "npc_desc" : r.entityType.tag === "Resource" ? "resource_desc" : undefined;
-            if (t && r.descriptionId) emit(t, r.descriptionId);
+            if (t) emit(t, r.descriptionId);
         },
     } satisfies TypedEdge<R_distant_visible_entity_desc>,
     {
@@ -1988,7 +2036,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_elevator_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_elevator_desc>,
     {
@@ -1998,7 +2046,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_emote_desc, emit) {
-            if (r.enabledByCollectibleId) emit("collectible_desc", r.enabledByCollectibleId);
+            emit("collectible_desc", r.enabledByCollectibleId);
         },
     } satisfies TypedEdge<R_emote_desc>,
     {
@@ -2008,7 +2056,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_emote_desc, emit) {
-            if (r.toolType) emit("tool_type_desc", r.toolType);
+            emit("tool_type_desc", r.toolType);
         },
     } satisfies TypedEdge<R_emote_desc>,
     {
@@ -2018,7 +2066,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_empire_supplies_desc, emit) {
-            if (r.cargoId) emit("cargo_desc", r.cargoId);
+            emit("cargo_desc", r.cargoId);
         },
     } satisfies TypedEdge<R_empire_supplies_desc>,
     {
@@ -2028,7 +2076,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "rewards",
         list: false,
         refs(r: R_empire_territory_desc, emit) {
-            if (r.crownCollectibleId) emit("collectible_desc", r.crownCollectibleId);
+            emit("collectible_desc", r.crownCollectibleId);
         },
     } satisfies TypedEdge<R_empire_territory_desc>,
     {
@@ -2060,7 +2108,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_enemy_desc, emit) {
-            if (r.pathfindingId) emit("pathfinding_desc", r.pathfindingId);
+            emit("pathfinding_desc", r.pathfindingId);
         },
     } satisfies TypedEdge<R_enemy_desc>,
     {
@@ -2070,7 +2118,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_enemy_desc, emit) {
-            if (r.targetingMatrixId) emit("targeting_matrix_desc", r.targetingMatrixId);
+            emit("targeting_matrix_desc", r.targetingMatrixId);
         },
     } satisfies TypedEdge<R_enemy_desc>,
     {
@@ -2081,7 +2129,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_enemy_desc, emit) {
             for (const a0 of r.combatActionsIds) {
-                if (a0) emit("combat_action_desc", a0);
+                emit("combat_action_desc", a0);
             }
         },
     } satisfies TypedEdge<R_enemy_desc>,
@@ -2096,7 +2144,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 const o1 = a0.itemStack;
                 if (o1 !== undefined) {
                     const t = o1.itemType.tag === "Item" ? "item_desc" : o1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && o1.itemId) emit(t, o1.itemId);
+                    if (t) emit(t, o1.itemId);
                 }
             }
         },
@@ -2109,7 +2157,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_enemy_desc, emit) {
             for (const a0 of r.experiencePerDamageDealt) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_enemy_desc>,
@@ -2120,7 +2168,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_enemy_scaling_desc, emit) {
-            if (r.enemyTypeId) emit("enemy_desc", r.enemyTypeId);
+            emit("enemy_desc", r.enemyTypeId);
         },
     } satisfies TypedEdge<R_enemy_scaling_desc>,
     {
@@ -2130,7 +2178,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_environment_debuff_desc, emit) {
-            if (r.buffId) emit("buff_desc", r.buffId);
+            emit("buff_desc", r.buffId);
         },
     } satisfies TypedEdge<R_environment_debuff_desc>,
     {
@@ -2140,7 +2188,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_equipment_desc, emit) {
-            if (r.itemId) emit("item_desc", r.itemId);
+            emit("item_desc", r.itemId);
         },
     } satisfies TypedEdge<R_equipment_desc>,
     {
@@ -2152,7 +2200,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_equipment_desc, emit) {
             const o0 = r.levelRequirement;
             if (o0 !== undefined) {
-                if (o0.skillId) emit("skill_desc", o0.skillId);
+                emit("skill_desc", o0.skillId);
             }
         },
     } satisfies TypedEdge<R_equipment_desc>,
@@ -2176,7 +2224,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_equipment_desc, emit) {
             for (const a0 of r.requiredAchievements) {
-                if (a0) emit("achievement_desc", a0);
+                emit("achievement_desc", a0);
             }
         },
     } satisfies TypedEdge<R_equipment_desc>,
@@ -2188,7 +2236,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_equipment_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_equipment_desc>,
@@ -2199,7 +2247,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_equipment_desc, emit) {
-            if (r.equipmentBuffId) emit("buff_desc", r.equipmentBuffId);
+            emit("buff_desc", r.equipmentBuffId);
         },
     } satisfies TypedEdge<R_equipment_desc>,
     {
@@ -2209,7 +2257,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_equipment_desc, emit) {
-            if (r.equipmentBuffSkillId) emit("skill_desc", r.equipmentBuffSkillId);
+            emit("skill_desc", r.equipmentBuffSkillId);
         },
     } satisfies TypedEdge<R_equipment_desc>,
     {
@@ -2219,7 +2267,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_equipment_preset_knowledge_desc, emit) {
-            if (r.knowledgeId) emit("secondary_knowledge_desc", r.knowledgeId);
+            emit("secondary_knowledge_desc", r.knowledgeId);
         },
     } satisfies TypedEdge<R_equipment_preset_knowledge_desc>,
     {
@@ -2229,7 +2277,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_extraction_recipe_desc, emit) {
-            if (r.resourceId) emit("resource_desc", r.resourceId);
+            emit("resource_desc", r.resourceId);
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
     {
@@ -2239,7 +2287,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_extraction_recipe_desc, emit) {
-            if (r.cargoId) emit("cargo_desc", r.cargoId);
+            emit("cargo_desc", r.cargoId);
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
     {
@@ -2250,7 +2298,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_extraction_recipe_desc, emit) {
             for (const a0 of r.discoveryTriggers) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2262,7 +2310,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_extraction_recipe_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2274,7 +2322,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_extraction_recipe_desc, emit) {
             for (const a0 of r.blockingKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2289,7 +2337,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 const o1 = a0.itemStack;
                 if (o1 !== undefined) {
                     const t = o1.itemType.tag === "Item" ? "item_desc" : o1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && o1.itemId) emit(t, o1.itemId);
+                    if (t) emit(t, o1.itemId);
                 }
             }
         },
@@ -2303,7 +2351,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_extraction_recipe_desc, emit) {
             for (const a0 of r.consumedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2315,7 +2363,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_extraction_recipe_desc, emit) {
             for (const a0 of r.toolRequirements) {
-                if (a0.toolType) emit("tool_type_desc", a0.toolType);
+                emit("tool_type_desc", a0.toolType);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2327,7 +2375,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_extraction_recipe_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2339,7 +2387,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_extraction_recipe_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2352,7 +2400,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_extraction_recipe_desc, emit) {
             const o0 = r.empireRankRequirement;
             if (o0 !== undefined) {
-                if (o0) emit("empire_rank_desc", o0);
+                emit("empire_rank_desc", o0);
             }
         },
     } satisfies TypedEdge<R_extraction_recipe_desc>,
@@ -2366,7 +2414,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.spawnedPlaceables;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.placeableId) emit("placeable_desc", a1.placeableId);
+                    emit("placeable_desc", a1.placeableId);
                 }
             }
         },
@@ -2381,7 +2429,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.selfBuffs;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.buffId) emit("buff_desc", a1.buffId);
+                    emit("buff_desc", a1.buffId);
                 }
             }
         },
@@ -2396,7 +2444,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.requiredBuffs;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.buffId) emit("buff_desc", a1.buffId);
+                    emit("buff_desc", a1.buffId);
                 }
             }
         },
@@ -2408,7 +2456,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_floating_platform_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_floating_platform_desc>,
     {
@@ -2430,7 +2478,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_food_desc, emit) {
-            if (r.itemId) emit("item_desc", r.itemId);
+            emit("item_desc", r.itemId);
         },
     } satisfies TypedEdge<R_food_desc>,
     {
@@ -2441,7 +2489,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_food_desc, emit) {
             for (const a0 of r.buffs) {
-                if (a0.buffId) emit("buff_desc", a0.buffId);
+                emit("buff_desc", a0.buffId);
             }
         },
     } satisfies TypedEdge<R_food_desc>,
@@ -2456,7 +2504,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 for (const a1 of o0) {
                     const t = a1.itemType.tag === "Item" ? "item_desc" : a1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && a1.itemId) emit(t, a1.itemId);
+                    if (t) emit(t, a1.itemId);
                 }
             }
         },
@@ -2468,7 +2516,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_furniture_emote_desc, emit) {
-            if (r.emoteId) emit("emote_desc", r.emoteId);
+            emit("emote_desc", r.emoteId);
         },
     } satisfies TypedEdge<R_furniture_emote_desc>,
     {
@@ -2478,7 +2526,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_gate_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_gate_desc>,
     {
@@ -2488,7 +2536,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_instance_desc, emit) {
-            if (r.interiorShapeId) emit("interior_shape_desc", r.interiorShapeId);
+            emit("interior_shape_desc", r.interiorShapeId);
         },
     } satisfies TypedEdge<R_interior_instance_desc>,
     {
@@ -2498,7 +2546,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_instance_desc, emit) {
-            if (r.biome) emit("biome_desc", r.biome);
+            emit("biome_desc", r.biome);
         },
     } satisfies TypedEdge<R_interior_instance_desc>,
     {
@@ -2510,7 +2558,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_interior_instance_desc, emit) {
             const o0 = r.intertiorEnvironmentId;
             if (o0 !== undefined) {
-                if (o0) emit("interior_environment_desc", o0);
+                emit("interior_environment_desc", o0);
             }
         },
     } satisfies TypedEdge<R_interior_instance_desc>,
@@ -2521,7 +2569,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_network_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_interior_network_desc>,
     {
@@ -2532,7 +2580,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_interior_network_desc, emit) {
             for (const a0 of r.childInteriorInstances) {
-                if (a0) emit("interior_instance_desc", a0);
+                emit("interior_instance_desc", a0);
             }
         },
     } satisfies TypedEdge<R_interior_network_desc>,
@@ -2543,7 +2591,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_portal_connections_desc, emit) {
-            if (r.entranceSpawnId) emit("interior_spawn_desc", r.entranceSpawnId);
+            emit("interior_spawn_desc", r.entranceSpawnId);
         },
     } satisfies TypedEdge<R_interior_portal_connections_desc>,
     {
@@ -2553,7 +2601,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_portal_connections_desc, emit) {
-            if (r.entrancePortalId) emit("building_portal_desc", r.entrancePortalId);
+            emit("building_portal_desc", r.entrancePortalId);
         },
     } satisfies TypedEdge<R_interior_portal_connections_desc>,
     {
@@ -2563,7 +2611,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_portal_connections_desc, emit) {
-            if (r.exitSpawnId) emit("interior_spawn_desc", r.exitSpawnId);
+            emit("interior_spawn_desc", r.exitSpawnId);
         },
     } satisfies TypedEdge<R_interior_portal_connections_desc>,
     {
@@ -2573,7 +2621,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_portal_connections_desc, emit) {
-            if (r.exitPortalId) emit("building_portal_desc", r.exitPortalId);
+            emit("building_portal_desc", r.exitPortalId);
         },
     } satisfies TypedEdge<R_interior_portal_connections_desc>,
     {
@@ -2583,7 +2631,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_interior_spawn_desc, emit) {
-            if (r.interiorInstanceId) emit("interior_instance_desc", r.interiorInstanceId);
+            emit("interior_instance_desc", r.interiorInstanceId);
         },
     } satisfies TypedEdge<R_interior_spawn_desc>,
     {
@@ -2593,7 +2641,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "spawns",
         list: false,
         refs(r: R_interior_spawn_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_interior_spawn_desc>,
     {
@@ -2603,7 +2651,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "spawns",
         list: false,
         refs(r: R_interior_spawn_desc, emit) {
-            if (r.pavingId) emit("paving_tile_desc", r.pavingId);
+            emit("paving_tile_desc", r.pavingId);
         },
     } satisfies TypedEdge<R_interior_spawn_desc>,
     {
@@ -2614,7 +2662,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_interior_spawn_desc, emit) {
             for (const a0 of r.lootChests) {
-                if (a0) emit("loot_chest_desc", a0);
+                emit("loot_chest_desc", a0);
             }
         },
     } satisfies TypedEdge<R_interior_spawn_desc>,
@@ -2625,7 +2673,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "spawns",
         list: false,
         refs(r: R_interior_spawn_desc, emit) {
-            if (r.resourceClumpId) emit("resource_clump_desc", r.resourceClumpId);
+            emit("resource_clump_desc", r.resourceClumpId);
         },
     } satisfies TypedEdge<R_interior_spawn_desc>,
     {
@@ -2660,7 +2708,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: false,
         refs(r: R_interior_spawn_desc, emit) {
             const t = r.spawnType.tag === "Enemy" ? "enemy_ai_params_desc" : r.spawnType.tag === "Traveler" ? "building_desc" : undefined;
-            if (t && r.travelerRuinEntityId) emit(t, r.travelerRuinEntityId);
+            if (t) emit(t, r.travelerRuinEntityId);
         },
     } satisfies TypedEdge<R_interior_spawn_desc>,
     {
@@ -2670,7 +2718,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "spawns",
         list: false,
         refs(r: R_interior_spawn_desc, emit) {
-            if (r.interiorSpawnRandomGroupId) emit("interior_spawn_random_group_desc", r.interiorSpawnRandomGroupId);
+            emit("interior_spawn_random_group_desc", r.interiorSpawnRandomGroupId);
         },
     } satisfies TypedEdge<R_interior_spawn_desc>,
     {
@@ -2681,7 +2729,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_interior_spawn_destroy_trigger_desc, emit) {
             for (const a0 of r.destroyedInteriorSpawnIds) {
-                if (a0) emit("interior_spawn_desc", a0);
+                emit("interior_spawn_desc", a0);
             }
         },
     } satisfies TypedEdge<R_interior_spawn_destroy_trigger_desc>,
@@ -2693,7 +2741,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_interior_spawn_destroy_trigger_desc, emit) {
             for (const a0 of r.triggerInteriorSpawnIds) {
-                if (a0) emit("interior_spawn_desc", a0);
+                emit("interior_spawn_desc", a0);
             }
         },
     } satisfies TypedEdge<R_interior_spawn_destroy_trigger_desc>,
@@ -2705,7 +2753,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_interior_spawn_random_group_desc, emit) {
             for (const a0 of r.resourceClumpIds) {
-                if (a0) emit("resource_clump_desc", a0);
+                emit("resource_clump_desc", a0);
             }
         },
     } satisfies TypedEdge<R_interior_spawn_random_group_desc>,
@@ -2719,7 +2767,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.outputItem;
             if (o0 !== undefined) {
                 const t = o0.itemType.tag === "Item" ? "item_desc" : o0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && o0.itemId) emit(t, o0.itemId);
+                if (t) emit(t, o0.itemId);
             }
         },
     } satisfies TypedEdge<R_item_conversion_recipe_desc>,
@@ -2732,7 +2780,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_item_conversion_recipe_desc, emit) {
             for (const a0 of r.inputItems) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_item_conversion_recipe_desc>,
@@ -2743,7 +2791,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "requires",
         list: false,
         refs(r: R_item_conversion_recipe_desc, emit) {
-            if (r.requiredEquipmentId) emit("tool_type_desc", r.requiredEquipmentId);
+            emit("tool_type_desc", r.requiredEquipmentId);
         },
     } satisfies TypedEdge<R_item_conversion_recipe_desc>,
     {
@@ -2753,7 +2801,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_item_desc, emit) {
-            if (r.convertToOnDurabilityZero) emit("item_desc", r.convertToOnDurabilityZero);
+            emit("item_desc", r.convertToOnDurabilityZero);
         },
     } satisfies TypedEdge<R_item_desc>,
     {
@@ -2763,7 +2811,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_item_desc, emit) {
-            if (r.secondaryKnowledgeId) emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
+            emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
         },
     } satisfies TypedEdge<R_item_desc>,
     {
@@ -2773,7 +2821,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_item_desc, emit) {
-            if (r.itemListId) emit("item_list_desc", r.itemListId);
+            emit("item_list_desc", r.itemListId);
         },
     } satisfies TypedEdge<R_item_desc>,
     {
@@ -2786,7 +2834,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.possibilities) {
                 for (const a1 of a0.items) {
                     const t = a1.itemType.tag === "Item" ? "item_desc" : a1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && a1.itemId) emit(t, a1.itemId);
+                    if (t) emit(t, a1.itemId);
                 }
             }
         },
@@ -2798,7 +2846,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_knowledge_scroll_desc, emit) {
-            if (r.itemId) emit("item_desc", r.itemId);
+            emit("item_desc", r.itemId);
         },
     } satisfies TypedEdge<R_knowledge_scroll_desc>,
     {
@@ -2808,7 +2856,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_knowledge_scroll_desc, emit) {
-            if (r.scrollType) emit("knowledge_scroll_type_desc", r.scrollType);
+            emit("knowledge_scroll_type_desc", r.scrollType);
         },
     } satisfies TypedEdge<R_knowledge_scroll_desc>,
     {
@@ -2818,7 +2866,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_knowledge_scroll_desc, emit) {
-            if (r.secondaryKnowledgeId) emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
+            emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
         },
     } satisfies TypedEdge<R_knowledge_scroll_desc>,
     {
@@ -2828,7 +2876,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_knowledge_stat_modifier_desc, emit) {
-            if (r.secondaryKnowledgeId) emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
+            emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
         },
     } satisfies TypedEdge<R_knowledge_stat_modifier_desc>,
     {
@@ -2850,7 +2898,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_loot_chest_desc, emit) {
-            if (r.chestRarity) emit("chest_rarity_desc", r.chestRarity);
+            emit("chest_rarity_desc", r.chestRarity);
         },
     } satisfies TypedEdge<R_loot_chest_desc>,
     {
@@ -2861,7 +2909,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_loot_chest_desc, emit) {
             for (const a0 of r.lootTables) {
-                if (a0) emit("loot_table_desc", a0);
+                emit("loot_table_desc", a0);
             }
         },
     } satisfies TypedEdge<R_loot_chest_desc>,
@@ -2872,7 +2920,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_loot_table_desc, emit) {
-            if (r.lootRarity) emit("loot_rarity_desc", r.lootRarity);
+            emit("loot_rarity_desc", r.lootRarity);
         },
     } satisfies TypedEdge<R_loot_table_desc>,
     {
@@ -2886,7 +2934,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 const o1 = a0.itemStack;
                 if (o1 !== undefined) {
                     const t = o1.itemType.tag === "Item" ? "item_desc" : o1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && o1.itemId) emit(t, o1.itemId);
+                    if (t) emit(t, o1.itemId);
                 }
             }
         },
@@ -2899,7 +2947,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_npc_desc, emit) {
             for (const a0 of r.taskSkillCheck) {
-                if (a0) emit("skill_desc", a0);
+                emit("skill_desc", a0);
             }
         },
     } satisfies TypedEdge<R_npc_desc>,
@@ -2912,7 +2960,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_onboarding_reward_desc, emit) {
             for (const a0 of r.itemStackRewards) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_onboarding_reward_desc>,
@@ -2923,7 +2971,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_parameters_desc, emit) {
-            if (r.playerPathfindingId) emit("pathfinding_desc", r.playerPathfindingId);
+            emit("pathfinding_desc", r.playerPathfindingId);
         },
     } satisfies TypedEdge<R_parameters_desc>,
     {
@@ -2933,7 +2981,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_parameters_desc, emit) {
-            if (r.nearbyFlameBuffId) emit("buff_desc", r.nearbyFlameBuffId);
+            emit("buff_desc", r.nearbyFlameBuffId);
         },
     } satisfies TypedEdge<R_parameters_desc>,
     {
@@ -2960,7 +3008,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_cargo_desc, emit) {
-            if (r.requirementId) emit("cargo_desc", r.requirementId);
+            emit("cargo_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_paving_recipe_discovery_cargo_desc>,
     {
@@ -2970,7 +3018,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_cargo_desc, emit) {
-            if (r.recipeId) emit("paving_tile_desc", r.recipeId);
+            emit("paving_tile_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_paving_recipe_discovery_cargo_desc>,
     {
@@ -2980,7 +3028,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_item_desc, emit) {
-            if (r.requirementId) emit("item_desc", r.requirementId);
+            emit("item_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_paving_recipe_discovery_item_desc>,
     {
@@ -2990,7 +3038,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_item_desc, emit) {
-            if (r.recipeId) emit("paving_tile_desc", r.recipeId);
+            emit("paving_tile_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_paving_recipe_discovery_item_desc>,
     {
@@ -3000,7 +3048,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_knowledge_desc, emit) {
-            if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
+            emit("secondary_knowledge_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_paving_recipe_discovery_knowledge_desc>,
     {
@@ -3010,7 +3058,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_paving_recipe_discovery_knowledge_desc, emit) {
-            if (r.recipeId) emit("paving_tile_desc", r.recipeId);
+            emit("paving_tile_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_paving_recipe_discovery_knowledge_desc>,
     {
@@ -3022,7 +3070,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_paving_tile_desc, emit) {
             for (const a0 of r.consumedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_paving_tile_desc>,
@@ -3033,7 +3081,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "consumes",
         list: false,
         refs(r: R_paving_tile_desc, emit) {
-            if (r.inputCargoId) emit("cargo_desc", r.inputCargoId);
+            emit("cargo_desc", r.inputCargoId);
         },
     } satisfies TypedEdge<R_paving_tile_desc>,
     {
@@ -3044,7 +3092,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_paving_tile_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_paving_tile_desc>,
@@ -3056,7 +3104,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_paving_tile_desc, emit) {
             for (const a0 of r.discoveryTriggers) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_paving_tile_desc>,
@@ -3068,7 +3116,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_paving_tile_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_paving_tile_desc>,
@@ -3093,7 +3141,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_pillar_shaping_desc, emit) {
             for (const a0 of r.consumedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_pillar_shaping_desc>,
@@ -3104,7 +3152,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "consumes",
         list: false,
         refs(r: R_pillar_shaping_desc, emit) {
-            if (r.inputCargoId) emit("cargo_desc", r.inputCargoId);
+            emit("cargo_desc", r.inputCargoId);
         },
     } satisfies TypedEdge<R_pillar_shaping_desc>,
     {
@@ -3115,7 +3163,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_pillar_shaping_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_pillar_shaping_desc>,
@@ -3127,7 +3175,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_pillar_shaping_desc, emit) {
             for (const a0 of r.discoveryTriggers) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_pillar_shaping_desc>,
@@ -3139,7 +3187,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_pillar_shaping_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_pillar_shaping_desc>,
@@ -3150,7 +3198,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_cargo_desc, emit) {
-            if (r.requirementId) emit("cargo_desc", r.requirementId);
+            emit("cargo_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_pillar_shaping_recipe_discovery_cargo_desc>,
     {
@@ -3160,7 +3208,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_cargo_desc, emit) {
-            if (r.recipeId) emit("pillar_shaping_desc", r.recipeId);
+            emit("pillar_shaping_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_pillar_shaping_recipe_discovery_cargo_desc>,
     {
@@ -3170,7 +3218,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_item_desc, emit) {
-            if (r.requirementId) emit("item_desc", r.requirementId);
+            emit("item_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_pillar_shaping_recipe_discovery_item_desc>,
     {
@@ -3180,7 +3228,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_item_desc, emit) {
-            if (r.recipeId) emit("pillar_shaping_desc", r.recipeId);
+            emit("pillar_shaping_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_pillar_shaping_recipe_discovery_item_desc>,
     {
@@ -3190,7 +3238,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_knowledge_desc, emit) {
-            if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
+            emit("secondary_knowledge_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_pillar_shaping_recipe_discovery_knowledge_desc>,
     {
@@ -3200,7 +3248,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_pillar_shaping_recipe_discovery_knowledge_desc, emit) {
-            if (r.recipeId) emit("pillar_shaping_desc", r.recipeId);
+            emit("pillar_shaping_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_pillar_shaping_recipe_discovery_knowledge_desc>,
     {
@@ -3213,7 +3261,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.enemyParamsId;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1) emit("enemy_ai_params_desc", a1);
+                    emit("enemy_ai_params_desc", a1);
                 }
             }
         },
@@ -3226,7 +3274,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_group_desc, emit) {
             for (const a0 of r.placeableIds) {
-                if (a0) emit("placeable_desc", a0);
+                emit("placeable_desc", a0);
             }
         },
     } satisfies TypedEdge<R_placeable_group_desc>,
@@ -3237,7 +3285,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_placeable_growth_desc, emit) {
-            if (r.placeableId) emit("placeable_desc", r.placeableId);
+            emit("placeable_desc", r.placeableId);
         },
     } satisfies TypedEdge<R_placeable_growth_desc>,
     {
@@ -3248,7 +3296,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_growth_desc, emit) {
             for (const a0 of r.outcomes) {
-                if (a0.placeableId) emit("placeable_desc", a0.placeableId);
+                emit("placeable_desc", a0.placeableId);
             }
         },
     } satisfies TypedEdge<R_placeable_growth_desc>,
@@ -3262,7 +3310,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.outcomesV2;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.placeableId) emit("placeable_desc", a1.placeableId);
+                    emit("placeable_desc", a1.placeableId);
                 }
             }
         },
@@ -3274,7 +3322,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_placeable_interaction_desc, emit) {
-            if (r.placeableId) emit("placeable_desc", r.placeableId);
+            emit("placeable_desc", r.placeableId);
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
     {
@@ -3285,7 +3333,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_interaction_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
@@ -3297,7 +3345,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_interaction_desc, emit) {
             for (const a0 of r.blockingKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
@@ -3310,7 +3358,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_placeable_interaction_desc, emit) {
             for (const a0 of r.consumedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
@@ -3323,7 +3371,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_placeable_interaction_desc, emit) {
             for (const a0 of r.outputItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
@@ -3335,7 +3383,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_interaction_desc, emit) {
             for (const a0 of r.toolRequirements) {
-                if (a0.toolType) emit("tool_type_desc", a0.toolType);
+                emit("tool_type_desc", a0.toolType);
             }
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
@@ -3347,7 +3395,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_interaction_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
@@ -3359,7 +3407,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_interaction_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
@@ -3370,7 +3418,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "spawns",
         list: false,
         refs(r: R_placeable_interaction_desc, emit) {
-            if (r.onDestroySpawnedPlaceableId) emit("placeable_desc", r.onDestroySpawnedPlaceableId);
+            emit("placeable_desc", r.onDestroySpawnedPlaceableId);
         },
     } satisfies TypedEdge<R_placeable_interaction_desc>,
     {
@@ -3383,7 +3431,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.onDestroyOutcomes;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.placeableId) emit("placeable_desc", a1.placeableId);
+                    emit("placeable_desc", a1.placeableId);
                 }
             }
         },
@@ -3398,7 +3446,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.selfBuffs;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.buffId) emit("buff_desc", a1.buffId);
+                    emit("buff_desc", a1.buffId);
                 }
             }
         },
@@ -3414,7 +3462,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 for (const a1 of o0) {
                     const t = a1.itemType.tag === "Item" ? "item_desc" : a1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && a1.itemId) emit(t, a1.itemId);
+                    if (t) emit(t, a1.itemId);
                 }
             }
         },
@@ -3426,7 +3474,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_placeable_placement_desc, emit) {
-            if (r.placedPlaceableId) emit("placeable_desc", r.placedPlaceableId);
+            emit("placeable_desc", r.placedPlaceableId);
         },
     } satisfies TypedEdge<R_placeable_placement_desc>,
     {
@@ -3437,7 +3485,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: false,
         refs(r: R_placeable_placement_desc, emit) {
             const t = r.inputItem.itemType.tag === "Item" ? "item_desc" : r.inputItem.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-            if (t && r.inputItem.itemId) emit(t, r.inputItem.itemId);
+            if (t) emit(t, r.inputItem.itemId);
         },
     } satisfies TypedEdge<R_placeable_placement_desc>,
     {
@@ -3448,7 +3496,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_placement_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_placeable_placement_desc>,
@@ -3460,7 +3508,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_placement_desc, emit) {
             for (const a0 of r.toolRequirements) {
-                if (a0.toolType) emit("tool_type_desc", a0.toolType);
+                emit("tool_type_desc", a0.toolType);
             }
         },
     } satisfies TypedEdge<R_placeable_placement_desc>,
@@ -3472,7 +3520,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_placement_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_placeable_placement_desc>,
@@ -3484,7 +3532,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_placement_desc, emit) {
             for (const a0 of r.blockingKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_placeable_placement_desc>,
@@ -3508,7 +3556,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_placeable_placement_desc, emit) {
             for (const a0 of r.buildings) {
-                if (a0) emit("building_desc", a0);
+                emit("building_desc", a0);
             }
         },
     } satisfies TypedEdge<R_placeable_placement_desc>,
@@ -3522,7 +3570,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.selfBuffs;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.buffId) emit("buff_desc", a1.buffId);
+                    emit("buff_desc", a1.buffId);
                 }
             }
         },
@@ -3537,7 +3585,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.acceptablePavements;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1) emit("paving_tile_desc", a1);
+                    emit("paving_tile_desc", a1);
                 }
             }
         },
@@ -3552,7 +3600,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.acceptableRiverPlatforms;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1) emit("floating_platform_desc", a1);
+                    emit("floating_platform_desc", a1);
                 }
             }
         },
@@ -3567,7 +3615,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.massPlaceLevelRequirements;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.skillId) emit("skill_desc", a1.skillId);
+                    emit("skill_desc", a1.skillId);
                 }
             }
         },
@@ -3582,7 +3630,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.massPlaceRequiredKnowledges;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1) emit("secondary_knowledge_desc", a1);
+                    emit("secondary_knowledge_desc", a1);
                 }
             }
         },
@@ -3595,7 +3643,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_player_action_desc, emit) {
             for (const a0 of r.allowedConcurrentActionIds) {
-                if (a0) emit("player_action_desc", a0);
+                emit("player_action_desc", a0);
             }
         },
     } satisfies TypedEdge<R_player_action_desc>,
@@ -3606,7 +3654,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_player_housing_desc, emit) {
-            if (r.secondaryKnowledgeId) emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
+            emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
         },
     } satisfies TypedEdge<R_player_housing_desc>,
     {
@@ -3616,7 +3664,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_player_housing_desc, emit) {
-            if (r.templateBuildingId) emit("building_desc", r.templateBuildingId);
+            emit("building_desc", r.templateBuildingId);
         },
     } satisfies TypedEdge<R_player_housing_desc>,
     {
@@ -3627,7 +3675,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_premium_item_desc, emit) {
             for (const a0 of r.collectibleIds) {
-                if (a0) emit("collectible_desc", a0);
+                emit("collectible_desc", a0);
             }
         },
     } satisfies TypedEdge<R_premium_item_desc>,
@@ -3638,7 +3686,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "spawns",
         list: false,
         refs(r: R_prospecting_desc, emit) {
-            if (r.resourceClumpId) emit("resource_clump_desc", r.resourceClumpId);
+            emit("resource_clump_desc", r.resourceClumpId);
         },
     } satisfies TypedEdge<R_prospecting_desc>,
     {
@@ -3648,7 +3696,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_prospecting_desc, emit) {
-            if (r.placeholderResourceClumpId) emit("resource_clump_desc", r.placeholderResourceClumpId);
+            emit("resource_clump_desc", r.placeholderResourceClumpId);
         },
     } satisfies TypedEdge<R_prospecting_desc>,
     {
@@ -3658,7 +3706,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_prospecting_desc, emit) {
-            if (r.enemyAiDescId) emit("enemy_ai_params_desc", r.enemyAiDescId);
+            emit("enemy_ai_params_desc", r.enemyAiDescId);
         },
     } satisfies TypedEdge<R_prospecting_desc>,
     {
@@ -3669,7 +3717,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_prospecting_desc, emit) {
             for (const a0 of r.biomeRequirements) {
-                if (a0) emit("biome_desc", a0);
+                emit("biome_desc", a0);
             }
         },
     } satisfies TypedEdge<R_prospecting_desc>,
@@ -3681,7 +3729,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_prospecting_desc, emit) {
             for (const a0 of r.equipmentRequirements) {
-                if (a0) emit("item_desc", a0);
+                emit("item_desc", a0);
             }
         },
     } satisfies TypedEdge<R_prospecting_desc>,
@@ -3694,7 +3742,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_prospecting_desc, emit) {
             for (const a0 of r.requiredItemsToStart) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_prospecting_desc>,
@@ -3707,7 +3755,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_prospecting_desc, emit) {
             for (const a0 of r.requiredItemsToInteractWithReward) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_prospecting_desc>,
@@ -3720,7 +3768,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_prospecting_desc, emit) {
             for (const a0 of r.consumedItemsByAbilityTrigger) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_prospecting_desc>,
@@ -3731,7 +3779,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_prospecting_desc, emit) {
-            if (r.experiencePerNode.skillId) emit("skill_desc", r.experiencePerNode.skillId);
+            emit("skill_desc", r.experiencePerNode.skillId);
         },
     } satisfies TypedEdge<R_prospecting_desc>,
     {
@@ -3745,7 +3793,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             if (o0 !== undefined) {
                 for (const a1 of o0) {
                     const t = a1.itemType.tag === "Item" ? "item_desc" : a1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && a1.itemId) emit(t, a1.itemId);
+                    if (t) emit(t, a1.itemId);
                 }
             }
         },
@@ -3758,7 +3806,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_quest_chain_desc, emit) {
             for (const a0 of r.stages) {
-                if (a0) emit("quest_stage_desc", a0);
+                emit("quest_stage_desc", a0);
             }
         },
     } satisfies TypedEdge<R_quest_chain_desc>,
@@ -3772,7 +3820,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.requirements) {
                 if (a0.tag === "QuestChain") {
                     const v1 = a0.value;
-                    if (v1) emit("quest_chain_desc", v1);
+                    emit("quest_chain_desc", v1);
                 }
             }
         },
@@ -3787,7 +3835,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.requirements) {
                 if (a0.tag === "Achievement") {
                     const v1 = a0.value;
-                    if (v1) emit("achievement_desc", v1);
+                    emit("achievement_desc", v1);
                 }
             }
         },
@@ -3802,7 +3850,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.requirements) {
                 if (a0.tag === "Collectible") {
                     const v1 = a0.value;
-                    if (v1) emit("collectible_desc", v1);
+                    emit("collectible_desc", v1);
                 }
             }
         },
@@ -3817,7 +3865,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.requirements) {
                 if (a0.tag === "Level") {
                     const v1 = a0.value;
-                    if (v1.skillId) emit("skill_desc", v1.skillId);
+                    emit("skill_desc", v1.skillId);
                 }
             }
         },
@@ -3833,7 +3881,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 if (a0.tag === "ItemStack") {
                     const v1 = a0.value;
                     const t = v1.itemType.tag === "Item" ? "item_desc" : v1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && v1.itemId) emit(t, v1.itemId);
+                    if (t) emit(t, v1.itemId);
                 }
             }
         },
@@ -3848,7 +3896,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.requirements) {
                 if (a0.tag === "SecondaryKnowledge") {
                     const v1 = a0.value;
-                    if (v1) emit("secondary_knowledge_desc", v1);
+                    emit("secondary_knowledge_desc", v1);
                 }
             }
         },
@@ -3864,7 +3912,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 if (a0.tag === "ItemStack") {
                     const v1 = a0.value;
                     const t = v1.itemType.tag === "Item" ? "item_desc" : v1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && v1.itemId) emit(t, v1.itemId);
+                    if (t) emit(t, v1.itemId);
                 }
             }
         },
@@ -3879,7 +3927,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.rewards) {
                 if (a0.tag === "Achievement") {
                     const v1 = a0.value;
-                    if (v1) emit("achievement_desc", v1);
+                    emit("achievement_desc", v1);
                 }
             }
         },
@@ -3894,7 +3942,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.rewards) {
                 if (a0.tag === "Collectible") {
                     const v1 = a0.value;
-                    if (v1) emit("collectible_desc", v1);
+                    emit("collectible_desc", v1);
                 }
             }
         },
@@ -3909,7 +3957,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.rewards) {
                 if (a0.tag === "Experience") {
                     const v1 = a0.value;
-                    if (v1.skillId) emit("skill_desc", v1.skillId);
+                    emit("skill_desc", v1.skillId);
                 }
             }
         },
@@ -3924,7 +3972,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.rewards) {
                 if (a0.tag === "SecondaryKnowledge") {
                     const v1 = a0.value;
-                    if (v1) emit("secondary_knowledge_desc", v1);
+                    emit("secondary_knowledge_desc", v1);
                 }
             }
         },
@@ -3940,7 +3988,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 if (a0.tag === "ItemStack") {
                     const v1 = a0.value;
                     const t = v1.itemType.tag === "Item" ? "item_desc" : v1.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && v1.itemId) emit(t, v1.itemId);
+                    if (t) emit(t, v1.itemId);
                 }
             }
         },
@@ -3955,7 +4003,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.implicitRewards) {
                 if (a0.tag === "Achievement") {
                     const v1 = a0.value;
-                    if (v1) emit("achievement_desc", v1);
+                    emit("achievement_desc", v1);
                 }
             }
         },
@@ -3970,7 +4018,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.implicitRewards) {
                 if (a0.tag === "Collectible") {
                     const v1 = a0.value;
-                    if (v1) emit("collectible_desc", v1);
+                    emit("collectible_desc", v1);
                 }
             }
         },
@@ -3985,7 +4033,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.implicitRewards) {
                 if (a0.tag === "Experience") {
                     const v1 = a0.value;
-                    if (v1.skillId) emit("skill_desc", v1.skillId);
+                    emit("skill_desc", v1.skillId);
                 }
             }
         },
@@ -4000,7 +4048,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.implicitRewards) {
                 if (a0.tag === "SecondaryKnowledge") {
                     const v1 = a0.value;
-                    if (v1) emit("secondary_knowledge_desc", v1);
+                    emit("secondary_knowledge_desc", v1);
                 }
             }
         },
@@ -4012,7 +4060,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_quest_drop_desc, emit) {
-            if (r.extractionId) emit("extraction_recipe_desc", r.extractionId);
+            emit("extraction_recipe_desc", r.extractionId);
         },
     } satisfies TypedEdge<R_quest_drop_desc>,
     {
@@ -4022,7 +4070,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_quest_drop_desc, emit) {
-            if (r.enemyId) emit("enemy_desc", r.enemyId);
+            emit("enemy_desc", r.enemyId);
         },
     } satisfies TypedEdge<R_quest_drop_desc>,
     {
@@ -4032,7 +4080,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_quest_drop_desc, emit) {
-            if (r.itemListId) emit("item_list_desc", r.itemListId);
+            emit("item_list_desc", r.itemListId);
         },
     } satisfies TypedEdge<R_quest_drop_desc>,
     {
@@ -4042,7 +4090,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "requires",
         list: false,
         refs(r: R_quest_drop_desc, emit) {
-            if (r.requiredQuestId) emit("quest_chain_desc", r.requiredQuestId);
+            emit("quest_chain_desc", r.requiredQuestId);
         },
     } satisfies TypedEdge<R_quest_drop_desc>,
     {
@@ -4052,7 +4100,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "requires",
         list: false,
         refs(r: R_quest_drop_desc, emit) {
-            if (r.requiredStageId) emit("quest_stage_desc", r.requiredStageId);
+            emit("quest_stage_desc", r.requiredStageId);
         },
     } satisfies TypedEdge<R_quest_drop_desc>,
     {
@@ -4065,7 +4113,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.itemDrop.itemStack;
             if (o0 !== undefined) {
                 const t = o0.itemType.tag === "Item" ? "item_desc" : o0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && o0.itemId) emit(t, o0.itemId);
+                if (t) emit(t, o0.itemId);
             }
         },
     } satisfies TypedEdge<R_quest_drop_desc>,
@@ -4076,7 +4124,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_quest_stage_desc, emit) {
-            if (r.chainDescId) emit("quest_chain_desc", r.chainDescId);
+            emit("quest_chain_desc", r.chainDescId);
         },
     } satisfies TypedEdge<R_quest_stage_desc>,
     {
@@ -4090,7 +4138,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                 if (a0.tag === "ItemStack") {
                     const v1 = a0.value;
                     const t = v1.itemStack.itemType.tag === "Item" ? "item_desc" : v1.itemStack.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                    if (t && v1.itemStack.itemId) emit(t, v1.itemStack.itemId);
+                    if (t) emit(t, v1.itemStack.itemId);
                 }
             }
         },
@@ -4105,7 +4153,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.completionConditions) {
                 if (a0.tag === "Achievement") {
                     const v1 = a0.value;
-                    if (v1) emit("achievement_desc", v1);
+                    emit("achievement_desc", v1);
                 }
             }
         },
@@ -4120,7 +4168,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.completionConditions) {
                 if (a0.tag === "Collectible") {
                     const v1 = a0.value;
-                    if (v1) emit("collectible_desc", v1);
+                    emit("collectible_desc", v1);
                 }
             }
         },
@@ -4135,7 +4183,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.completionConditions) {
                 if (a0.tag === "Level") {
                     const v1 = a0.value;
-                    if (v1.skillId) emit("skill_desc", v1.skillId);
+                    emit("skill_desc", v1.skillId);
                 }
             }
         },
@@ -4150,7 +4198,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.completionConditions) {
                 if (a0.tag === "SecondaryKnowledge") {
                     const v1 = a0.value;
-                    if (v1) emit("secondary_knowledge_desc", v1);
+                    emit("secondary_knowledge_desc", v1);
                 }
             }
         },
@@ -4165,7 +4213,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             for (const a0 of r.completionConditions) {
                 if (a0.tag === "EquippedItem") {
                     const v1 = a0.value;
-                    if (v1) emit("item_desc", v1);
+                    emit("item_desc", v1);
                 }
             }
         },
@@ -4178,7 +4226,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_clump_desc, emit) {
             for (const a0 of r.resourceId) {
-                if (a0) emit("resource_desc", a0);
+                emit("resource_desc", a0);
             }
         },
     } satisfies TypedEdge<R_resource_clump_desc>,
@@ -4191,7 +4239,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_resource_desc, emit) {
             for (const a0 of r.onDestroyYield) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_resource_desc>,
@@ -4202,7 +4250,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_resource_desc, emit) {
-            if (r.onDestroyYieldResourceId) emit("resource_desc", r.onDestroyYieldResourceId);
+            emit("resource_desc", r.onDestroyYieldResourceId);
         },
     } satisfies TypedEdge<R_resource_desc>,
     {
@@ -4213,7 +4261,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_desc, emit) {
             for (const a0 of r.enemyParamsId) {
-                if (a0) emit("enemy_ai_params_desc", a0);
+                emit("enemy_ai_params_desc", a0);
             }
         },
     } satisfies TypedEdge<R_resource_desc>,
@@ -4227,7 +4275,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
             const o0 = r.onDestroyBuildingOutcomes;
             if (o0 !== undefined) {
                 for (const a1 of o0) {
-                    if (a1.buildingId) emit("building_desc", a1.buildingId);
+                    emit("building_desc", a1.buildingId);
                 }
             }
         },
@@ -4239,7 +4287,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_resource_growth_recipe_desc, emit) {
-            if (r.resourceId) emit("resource_desc", r.resourceId);
+            emit("resource_desc", r.resourceId);
         },
     } satisfies TypedEdge<R_resource_growth_recipe_desc>,
     {
@@ -4249,7 +4297,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_resource_growth_recipe_desc, emit) {
-            if (r.grownResourceId) emit("resource_desc", r.grownResourceId);
+            emit("resource_desc", r.grownResourceId);
         },
     } satisfies TypedEdge<R_resource_growth_recipe_desc>,
     {
@@ -4259,7 +4307,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "consumes",
         list: false,
         refs(r: R_resource_placement_recipe_desc, emit) {
-            if (r.consumedResource) emit("resource_desc", r.consumedResource);
+            emit("resource_desc", r.consumedResource);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
     {
@@ -4270,7 +4318,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4282,7 +4330,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.toolRequirements) {
-                if (a0.toolType) emit("tool_type_desc", a0.toolType);
+                emit("tool_type_desc", a0.toolType);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4295,7 +4343,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.consumedItemStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4308,7 +4356,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.consumedCargoStacks) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4320,7 +4368,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.experiencePerProgress) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4332,7 +4380,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.discoveryTriggers) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4344,7 +4392,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4356,7 +4404,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_resource_placement_recipe_desc, emit) {
             for (const a0 of r.requiredClaimTechIds) {
-                if (a0) emit("claim_tech_desc", a0);
+                emit("claim_tech_desc", a0);
             }
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
@@ -4379,7 +4427,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "produces",
         list: false,
         refs(r: R_resource_placement_recipe_desc, emit) {
-            if (r.resourceDescriptionId) emit("resource_desc", r.resourceDescriptionId);
+            emit("resource_desc", r.resourceDescriptionId);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_desc>,
     {
@@ -4389,7 +4437,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_cargo_desc, emit) {
-            if (r.requirementId) emit("cargo_desc", r.requirementId);
+            emit("cargo_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_discovery_cargo_desc>,
     {
@@ -4399,7 +4447,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_cargo_desc, emit) {
-            if (r.recipeId) emit("resource_placement_recipe_desc", r.recipeId);
+            emit("resource_placement_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_discovery_cargo_desc>,
     {
@@ -4409,7 +4457,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_item_desc, emit) {
-            if (r.requirementId) emit("item_desc", r.requirementId);
+            emit("item_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_discovery_item_desc>,
     {
@@ -4419,7 +4467,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_item_desc, emit) {
-            if (r.recipeId) emit("resource_placement_recipe_desc", r.recipeId);
+            emit("resource_placement_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_discovery_item_desc>,
     {
@@ -4429,7 +4477,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_knowledge_desc, emit) {
-            if (r.requirementId) emit("secondary_knowledge_desc", r.requirementId);
+            emit("secondary_knowledge_desc", r.requirementId);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_discovery_knowledge_desc>,
     {
@@ -4439,7 +4487,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_resource_placement_recipe_discovery_knowledge_desc, emit) {
-            if (r.recipeId) emit("resource_placement_recipe_desc", r.recipeId);
+            emit("resource_placement_recipe_desc", r.recipeId);
         },
     } satisfies TypedEdge<R_resource_placement_recipe_discovery_knowledge_desc>,
     {
@@ -4449,7 +4497,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_single_resource_to_clump_desc, emit) {
-            if (r.resourceId) emit("resource_desc", r.resourceId);
+            emit("resource_desc", r.resourceId);
         },
     } satisfies TypedEdge<R_single_resource_to_clump_desc>,
     {
@@ -4459,7 +4507,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_single_resource_to_clump_desc, emit) {
-            if (r.clumpId) emit("resource_clump_desc", r.clumpId);
+            emit("resource_clump_desc", r.clumpId);
         },
     } satisfies TypedEdge<R_single_resource_to_clump_desc>,
     {
@@ -4469,7 +4517,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_skill_level_knowledge_desc, emit) {
-            if (r.skillId) emit("skill_desc", r.skillId);
+            emit("skill_desc", r.skillId);
         },
     } satisfies TypedEdge<R_skill_level_knowledge_desc>,
     {
@@ -4479,7 +4527,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_skill_level_knowledge_desc, emit) {
-            if (r.secondaryKnowledgeId) emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
+            emit("secondary_knowledge_desc", r.secondaryKnowledgeId);
         },
     } satisfies TypedEdge<R_skill_level_knowledge_desc>,
     {
@@ -4489,7 +4537,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_stage_rewards_desc, emit) {
-            if (r.chainDescId) emit("quest_chain_desc", r.chainDescId);
+            emit("quest_chain_desc", r.chainDescId);
         },
     } satisfies TypedEdge<R_stage_rewards_desc>,
     {
@@ -4501,7 +4549,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_stage_rewards_desc, emit) {
             for (const a0 of r.rewards) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_stage_rewards_desc>,
@@ -4513,7 +4561,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_targeting_matrix_desc, emit) {
             for (const a0 of r.categoriesAttacked) {
-                if (a0) emit("targeting_matrix_desc", a0);
+                emit("targeting_matrix_desc", a0);
             }
         },
     } satisfies TypedEdge<R_targeting_matrix_desc>,
@@ -4524,7 +4572,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_teleport_item_desc, emit) {
-            if (r.buffId) emit("buff_desc", r.buffId);
+            emit("buff_desc", r.buffId);
         },
     } satisfies TypedEdge<R_teleport_item_desc>,
     {
@@ -4536,7 +4584,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_terraform_recipe_desc, emit) {
             const o0 = r.toolRequirement;
             if (o0 !== undefined) {
-                if (o0.toolType) emit("tool_type_desc", o0.toolType);
+                emit("tool_type_desc", o0.toolType);
             }
         },
     } satisfies TypedEdge<R_terraform_recipe_desc>,
@@ -4553,7 +4601,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
                     const o2 = a1.itemStack;
                     if (o2 !== undefined) {
                         const t = o2.itemType.tag === "Item" ? "item_desc" : o2.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                        if (t && o2.itemId) emit(t, o2.itemId);
+                        if (t) emit(t, o2.itemId);
                     }
                 }
             }
@@ -4566,7 +4614,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_tool_desc, emit) {
-            if (r.itemId) emit("item_desc", r.itemId);
+            emit("item_desc", r.itemId);
         },
     } satisfies TypedEdge<R_tool_desc>,
     {
@@ -4576,7 +4624,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_tool_desc, emit) {
-            if (r.toolType) emit("tool_type_desc", r.toolType);
+            emit("tool_type_desc", r.toolType);
         },
     } satisfies TypedEdge<R_tool_desc>,
     {
@@ -4586,7 +4634,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_tool_type_desc, emit) {
-            if (r.skillId) emit("skill_desc", r.skillId);
+            emit("skill_desc", r.skillId);
         },
     } satisfies TypedEdge<R_tool_type_desc>,
     {
@@ -4596,7 +4644,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "requires",
         list: false,
         refs(r: R_traveler_task_desc, emit) {
-            if (r.levelRequirement.skillId) emit("skill_desc", r.levelRequirement.skillId);
+            emit("skill_desc", r.levelRequirement.skillId);
         },
     } satisfies TypedEdge<R_traveler_task_desc>,
     {
@@ -4608,7 +4656,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_traveler_task_desc, emit) {
             for (const a0 of r.requiredItems) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_traveler_task_desc>,
@@ -4621,7 +4669,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_traveler_task_desc, emit) {
             for (const a0 of r.rewardedItems) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_traveler_task_desc>,
@@ -4632,7 +4680,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "rewards",
         list: false,
         refs(r: R_traveler_task_desc, emit) {
-            if (r.rewardedExperience.skillId) emit("skill_desc", r.rewardedExperience.skillId);
+            emit("skill_desc", r.rewardedExperience.skillId);
         },
     } satisfies TypedEdge<R_traveler_task_desc>,
     {
@@ -4642,7 +4690,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_traveler_task_knowledge_requirement_desc, emit) {
-            if (r.travelerTaskId) emit("traveler_task_desc", r.travelerTaskId);
+            emit("traveler_task_desc", r.travelerTaskId);
         },
     } satisfies TypedEdge<R_traveler_task_knowledge_requirement_desc>,
     {
@@ -4653,7 +4701,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_traveler_task_knowledge_requirement_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_traveler_task_knowledge_requirement_desc>,
@@ -4665,7 +4713,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_traveler_task_knowledge_requirement_desc, emit) {
             for (const a0 of r.blockingKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_traveler_task_knowledge_requirement_desc>,
@@ -4690,7 +4738,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_traveler_trade_order_desc, emit) {
             for (const a0 of r.offerItems) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_traveler_trade_order_desc>,
@@ -4703,7 +4751,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         refs(r: R_traveler_trade_order_desc, emit) {
             for (const a0 of r.requiredItems) {
                 const t = a0.itemType.tag === "Item" ? "item_desc" : a0.itemType.tag === "Cargo" ? "cargo_desc" : undefined;
-                if (t && a0.itemId) emit(t, a0.itemId);
+                if (t) emit(t, a0.itemId);
             }
         },
     } satisfies TypedEdge<R_traveler_trade_order_desc>,
@@ -4715,7 +4763,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_traveler_trade_order_desc, emit) {
             for (const a0 of r.levelRequirements) {
-                if (a0.skillId) emit("skill_desc", a0.skillId);
+                emit("skill_desc", a0.skillId);
             }
         },
     } satisfies TypedEdge<R_traveler_trade_order_desc>,
@@ -4727,7 +4775,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_traveler_trade_order_desc, emit) {
             for (const a0 of r.achievementRequirements) {
-                if (a0) emit("achievement_desc", a0);
+                emit("achievement_desc", a0);
             }
         },
     } satisfies TypedEdge<R_traveler_trade_order_desc>,
@@ -4739,7 +4787,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_traveler_trade_order_desc, emit) {
             for (const a0 of r.requiredKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_traveler_trade_order_desc>,
@@ -4751,7 +4799,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         list: true,
         refs(r: R_traveler_trade_order_desc, emit) {
             for (const a0 of r.blockingKnowledges) {
-                if (a0) emit("secondary_knowledge_desc", a0);
+                emit("secondary_knowledge_desc", a0);
             }
         },
     } satisfies TypedEdge<R_traveler_trade_order_desc>,
@@ -4762,7 +4810,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_wall_desc, emit) {
-            if (r.buildingId) emit("building_desc", r.buildingId);
+            emit("building_desc", r.buildingId);
         },
     } satisfies TypedEdge<R_wall_desc>,
     {
@@ -4772,7 +4820,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_weapon_desc, emit) {
-            if (r.itemId) emit("item_desc", r.itemId);
+            emit("item_desc", r.itemId);
         },
     } satisfies TypedEdge<R_weapon_desc>,
     {
@@ -4782,7 +4830,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_weapon_desc, emit) {
-            if (r.weaponType) emit("weapon_type_desc", r.weaponType);
+            emit("weapon_type_desc", r.weaponType);
         },
     } satisfies TypedEdge<R_weapon_desc>,
     {
@@ -4792,7 +4840,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_compendium_resource_biomes, emit) {
-            if (r.resourceId) emit("resource_desc", r.resourceId);
+            emit("resource_desc", r.resourceId);
         },
     } satisfies TypedEdge<R_compendium_resource_biomes>,
     {
@@ -4802,7 +4850,7 @@ export const EDGES: readonly RelationEdge<EdgeId>[] = [
         role: "ref",
         list: false,
         refs(r: R_compendium_resource_biomes, emit) {
-            if (r.biome) emit("biome_desc", r.biome);
+            emit("biome_desc", r.biome);
         },
     } satisfies TypedEdge<R_compendium_resource_biomes>,
 ];
