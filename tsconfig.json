@@ -1,9 +1,12 @@
 {
   "extends": "./tsconfig.base.json",
   "compilerOptions": {
-    "types": ["node"]
+    "types": ["node"],
+    // Solid components (.tsx) are compiled by the consuming app's vite-plugin-solid.
+    "jsx": "preserve",
+    "jsxImportSource": "solid-js"
   },
-  "include": ["packages/*/test/**/*.ts", "packages/*/src/**/*.ts"],
+  "include": ["packages/*/test/**/*.ts", "packages/*/src/**/*.ts", "packages/*/src/**/*.tsx"],
   // Generated bindings are checked through the tests that import them, not on their own.
   "exclude": ["packages/bindings/region", "packages/bindings/global"]
 }

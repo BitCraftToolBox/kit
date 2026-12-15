@@ -1,0 +1,27 @@
+/*
+ * Tailwind v4 colors over colors.css: `bg-tier-5`, `border-rarity-3`, `text-tier-10`, ….
+ * `@import "@bctb/ui/theme.css";` after `@import "tailwindcss";`. Tailwind only generates classes it
+ * finds in the app's sources, so write them out in full (no `bg-tier-${n}`).
+ */
+
+@theme inline {
+    --color-tier-0: var(--bc-tier-color-0);
+    --color-tier-1: var(--bc-tier-color-1);
+    --color-tier-2: var(--bc-tier-color-2);
+    --color-tier-3: var(--bc-tier-color-3);
+    --color-tier-4: var(--bc-tier-color-4);
+    --color-tier-5: var(--bc-tier-color-5);
+    --color-tier-6: var(--bc-tier-color-6);
+    --color-tier-7: var(--bc-tier-color-7);
+    --color-tier-8: var(--bc-tier-color-8);
+    --color-tier-9: var(--bc-tier-color-9);
+    --color-tier-10: var(--bc-tier-color-10);
+
+    --color-rarity-0: var(--bc-rarity-color-0);
+    --color-rarity-1: var(--bc-rarity-color-1);
+    --color-rarity-2: var(--bc-rarity-color-2);
+    --color-rarity-3: var(--bc-rarity-color-3);
+    --color-rarity-4: var(--bc-rarity-color-4);
+    --color-rarity-5: var(--bc-rarity-color-5);
+    --color-rarity-6: var(--bc-rarity-color-6);
+}

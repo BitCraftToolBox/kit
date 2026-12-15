@@ -45,3 +45,44 @@ export function dataLocaleFor(uiLocale: string): DataLocale {
     }
     return "en";
 }
+
+/**
+ * The languages BitCraft ships, as BCP-47 tags: the UI locales an app can offer so that every game
+ * language also has UI text. `DATA_LOCALES` holds the same languages as upstream file codes.
+ */
+export const UI_LOCALES = ["en", "de", "es", "fr", "pl", "pt-BR", "ru", "ja", "zh-Hans", "zh-Hant"] as const;
+
+export type UILocale = typeof UI_LOCALES[number];
+
+/** Tags that do not reduce to the right locale by dropping subtags: `zh-TW` must not become `zh-Hans`. */
+const LOCALE_ALIASES: Record<string, string> = {
+    "zh-tw": "zh-Hant",
+    "zh-hk": "zh-Hant",
+    "zh-mo": "zh-Hant",
+    "zh-cn": "zh-Hans",
+    "zh-sg": "zh-Hans",
+    "zh-hans": "zh-Hans",
+    "zh-hant": "zh-Hant",
+    "zh": "zh-Hans",
+    "pt": "pt-BR",
+    "pt-pt": "pt-BR",
+};
+
+/** The best of `locales` for one BCP-47 tag (`de-AT` → `de`, `zh-TW` → `zh-Hant`), or `undefined`. */
+export function matchLocale<L extends string>(tag: string, locales: readonly L[]): L | undefined {
+    const lower = tag.toLowerCase();
+    const find = (candidate: string | undefined) => candidate === undefined ? undefined : locales.find(l => l.toLowerCase() === candidate.toLowerCase());
+    const base = lower.split("-")[0]!;
+    // A tag with its own alias goes nowhere else: zh-TW must not fall back to zh's zh-Hans.
+    if (Object.hasOwn(LOCALE_ALIASES, lower)) return find(lower) ?? find(LOCALE_ALIASES[lower]);
+    return find(lower) ?? find(Object.hasOwn(LOCALE_ALIASES, base) ? LOCALE_ALIASES[base] : undefined) ?? find(base);
+}
+
+/** The first of `preferred` (e.g. `navigator.languages`) that matches one of `locales`. */
+export function negotiateLocale<L extends string>(preferred: readonly string[], locales: readonly L[]): L | undefined {
+    for (const tag of preferred) {
+        const match = tag ? matchLocale(tag, locales) : undefined;
+        if (match) return match;
+    }
+    return undefined;
+}

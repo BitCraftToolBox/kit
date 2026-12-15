@@ -1,4 +1,14 @@
-export {DATA_LOCALES, type DataLocale, dataLocaleFor, displayLocaleTag, isDataLocale} from "./locales.ts";
+export {
+    DATA_LOCALES,
+    type DataLocale,
+    dataLocaleFor,
+    displayLocaleTag,
+    isDataLocale,
+    matchLocale,
+    negotiateLocale,
+    UI_LOCALES,
+    type UILocale,
+} from "./locales.ts";
 export {parseCsv} from "./csv.ts";
 export {type GameCatalog, loadGameCatalog, parseGameCatalog, type TextSource} from "./catalog.ts";
 export {TRANSLATABLE_FIELDS, type TranslatableField, translatableFieldsOf} from "./fields.ts";
@@ -23,3 +33,13 @@ export {
     tagName,
 } from "./vocabulary.ts";
 export {collatorFor} from "./collate.ts";
+export {
+    gameLabel,
+    type GameLabel,
+    isGameLabel,
+    type Label,
+    labelSource,
+    type LabelTranslators,
+    type MessageDescriptor,
+    resolveLabel,
+} from "./labels.ts";
