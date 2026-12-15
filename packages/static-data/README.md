@@ -11,6 +11,7 @@ Static BitCraft game data: table definitions, data sources, the BSATN codec, a l
 
 ## Subpaths
 
+- `./tables`: which tables and views are static (`isStaticTable`, `isStaticSchemaTable`, `isStaticView`), `DEFAULT_SCAN_REGIONS` and `regionModules`. Framework-free, and the source of truth: automata's TS, Python and C# dump scripts keep commented copies that must be updated by hand.
 - `./node`: `fsSource(dir)`.
 - `./solid`: `solidTable(store, def, {transform})` (on the client a signal that follows the store; on the server direct store reads), `tablesReady`, `loadProgress`.
 

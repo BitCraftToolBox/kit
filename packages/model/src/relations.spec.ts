@@ -3,6 +3,8 @@
  * against the schema; `relations.lock.json` records the result for every id-like field.
  * Before adding an edge, check in BitCraftPublic that the game reads the field that way.
  */
+import {STATIC_EXTRA_TABLES, STATIC_EXTRA_VIEWS} from "@bctb/static-data/tables";
+
 import {ignored, poly, ref, type RelationSpec, type TargetSpec} from "./relations/spec.ts";
 
 const ITEM = {Item: "item_desc", Cargo: "cargo_desc"};
@@ -467,7 +469,8 @@ export default {
         "item_list_desc.possibilities": "contains",
     },
 
-    strict: ["*_desc", "claim_tile_cost", "compendium_resource_biomes"],
+    // The same set `@bctb/static-data` calls static.
+    strict: ["*_desc", ...STATIC_EXTRA_TABLES, ...STATIC_EXTRA_VIEWS],
 } satisfies RelationSpec;
 
 function prefixed(prefix: string, tables: Record<string, Record<string, TargetSpec>>): Record<string, TargetSpec> {
